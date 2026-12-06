@@ -4,6 +4,8 @@
 
 ## 1. 环境与模型
 
+如果从交付压缩包开始，请先按第 7 节用 Git bundle 克隆仓库，再在克隆目录创建以下环境；评测脚本需要记录 Git commit。
+
 实测 Windows、Python 3.11.14、RTX 5050 Laptop 8 GB、CUDA 12.8。使用 BF16 LoRA，不使用量化。模型为 `Qwen/Qwen3-0.6B`，固定 revision `c1899de289a04d12100db370d81485cdf75e47ca`，Apache-2.0。tokenizer、模型文件和 chat template 的 SHA256 见 `results/rl/environment.json`。不需要 DeepSeek API Key 运行本地训练或测试。
 
 在仓库根目录建立单独环境；下载仅通过获准的官方源。以下命令适用于已有 `uv` 的 PowerShell：
@@ -14,7 +16,7 @@ $env:HF_HUB_DISABLE_TELEMETRY='1'
 $env:PYTHONIOENCODING='utf-8'
 uv venv .venv-rl --python 3.11
 uv pip install --python .venv-rl/Scripts/python.exe torch==2.10.0 --index-url https://download.pytorch.org/whl/cu128
-uv pip install --python .venv-rl/Scripts/python.exe -r rl/requirements.in
+uv pip install --python .venv-rl/Scripts/python.exe -r rl/requirements-lock.txt
 ```
 
 `rl/requirements-lock.txt` 记录实际解析的全部版本，核心为 Transformers 4.57.6、TRL 0.22.2、PEFT 0.17.1、Accelerate 1.10.1、Datasets 4.5.0。复现时核对该 lock；不同 GPU/CUDA/库版本不保证逐位一致。报告绘图另用 `rl/requirements-report.txt`，不往训练环境安装额外绘图库。
@@ -96,3 +98,42 @@ GRPO 的每个 Prompt 实际采样 4 条 completion，组内样本标准差归�
 - `results/rl/integration/`：真实本地模型 → DAG → 磁盘 SQLite → 业务验收。
 - `results/rl/tests/`：RL 与原工程自动测试。
 - `results/rl/figures/`：独立图表文件；`INTERVIEW_GUIDE_RL.md` 解释术语和实现边界。
+
+## 7. 在交付副本中复核已训练权重
+
+先解压源码证据包，从解压目录使用随包 Git bundle 恢复完整仓库和历史：
+
+```powershell
+git clone --branch codex/retail-agent-rl .\RetailAgent_all_history.bundle .\RetailAgent_RL_replay
+Set-Location .\RetailAgent_RL_replay
+```
+
+在克隆目录建立第 1 节的依赖环境，再把三个 adapter 包解压到该仓库根目录，保持包内的 `runtime/rl/adapters/` 路径。仅解压工作文件不会自动恢复 `.git`，不能直接用于需要记录 commit 的正式评测。公开基础模型没有重复打包；在获准联网的终端下载固定 revision，不需要 DeepSeek 凭据：
+
+```powershell
+$env:HF_HUB_DISABLE_TELEMETRY='1'
+@'
+from huggingface_hub import snapshot_download
+snapshot_download(
+    'Qwen/Qwen3-0.6B',
+    revision='c1899de289a04d12100db370d81485cdf75e47ca',
+    local_dir='runtime/rl/base_model',
+    allow_patterns=['*.json', '*.safetensors', '*.txt', '*.jinja', 'LICENSE', 'README.md'],
+)
+'@ | .venv-rl/Scripts/python.exe -
+```
+
+以下命令只重新推理，使用独立结果名称，不改历史记录。应逐条执行，避免同一 GPU 上并发加载多个模型：
+
+```powershell
+.venv-rl/Scripts/python.exe -m rl.evaluate --name reload_base_01 --split test --sealed
+.venv-rl/Scripts/python.exe -m rl.evaluate --name reload_sft_01 --split test --adapter runtime/rl/adapters/formal_sft_retry01
+.venv-rl/Scripts/python.exe -m rl.evaluate --name reload_grpo_01 --split test --adapter runtime/rl/adapters/formal_grpo
+.venv-rl/Scripts/python.exe -m rl.evaluate --name reload_extra_sft_01 --split test --adapter runtime/rl/adapters/continued_sft
+```
+
+每个目录保存 `registration.json`、逐条 `predictions.jsonl` 和 `summary.json`。这属于同一冻结任务集的复核，不增加独立任务数量。原主对照仍读取原始四组目录；`rl.analyze` 不会自动用上述复核结果替换它们。
+
+如果重新训练，应先在开发集验证新权重，另存实验登记与 checkpoint 选择记录；旧 `selection_lock.json` 仅证明本次交付的三个哈希，不能作为新训练的预登记。由于本报告已经公开测试题与失败分析，新实验若据此修改模型，这 96 题只能称历史回归集。
+
+原项目账本 `runtime/usage.db` 没有打包，也不需要为本地推理新建。交付副本中的成本记录以 `results/rl/delivery_audit.json` 为准；原环境专用的 `rl.bootstrap`、`rl.finalize_report` 不应被用来凭空重建历史费用。

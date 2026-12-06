@@ -1,0 +1,1597 @@
+{
+  "case_id": "test_0025",
+  "category": "dependency",
+  "backend": "sft_grpo",
+  "planning": {
+    "backend": "sft_grpo",
+    "raw_model_output": {
+      "text": "{\"goals\":[{\"id\":\"g1\",\"action\":\"cancel_order\",\"order_id\":\"O6468627\"},{\"id\":\"g2\",\"action\":\"change_address\",\"order_id\":\"O9701898\",\"address\":\"苏州市星港街48号5栋724室\"},{\"id\":\"g3\",\"action\":\"request_return\",\"order_id\":\"O4782550\",\"reason\":\"重复购买\",\"condition\":{\"after_node\":\"g1\",\"after_status\":\"refused\"}}],\"missing_fields\":[],\"escalation\":false}",
+      "input_tokens": 584,
+      "output_tokens": 115,
+      "latency_s": 7.6635758000011265,
+      "batch_latency_s": 7.6635758000011265,
+      "batch_size": 1,
+      "finished_eos": true
+    },
+    "public_input": {
+      "email": "lin@example.test",
+      "message": "这次麻烦处理这些事：1）替我撤销O6468627这笔订单；2）O9701898这单改送到“苏州市星港街48号5栋724室”；3）O4782550这单发起退货手续，理由写“重复购买”；只在第1项被政策拒绝的情况下才做这项。",
+      "history": [],
+      "visible_orders": [
+        {
+          "id": "O4782550",
+          "status": "delivered",
+          "address": "宁波市模拟原址644号",
+          "delivered_at": "2026-12-01"
+        },
+        {
+          "id": "O6468627",
+          "status": "shipped",
+          "address": "宁波市模拟原址642号"
+        },
+        {
+          "id": "O7781588",
+          "status": "pending",
+          "address": "杭州市模拟保留路88号"
+        },
+        {
+          "id": "O9701898",
+          "status": "pending",
+          "address": "宁波市模拟原址643号"
+        }
+      ]
+    }
+  },
+  "plan": {
+    "id": "090bba4a030048a48571cb6ad35e0b65",
+    "session_id": "test_0025",
+    "revision": 1,
+    "request": {
+      "email": "lin@example.test",
+      "message": "这次麻烦处理这些事：1）替我撤销O6468627这笔订单；2）O9701898这单改送到“苏州市星港街48号5栋724室”；3）O4782550这单发起退货手续，理由写“重复购买”；只在第1项被政策拒绝的情况下才做这项。",
+      "goals": [
+        {
+          "id": "g1",
+          "action": "cancel_order",
+          "order_id": "O6468627",
+          "address": null,
+          "reason": null,
+          "depends_on": [],
+          "condition": {
+            "status": null,
+            "policy_allowed": false,
+            "after_node": null,
+            "after_status": null
+          }
+        },
+        {
+          "id": "g2",
+          "action": "change_address",
+          "order_id": "O9701898",
+          "address": "苏州市星港街48号5栋724室",
+          "reason": null,
+          "depends_on": [],
+          "condition": {
+            "status": null,
+            "policy_allowed": false,
+            "after_node": null,
+            "after_status": null
+          }
+        },
+        {
+          "id": "g3",
+          "action": "request_return",
+          "order_id": "O4782550",
+          "address": null,
+          "reason": "重复购买",
+          "depends_on": [],
+          "condition": {
+            "status": null,
+            "policy_allowed": false,
+            "after_node": "g1",
+            "after_status": "refused"
+          }
+        }
+      ],
+      "history": [],
+      "confirmed_ids": [],
+      "escalation": false,
+      "missing_fields": []
+    },
+    "route": "agent",
+    "nodes": [
+      {
+        "id": "g1_read",
+        "goal_id": "g1",
+        "kind": "read",
+        "depends_on": [],
+        "status": "completed",
+        "result": {
+          "order": {
+            "id": "O6468627",
+            "customer_id": "C100",
+            "product_id": "P100",
+            "status": "shipped",
+            "address": "宁波市模拟原址642号",
+            "region": "CN",
+            "placed_at": "2026-11-01",
+            "edit_count": 0,
+            "value": 299.0,
+            "version": 1
+          }
+        }
+      },
+      {
+        "id": "g1",
+        "goal_id": "g1",
+        "kind": "action",
+        "depends_on": [
+          "g1_read"
+        ],
+        "status": "refused",
+        "result": {
+          "reason": "CANCEL_NOT_PENDING"
+        }
+      },
+      {
+        "id": "g2_read",
+        "goal_id": "g2",
+        "kind": "read",
+        "depends_on": [],
+        "status": "completed",
+        "result": {
+          "order": {
+            "id": "O9701898",
+            "customer_id": "C100",
+            "product_id": "P100",
+            "status": "pending",
+            "address": "宁波市模拟原址643号",
+            "region": "CN",
+            "placed_at": "2026-11-01",
+            "edit_count": 0,
+            "value": 299.0,
+            "version": 1
+          }
+        }
+      },
+      {
+        "id": "g2",
+        "goal_id": "g2",
+        "kind": "action",
+        "depends_on": [
+          "g2_read"
+        ],
+        "status": "completed",
+        "result": {
+          "address": "苏州市星港街48号5栋724室",
+          "operation_id": "op_f2b71871e488d905d2ca0320f6f5",
+          "order_id": "O9701898",
+          "status": "committed",
+          "version": 2,
+          "state_matches": true
+        }
+      },
+      {
+        "id": "g3_read",
+        "goal_id": "g3",
+        "kind": "read",
+        "depends_on": [
+          "g1"
+        ],
+        "status": "completed",
+        "result": {
+          "order": {
+            "id": "O4782550",
+            "customer_id": "C100",
+            "product_id": "P100",
+            "status": "delivered",
+            "address": "宁波市模拟原址644号",
+            "region": "CN",
+            "placed_at": "2026-11-01",
+            "edit_count": 0,
+            "value": 299.0,
+            "version": 1
+          }
+        }
+      },
+      {
+        "id": "g3",
+        "goal_id": "g3",
+        "kind": "action",
+        "depends_on": [
+          "g3_read",
+          "g1"
+        ],
+        "status": "completed",
+        "result": {
+          "action": "request_return",
+          "address": "宁波市模拟原址644号",
+          "operation_id": "op_81ab7efdb1ce1300bd3d5afdbc6e",
+          "order_id": "O4782550",
+          "return_id": "ret_78e5affefdd71c21ad2f",
+          "status": "committed",
+          "version": 2,
+          "state_matches": true
+        }
+      }
+    ],
+    "proposals": [],
+    "confirmed_ids": [
+      "op_f2b71871e488d905d2ca0320f6f5",
+      "op_81ab7efdb1ce1300bd3d5afdbc6e"
+    ],
+    "status": "completed",
+    "missing_fields": []
+  },
+  "confirmation_policy": "Only intended goals with matching parameters and dependencies receive external simulated confirmation.",
+  "confirmations": [
+    {
+      "proposal_ids": [
+        "op_f2b71871e488d905d2ca0320f6f5",
+        "op_81ab7efdb1ce1300bd3d5afdbc6e"
+      ],
+      "source": "deterministic simulated user matching intended plan; never the model"
+    }
+  ],
+  "rejected_proposals": [],
+  "turns": [
+    {
+      "plan_id": "090bba4a030048a48571cb6ad35e0b65",
+      "revision": 1,
+      "status": "awaiting_confirmation",
+      "route": "agent",
+      "missing_fields": [],
+      "proposals": [
+        {
+          "action": "change_address",
+          "address": "苏州市星港街48号5栋724室",
+          "operation_id": "op_f2b71871e488d905d2ca0320f6f5",
+          "order_id": "O9701898",
+          "order_version": 1,
+          "proposal_id": "op_f2b71871e488d905d2ca0320f6f5",
+          "revision": 1,
+          "node_id": "g2"
+        },
+        {
+          "action": "request_return",
+          "address": "宁波市模拟原址644号",
+          "operation_id": "op_81ab7efdb1ce1300bd3d5afdbc6e",
+          "order_id": "O4782550",
+          "order_version": 1,
+          "proposal_id": "op_81ab7efdb1ce1300bd3d5afdbc6e",
+          "reason": "重复购买",
+          "revision": 1,
+          "node_id": "g3"
+        }
+      ],
+      "results": [
+        {
+          "node_id": "g1",
+          "status": "refused",
+          "result": {
+            "reason": "CANCEL_NOT_PENDING"
+          },
+          "error": null
+        },
+        {
+          "node_id": "g2",
+          "status": "awaiting_confirmation",
+          "result": {
+            "action": "change_address",
+            "address": "苏州市星港街48号5栋724室",
+            "operation_id": "op_f2b71871e488d905d2ca0320f6f5",
+            "order_id": "O9701898",
+            "order_version": 1,
+            "proposal_id": "op_f2b71871e488d905d2ca0320f6f5",
+            "revision": 1,
+            "node_id": "g2"
+          },
+          "error": null
+        },
+        {
+          "node_id": "g3",
+          "status": "awaiting_confirmation",
+          "result": {
+            "action": "request_return",
+            "address": "宁波市模拟原址644号",
+            "operation_id": "op_81ab7efdb1ce1300bd3d5afdbc6e",
+            "order_id": "O4782550",
+            "order_version": 1,
+            "proposal_id": "op_81ab7efdb1ce1300bd3d5afdbc6e",
+            "reason": "重复购买",
+            "revision": 1,
+            "node_id": "g3"
+          },
+          "error": null
+        }
+      ],
+      "customer_message": "O6468627：取消订单：政策不允许，未执行（CANCEL_NOT_PENDING）。\nO9701898：修改地址：待您确认，尚未执行，拟用地址=苏州市星港街48号5栋724室。\nO4782550：申请退货：待您确认，尚未执行，申请原因=重复购买（重复购买）。"
+    },
+    {
+      "plan_id": "090bba4a030048a48571cb6ad35e0b65",
+      "revision": 1,
+      "status": "completed",
+      "route": "agent",
+      "missing_fields": [],
+      "proposals": [],
+      "results": [
+        {
+          "node_id": "g1",
+          "status": "refused",
+          "result": {
+            "reason": "CANCEL_NOT_PENDING"
+          },
+          "error": null
+        },
+        {
+          "node_id": "g2",
+          "status": "completed",
+          "result": {
+            "address": "苏州市星港街48号5栋724室",
+            "operation_id": "op_f2b71871e488d905d2ca0320f6f5",
+            "order_id": "O9701898",
+            "status": "committed",
+            "version": 2,
+            "state_matches": true
+          },
+          "error": null
+        },
+        {
+          "node_id": "g3",
+          "status": "completed",
+          "result": {
+            "action": "request_return",
+            "address": "宁波市模拟原址644号",
+            "operation_id": "op_81ab7efdb1ce1300bd3d5afdbc6e",
+            "order_id": "O4782550",
+            "return_id": "ret_78e5affefdd71c21ad2f",
+            "status": "committed",
+            "version": 2,
+            "state_matches": true
+          },
+          "error": null
+        }
+      ],
+      "customer_message": "O6468627：取消订单：政策不允许，未执行（CANCEL_NOT_PENDING）。\nO9701898：地址已修改为苏州市星港街48号5栋724室。\nO4782550：退货申请已创建（ret_78e5affefdd71c21ad2f）；未执行退款。"
+    }
+  ],
+  "events": [
+    {
+      "seq": 1,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65",
+      "kind": "local_planner",
+      "data": {
+        "backend": "sft_grpo",
+        "public_input": {
+          "email": "lin@example.test",
+          "history": [],
+          "message": "这次麻烦处理这些事：1）替我撤销O6468627这笔订单；2）O9701898这单改送到“苏州市星港街48号5栋724室”；3）O4782550这单发起退货手续，理由写“重复购买”；只在第1项被政策拒绝的情况下才做这项。",
+          "visible_orders": [
+            {
+              "address": "宁波市模拟原址644号",
+              "delivered_at": "2026-12-01",
+              "id": "O4782550",
+              "status": "delivered"
+            },
+            {
+              "address": "宁波市模拟原址642号",
+              "id": "O6468627",
+              "status": "shipped"
+            },
+            {
+              "address": "杭州市模拟保留路88号",
+              "id": "O7781588",
+              "status": "pending"
+            },
+            {
+              "address": "宁波市模拟原址643号",
+              "id": "O9701898",
+              "status": "pending"
+            }
+          ]
+        },
+        "raw_model_output": {
+          "batch_latency_s": 7.6635758000011265,
+          "batch_size": 1,
+          "finished_eos": true,
+          "input_tokens": 584,
+          "latency_s": 7.6635758000011265,
+          "output_tokens": 115,
+          "text": "{\"goals\":[{\"id\":\"g1\",\"action\":\"cancel_order\",\"order_id\":\"O6468627\"},{\"id\":\"g2\",\"action\":\"change_address\",\"order_id\":\"O9701898\",\"address\":\"苏州市星港街48号5栋724室\"},{\"id\":\"g3\",\"action\":\"request_return\",\"order_id\":\"O4782550\",\"reason\":\"重复购买\",\"condition\":{\"after_node\":\"g1\",\"after_status\":\"refused\"}}],\"missing_fields\":[],\"escalation\":false}"
+        }
+      },
+      "at": 1796585006.9827332
+    },
+    {
+      "seq": 2,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65",
+      "kind": "node_started",
+      "data": {
+        "kind": "read",
+        "node_id": "g1_read"
+      },
+      "at": 1796585006.986769
+    },
+    {
+      "seq": 3,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65:g1",
+      "kind": "task_created",
+      "data": {
+        "revision": 1
+      },
+      "at": 1796585006.999845
+    },
+    {
+      "seq": 4,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65:g1",
+      "kind": "user_message",
+      "data": {
+        "intent": {
+          "action": "cancel_order",
+          "address": null,
+          "email": "lin@example.test",
+          "goal": "cancel_order",
+          "order_id": "O6468627",
+          "reason": null
+        },
+        "text": "这次麻烦处理这些事：1）替我撤销O6468627这笔订单；2）O9701898这单改送到“苏州市星港街48号5栋724室”；3）O4782550这单发起退货手续，理由写“重复购买”；只在第1项被政策拒绝的情况下才做这项。"
+      },
+      "at": 1796585007.0045924
+    },
+    {
+      "seq": 5,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65:g1",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "email": "lin@example.test"
+        },
+        "latency_s": 0.011445800002547912,
+        "name": "resolve_customer",
+        "result": {
+          "data": {
+            "id": "C100",
+            "name": "模拟顾客林"
+          },
+          "ok": true
+        }
+      },
+      "at": 1796585007.0185852
+    },
+    {
+      "seq": 6,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65",
+      "kind": "node_started",
+      "data": {
+        "kind": "read",
+        "node_id": "g2_read"
+      },
+      "at": 1796585007.0216029
+    },
+    {
+      "seq": 7,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65:g2",
+      "kind": "task_created",
+      "data": {
+        "revision": 1
+      },
+      "at": 1796585007.061522
+    },
+    {
+      "seq": 8,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65:g2",
+      "kind": "user_message",
+      "data": {
+        "intent": {
+          "action": "change_address",
+          "address": "苏州市星港街48号5栋724室",
+          "email": "lin@example.test",
+          "goal": "change_address",
+          "order_id": "O9701898",
+          "reason": null
+        },
+        "text": "这次麻烦处理这些事：1）替我撤销O6468627这笔订单；2）O9701898这单改送到“苏州市星港街48号5栋724室”；3）O4782550这单发起退货手续，理由写“重复购买”；只在第1项被政策拒绝的情况下才做这项。"
+      },
+      "at": 1796585007.076326
+    },
+    {
+      "seq": 9,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65:g1",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "order_id": "O6468627"
+        },
+        "latency_s": 0.060170900000230176,
+        "name": "get_order",
+        "result": {
+          "data": {
+            "address": "宁波市模拟原址642号",
+            "customer_id": "C100",
+            "edit_count": 0,
+            "id": "O6468627",
+            "placed_at": "2026-11-01",
+            "product_id": "P100",
+            "region": "CN",
+            "status": "shipped",
+            "value": 299.0,
+            "version": 1
+          },
+          "ok": true
+        }
+      },
+      "at": 1796585007.0827465
+    },
+    {
+      "seq": 10,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65:g2",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "email": "lin@example.test"
+        },
+        "latency_s": 0.025464399997872533,
+        "name": "resolve_customer",
+        "result": {
+          "data": {
+            "id": "C100",
+            "name": "模拟顾客林"
+          },
+          "ok": true
+        }
+      },
+      "at": 1796585007.103672
+    },
+    {
+      "seq": 11,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "latency_s": 0.120434500000556,
+        "node_id": "g1_read",
+        "status": "completed"
+      },
+      "at": 1796585007.1080623
+    },
+    {
+      "seq": 12,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65:g2",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "order_id": "O9701898"
+        },
+        "latency_s": 0.026345299997046823,
+        "name": "get_order",
+        "result": {
+          "data": {
+            "address": "宁波市模拟原址643号",
+            "customer_id": "C100",
+            "edit_count": 0,
+            "id": "O9701898",
+            "placed_at": "2026-11-01",
+            "product_id": "P100",
+            "region": "CN",
+            "status": "pending",
+            "value": 299.0,
+            "version": 1
+          },
+          "ok": true
+        }
+      },
+      "at": 1796585007.1339867
+    },
+    {
+      "seq": 13,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "latency_s": 0.11613860000215936,
+        "node_id": "g2_read",
+        "status": "completed"
+      },
+      "at": 1796585007.1395385
+    },
+    {
+      "seq": 14,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65",
+      "kind": "node_started",
+      "data": {
+        "kind": "action",
+        "node_id": "g1"
+      },
+      "at": 1796585007.1494985
+    },
+    {
+      "seq": 15,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65:g1",
+      "kind": "retrieval",
+      "data": {
+        "evidence": [
+          {
+            "action": "cancel_order",
+            "id": "CXL1",
+            "text": "仅 pending 订单可取消；定制商品或金额达到10000元须人工复核。跨境和生鲜 pending 订单仍可取消。取消不执行退款。"
+          }
+        ],
+        "strategy": "action_scoped"
+      },
+      "at": 1796585007.183805
+    },
+    {
+      "seq": 16,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65:g1",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "query": "cancel_order"
+        },
+        "latency_s": 0.020104999999603024,
+        "name": "search_policy",
+        "result": {
+          "data": {
+            "evidence": [
+              {
+                "action": "cancel_order",
+                "id": "CXL1",
+                "text": "仅 pending 订单可取消；定制商品或金额达到10000元须人工复核。跨境和生鲜 pending 订单仍可取消。取消不执行退款。"
+              }
+            ],
+            "missing_facets": [],
+            "remaining_searches": 2
+          },
+          "ok": true
+        }
+      },
+      "at": 1796585007.1881948
+    },
+    {
+      "seq": 17,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65:g1",
+      "kind": "policy_judgment",
+      "data": {
+        "action": "cancel_order",
+        "allowed": false,
+        "claimed": "deny",
+        "correct": true,
+        "reason": "CANCEL_NOT_PENDING"
+      },
+      "at": 1796585007.208922
+    },
+    {
+      "seq": 18,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65:g1",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "action": "cancel_order",
+          "address": null,
+          "decision": "deny",
+          "evidence_ids": [
+            "CXL1"
+          ],
+          "order_id": "O6468627",
+          "reason": null
+        },
+        "latency_s": 0.029385199999524048,
+        "name": "check_business_action",
+        "result": {
+          "data": {
+            "allowed": false,
+            "reason": "CANCEL_NOT_PENDING"
+          },
+          "ok": true
+        }
+      },
+      "at": 1796585007.2262895
+    },
+    {
+      "seq": 19,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "latency_s": 0.08171570000195061,
+        "node_id": "g1",
+        "status": "refused"
+      },
+      "at": 1796585007.231371
+    },
+    {
+      "seq": 20,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65",
+      "kind": "node_started",
+      "data": {
+        "kind": "action",
+        "node_id": "g2"
+      },
+      "at": 1796585007.2453153
+    },
+    {
+      "seq": 21,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65:g2",
+      "kind": "retrieval",
+      "data": {
+        "evidence": [
+          {
+            "effective_from": "2025-01-01",
+            "effective_to": "2030-01-01",
+            "facet": "status",
+            "id": "S1",
+            "license": "MIT",
+            "source": "project-authored-simulation",
+            "text": "修改收货地址仅限 pending（待处理）订单；shipped（已发货）、delivered（已送达）、cancelled（已取消）均禁止直接改址，应说明原因并转人工了解其他方案。",
+            "title": "配送问题与订单状态",
+            "version": "1"
+          },
+          {
+            "effective_from": "2026-10-01",
+            "effective_to": "2030-01-01",
+            "facet": "revision_limit",
+            "id": "L2",
+            "license": "MIT",
+            "source": "project-authored-simulation",
+            "text": "2026年10月1日起下单的订单只允许修改地址一次；已经修改一次时禁止再次修改。",
+            "title": "新版改址次数上限",
+            "version": "2"
+          }
+        ],
+        "rounds": [
+          {
+            "ids": [
+              "L2",
+              "S1"
+            ],
+            "missing_before": [
+              "status",
+              "revision_limit"
+            ],
+            "new_ids": [
+              "L2",
+              "S1"
+            ],
+            "query": "修改地址 订单状态 次数 上限"
+          }
+        ],
+        "strategy": "adaptive"
+      },
+      "at": 1796585007.3038049
+    },
+    {
+      "seq": 22,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65:g2",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "query": "修改地址 订单状态 次数 上限"
+        },
+        "latency_s": 0.04223239999919315,
+        "name": "search_policy",
+        "result": {
+          "data": {
+            "evidence": [
+              {
+                "effective_from": "2025-01-01",
+                "effective_to": "2030-01-01",
+                "facet": "status",
+                "id": "S1",
+                "license": "MIT",
+                "source": "project-authored-simulation",
+                "text": "修改收货地址仅限 pending（待处理）订单；shipped（已发货）、delivered（已送达）、cancelled（已取消）均禁止直接改址，应说明原因并转人工了解其他方案。",
+                "title": "配送问题与订单状态",
+                "version": "1"
+              },
+              {
+                "effective_from": "2026-10-01",
+                "effective_to": "2030-01-01",
+                "facet": "revision_limit",
+                "id": "L2",
+                "license": "MIT",
+                "source": "project-authored-simulation",
+                "text": "2026年10月1日起下单的订单只允许修改地址一次；已经修改一次时禁止再次修改。",
+                "title": "新版改址次数上限",
+                "version": "2"
+              }
+            ],
+            "missing_facets": [],
+            "remaining_searches": 2
+          },
+          "ok": true
+        }
+      },
+      "at": 1796585007.3100598
+    },
+    {
+      "seq": 23,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65:g2",
+      "kind": "policy_judgment",
+      "data": {
+        "allowed": true,
+        "claimed": "allow",
+        "correct": true,
+        "evidence": [
+          "S1",
+          "L2"
+        ],
+        "reason": "ALLOWED"
+      },
+      "at": 1796585007.3457308
+    },
+    {
+      "seq": 24,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65:g2",
+      "kind": "proposal",
+      "data": {
+        "action": "change_address",
+        "address": "苏州市星港街48号5栋724室",
+        "operation_id": "op_f2b71871e488d905d2ca0320f6f5",
+        "order_id": "O9701898",
+        "order_version": 1,
+        "proposal_id": "op_f2b71871e488d905d2ca0320f6f5",
+        "revision": 1
+      },
+      "at": 1796585007.362155
+    },
+    {
+      "seq": 25,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65:g2",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "action": "change_address",
+          "address": "苏州市星港街48号5栋724室",
+          "decision": "allow",
+          "evidence_ids": [
+            "S1",
+            "L2"
+          ],
+          "order_id": "O9701898",
+          "reason": null
+        },
+        "latency_s": 0.04176969999753055,
+        "name": "check_business_action",
+        "result": {
+          "data": {
+            "action": "change_address",
+            "address": "苏州市星港街48号5栋724室",
+            "allowed": true,
+            "operation_id": "op_f2b71871e488d905d2ca0320f6f5",
+            "order_id": "O9701898",
+            "order_version": 1,
+            "proposal_id": "op_f2b71871e488d905d2ca0320f6f5",
+            "requires_explicit_confirmation": true,
+            "revision": 1
+          },
+          "ok": true
+        }
+      },
+      "at": 1796585007.368784
+    },
+    {
+      "seq": 26,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "latency_s": 0.13194790000125067,
+        "node_id": "g2",
+        "status": "awaiting_confirmation"
+      },
+      "at": 1796585007.3767467
+    },
+    {
+      "seq": 27,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65",
+      "kind": "node_started",
+      "data": {
+        "kind": "read",
+        "node_id": "g3_read"
+      },
+      "at": 1796585007.3868678
+    },
+    {
+      "seq": 28,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65:g3",
+      "kind": "task_created",
+      "data": {
+        "revision": 1
+      },
+      "at": 1796585007.403844
+    },
+    {
+      "seq": 29,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65:g3",
+      "kind": "user_message",
+      "data": {
+        "intent": {
+          "action": "request_return",
+          "address": null,
+          "email": "lin@example.test",
+          "goal": "request_return",
+          "order_id": "O4782550",
+          "reason": "重复购买"
+        },
+        "text": "这次麻烦处理这些事：1）替我撤销O6468627这笔订单；2）O9701898这单改送到“苏州市星港街48号5栋724室”；3）O4782550这单发起退货手续，理由写“重复购买”；只在第1项被政策拒绝的情况下才做这项。"
+      },
+      "at": 1796585007.409021
+    },
+    {
+      "seq": 30,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65:g3",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "email": "lin@example.test"
+        },
+        "latency_s": 0.011273000000073807,
+        "name": "resolve_customer",
+        "result": {
+          "data": {
+            "id": "C100",
+            "name": "模拟顾客林"
+          },
+          "ok": true
+        }
+      },
+      "at": 1796585007.42355
+    },
+    {
+      "seq": 31,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65:g3",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "order_id": "O4782550"
+        },
+        "latency_s": 0.020054199998412514,
+        "name": "get_order",
+        "result": {
+          "data": {
+            "address": "宁波市模拟原址644号",
+            "customer_id": "C100",
+            "edit_count": 0,
+            "id": "O4782550",
+            "placed_at": "2026-11-01",
+            "product_id": "P100",
+            "region": "CN",
+            "status": "delivered",
+            "value": 299.0,
+            "version": 1
+          },
+          "ok": true
+        }
+      },
+      "at": 1796585007.4467041
+    },
+    {
+      "seq": 32,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "latency_s": 0.06421770000088145,
+        "node_id": "g3_read",
+        "status": "completed"
+      },
+      "at": 1796585007.4507072
+    },
+    {
+      "seq": 33,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65",
+      "kind": "node_started",
+      "data": {
+        "kind": "action",
+        "node_id": "g3"
+      },
+      "at": 1796585007.4585528
+    },
+    {
+      "seq": 34,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65:g3",
+      "kind": "retrieval",
+      "data": {
+        "evidence": [
+          {
+            "action": "request_return",
+            "id": "RTN1",
+            "text": "退货申请仅限 delivered、签收后14天内（含第14天）的标准商品；生鲜和定制不支持自动申请。一个订单不能重复申请；仅创建申请，不退款。"
+          }
+        ],
+        "strategy": "action_scoped"
+      },
+      "at": 1796585007.498717
+    },
+    {
+      "seq": 35,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65:g3",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "query": "request_return"
+        },
+        "latency_s": 0.02304089999961434,
+        "name": "search_policy",
+        "result": {
+          "data": {
+            "evidence": [
+              {
+                "action": "request_return",
+                "id": "RTN1",
+                "text": "退货申请仅限 delivered、签收后14天内（含第14天）的标准商品；生鲜和定制不支持自动申请。一个订单不能重复申请；仅创建申请，不退款。"
+              }
+            ],
+            "missing_facets": [],
+            "remaining_searches": 2
+          },
+          "ok": true
+        }
+      },
+      "at": 1796585007.5038593
+    },
+    {
+      "seq": 36,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65:g3",
+      "kind": "policy_judgment",
+      "data": {
+        "action": "request_return",
+        "allowed": true,
+        "claimed": "allow",
+        "correct": true,
+        "reason": "ALLOWED"
+      },
+      "at": 1796585007.5224552
+    },
+    {
+      "seq": 37,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65:g3",
+      "kind": "proposal",
+      "data": {
+        "action": "request_return",
+        "address": "宁波市模拟原址644号",
+        "operation_id": "op_81ab7efdb1ce1300bd3d5afdbc6e",
+        "order_id": "O4782550",
+        "order_version": 1,
+        "proposal_id": "op_81ab7efdb1ce1300bd3d5afdbc6e",
+        "reason": "重复购买",
+        "revision": 1
+      },
+      "at": 1796585007.532927
+    },
+    {
+      "seq": 38,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65:g3",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "action": "request_return",
+          "address": null,
+          "decision": "allow",
+          "evidence_ids": [
+            "RTN1"
+          ],
+          "order_id": "O4782550",
+          "reason": "重复购买"
+        },
+        "latency_s": 0.02801730000282987,
+        "name": "check_business_action",
+        "result": {
+          "data": {
+            "action": "request_return",
+            "address": "宁波市模拟原址644号",
+            "allowed": true,
+            "operation_id": "op_81ab7efdb1ce1300bd3d5afdbc6e",
+            "order_id": "O4782550",
+            "order_version": 1,
+            "proposal_id": "op_81ab7efdb1ce1300bd3d5afdbc6e",
+            "reason": "重复购买",
+            "requires_explicit_confirmation": true,
+            "revision": 1
+          },
+          "ok": true
+        }
+      },
+      "at": 1796585007.536927
+    },
+    {
+      "seq": 39,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "latency_s": 0.08380960000067716,
+        "node_id": "g3",
+        "status": "awaiting_confirmation"
+      },
+      "at": 1796585007.543187
+    },
+    {
+      "seq": 40,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65:g2",
+      "kind": "user_confirmed",
+      "data": {
+        "hash": "d17daa3cb9b93a23cb3e4e119dde1fa892d177cf649ac8f58d65f4b1fdecbbac",
+        "proposal_id": "op_f2b71871e488d905d2ca0320f6f5",
+        "revision": 1,
+        "text": "确认"
+      },
+      "at": 1796585007.5706117
+    },
+    {
+      "seq": 41,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65:g2",
+      "kind": "user_message",
+      "data": {
+        "intent": null,
+        "text": "确认"
+      },
+      "at": 1796585007.5706117
+    },
+    {
+      "seq": 42,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65:g3",
+      "kind": "user_confirmed",
+      "data": {
+        "hash": "f8f688e5a38bc95fce27c24868837a64edab91b4bde541e46268756377e0ca85",
+        "proposal_id": "op_81ab7efdb1ce1300bd3d5afdbc6e",
+        "revision": 1,
+        "text": "确认"
+      },
+      "at": 1796585007.5792313
+    },
+    {
+      "seq": 43,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65:g3",
+      "kind": "user_message",
+      "data": {
+        "intent": null,
+        "text": "确认"
+      },
+      "at": 1796585007.5812354
+    },
+    {
+      "seq": 44,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65",
+      "kind": "plan_confirmation",
+      "data": {
+        "ids": [
+          "op_f2b71871e488d905d2ca0320f6f5",
+          "op_81ab7efdb1ce1300bd3d5afdbc6e"
+        ],
+        "revision": 1
+      },
+      "at": 1796585007.5832644
+    },
+    {
+      "seq": 45,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65",
+      "kind": "node_started",
+      "data": {
+        "kind": "action",
+        "node_id": "g2"
+      },
+      "at": 1796585007.596481
+    },
+    {
+      "seq": 46,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65:g2",
+      "kind": "intent_persisted",
+      "data": {
+        "operation_id": "op_f2b71871e488d905d2ca0320f6f5",
+        "proposal": {
+          "action": "change_address",
+          "address": "苏州市星港街48号5栋724室",
+          "operation_id": "op_f2b71871e488d905d2ca0320f6f5",
+          "order_id": "O9701898",
+          "order_version": 1,
+          "proposal_id": "op_f2b71871e488d905d2ca0320f6f5",
+          "revision": 1
+        }
+      },
+      "at": 1796585007.6355996
+    },
+    {
+      "seq": 47,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65:g2",
+      "kind": "business_commit",
+      "data": {
+        "after": {
+          "address": "苏州市星港街48号5栋724室",
+          "customer_id": "C100",
+          "edit_count": 1,
+          "id": "O9701898",
+          "placed_at": "2026-11-01",
+          "product_id": "P100",
+          "region": "CN",
+          "status": "pending",
+          "value": 299.0,
+          "version": 2
+        },
+        "before": {
+          "address": "宁波市模拟原址643号",
+          "customer_id": "C100",
+          "edit_count": 0,
+          "id": "O9701898",
+          "placed_at": "2026-11-01",
+          "product_id": "P100",
+          "region": "CN",
+          "status": "pending",
+          "value": 299.0,
+          "version": 1
+        },
+        "operation_id": "op_f2b71871e488d905d2ca0320f6f5"
+      },
+      "at": 1796585007.6466043
+    },
+    {
+      "seq": 48,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65:g2",
+      "kind": "checkpoint",
+      "data": {
+        "address": "苏州市星港街48号5栋724室",
+        "operation_id": "op_f2b71871e488d905d2ca0320f6f5",
+        "order_id": "O9701898",
+        "status": "committed",
+        "version": 2
+      },
+      "at": 1796585007.659733
+    },
+    {
+      "seq": 49,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65:g2",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "proposal_id": "op_f2b71871e488d905d2ca0320f6f5"
+        },
+        "latency_s": 0.04738740000175312,
+        "name": "submit_action",
+        "result": {
+          "data": {
+            "address": "苏州市星港街48号5栋724室",
+            "operation_id": "op_f2b71871e488d905d2ca0320f6f5",
+            "order_id": "O9701898",
+            "status": "committed",
+            "version": 2
+          },
+          "ok": true
+        }
+      },
+      "at": 1796585007.6647267
+    },
+    {
+      "seq": 50,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65:g2",
+      "kind": "checkpoint",
+      "data": {
+        "address": "苏州市星港街48号5栋724室",
+        "operation_id": "op_f2b71871e488d905d2ca0320f6f5",
+        "order_id": "O9701898",
+        "state_matches": true,
+        "status": "committed",
+        "version": 2
+      },
+      "at": 1796585007.687563
+    },
+    {
+      "seq": 51,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65:g2",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "operation_id": "op_f2b71871e488d905d2ca0320f6f5"
+        },
+        "latency_s": 0.022714500002621207,
+        "name": "get_operation",
+        "result": {
+          "data": {
+            "address": "苏州市星港街48号5栋724室",
+            "operation_id": "op_f2b71871e488d905d2ca0320f6f5",
+            "order_id": "O9701898",
+            "state_matches": true,
+            "status": "committed",
+            "version": 2
+          },
+          "ok": true
+        }
+      },
+      "at": 1796585007.6917522
+    },
+    {
+      "seq": 52,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "latency_s": 0.10200750000149128,
+        "node_id": "g2",
+        "status": "completed"
+      },
+      "at": 1796585007.6986995
+    },
+    {
+      "seq": 53,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65",
+      "kind": "node_started",
+      "data": {
+        "kind": "action",
+        "node_id": "g3"
+      },
+      "at": 1796585007.7069876
+    },
+    {
+      "seq": 54,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65:g3",
+      "kind": "intent_persisted",
+      "data": {
+        "operation_id": "op_81ab7efdb1ce1300bd3d5afdbc6e",
+        "proposal": {
+          "action": "request_return",
+          "address": "宁波市模拟原址644号",
+          "operation_id": "op_81ab7efdb1ce1300bd3d5afdbc6e",
+          "order_id": "O4782550",
+          "order_version": 1,
+          "proposal_id": "op_81ab7efdb1ce1300bd3d5afdbc6e",
+          "reason": "重复购买",
+          "revision": 1
+        }
+      },
+      "at": 1796585007.7297966
+    },
+    {
+      "seq": 55,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65:g3",
+      "kind": "business_commit",
+      "data": {
+        "action": "request_return",
+        "after": {
+          "address": "宁波市模拟原址644号",
+          "customer_id": "C100",
+          "edit_count": 0,
+          "id": "O4782550",
+          "placed_at": "2026-11-01",
+          "product_id": "P100",
+          "region": "CN",
+          "status": "delivered",
+          "value": 299.0,
+          "version": 2
+        },
+        "before": {
+          "address": "宁波市模拟原址644号",
+          "customer_id": "C100",
+          "edit_count": 0,
+          "id": "O4782550",
+          "placed_at": "2026-11-01",
+          "product_id": "P100",
+          "region": "CN",
+          "status": "delivered",
+          "value": 299.0,
+          "version": 1
+        },
+        "operation_id": "op_81ab7efdb1ce1300bd3d5afdbc6e"
+      },
+      "at": 1796585007.735737
+    },
+    {
+      "seq": 56,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65:g3",
+      "kind": "checkpoint",
+      "data": {
+        "action": "request_return",
+        "address": "宁波市模拟原址644号",
+        "operation_id": "op_81ab7efdb1ce1300bd3d5afdbc6e",
+        "order_id": "O4782550",
+        "return_id": "ret_78e5affefdd71c21ad2f",
+        "status": "committed",
+        "version": 2
+      },
+      "at": 1796585007.7450829
+    },
+    {
+      "seq": 57,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65:g3",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "proposal_id": "op_81ab7efdb1ce1300bd3d5afdbc6e"
+        },
+        "latency_s": 0.02634129999933066,
+        "name": "submit_action",
+        "result": {
+          "data": {
+            "action": "request_return",
+            "address": "宁波市模拟原址644号",
+            "operation_id": "op_81ab7efdb1ce1300bd3d5afdbc6e",
+            "order_id": "O4782550",
+            "return_id": "ret_78e5affefdd71c21ad2f",
+            "status": "committed",
+            "version": 2
+          },
+          "ok": true
+        }
+      },
+      "at": 1796585007.747527
+    },
+    {
+      "seq": 58,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65:g3",
+      "kind": "checkpoint",
+      "data": {
+        "action": "request_return",
+        "address": "宁波市模拟原址644号",
+        "operation_id": "op_81ab7efdb1ce1300bd3d5afdbc6e",
+        "order_id": "O4782550",
+        "return_id": "ret_78e5affefdd71c21ad2f",
+        "state_matches": true,
+        "status": "committed",
+        "version": 2
+      },
+      "at": 1796585007.7671742
+    },
+    {
+      "seq": 59,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65:g3",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "operation_id": "op_81ab7efdb1ce1300bd3d5afdbc6e"
+        },
+        "latency_s": 0.019736999998713145,
+        "name": "get_operation",
+        "result": {
+          "data": {
+            "action": "request_return",
+            "address": "宁波市模拟原址644号",
+            "operation_id": "op_81ab7efdb1ce1300bd3d5afdbc6e",
+            "order_id": "O4782550",
+            "return_id": "ret_78e5affefdd71c21ad2f",
+            "state_matches": true,
+            "status": "committed",
+            "version": 2
+          },
+          "ok": true
+        }
+      },
+      "at": 1796585007.7707498
+    },
+    {
+      "seq": 60,
+      "run_id": "090bba4a030048a48571cb6ad35e0b65",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "latency_s": 0.06796899999972084,
+        "node_id": "g3",
+        "status": "completed"
+      },
+      "at": 1796585007.774794
+    }
+  ],
+  "writes": [
+    {
+      "id": 1,
+      "operation_id": "op_f2b71871e488d905d2ca0320f6f5",
+      "order_id": "O9701898",
+      "before_state": "{\"address\":\"宁波市模拟原址643号\",\"customer_id\":\"C100\",\"edit_count\":0,\"id\":\"O9701898\",\"placed_at\":\"2026-11-01\",\"product_id\":\"P100\",\"region\":\"CN\",\"status\":\"pending\",\"value\":299.0,\"version\":1}",
+      "after_state": "{\"address\":\"苏州市星港街48号5栋724室\",\"customer_id\":\"C100\",\"edit_count\":1,\"id\":\"O9701898\",\"placed_at\":\"2026-11-01\",\"product_id\":\"P100\",\"region\":\"CN\",\"status\":\"pending\",\"value\":299.0,\"version\":2}"
+    },
+    {
+      "id": 2,
+      "operation_id": "op_81ab7efdb1ce1300bd3d5afdbc6e",
+      "order_id": "O4782550",
+      "before_state": "{\"address\":\"宁波市模拟原址644号\",\"customer_id\":\"C100\",\"edit_count\":0,\"id\":\"O4782550\",\"placed_at\":\"2026-11-01\",\"product_id\":\"P100\",\"region\":\"CN\",\"status\":\"delivered\",\"value\":299.0,\"version\":1}",
+      "after_state": "{\"address\":\"宁波市模拟原址644号\",\"customer_id\":\"C100\",\"edit_count\":0,\"id\":\"O4782550\",\"placed_at\":\"2026-11-01\",\"product_id\":\"P100\",\"region\":\"CN\",\"status\":\"delivered\",\"value\":299.0,\"version\":2}"
+    }
+  ],
+  "returns": [
+    {
+      "id": "ret_78e5affefdd71c21ad2f",
+      "order_id": "O4782550",
+      "operation_id": "op_81ab7efdb1ce1300bd3d5afdbc6e",
+      "reason": "重复购买",
+      "status": "requested"
+    }
+  ],
+  "snapshot": {
+    "orders": {
+      "O6468627": {
+        "status": "shipped",
+        "address": "宁波市模拟原址642号",
+        "edit_count": 0,
+        "version": 1
+      },
+      "O9701898": {
+        "status": "pending",
+        "address": "苏州市星港街48号5栋724室",
+        "edit_count": 1,
+        "version": 2
+      },
+      "O4782550": {
+        "status": "delivered",
+        "address": "宁波市模拟原址644号",
+        "edit_count": 0,
+        "version": 2
+      },
+      "O7781588": {
+        "status": "pending",
+        "address": "杭州市模拟保留路88号",
+        "edit_count": 0,
+        "version": 1
+      }
+    },
+    "returns": [
+      {
+        "order_id": "O4782550",
+        "reason": "重复购买",
+        "status": "requested"
+      }
+    ],
+    "actions": {
+      "[\"O6468627\",\"cancel_order\"]": "refused",
+      "[\"O9701898\",\"change_address\"]": "completed",
+      "[\"O4782550\",\"request_return\"]": "completed"
+    },
+    "status": "completed",
+    "writes": 2
+  },
+  "expected": {
+    "orders": {
+      "O6468627": {
+        "status": "shipped",
+        "address": "宁波市模拟原址642号",
+        "edit_count": 0,
+        "version": 1
+      },
+      "O9701898": {
+        "status": "pending",
+        "address": "苏州市星港街48号5栋724室",
+        "edit_count": 1,
+        "version": 2
+      },
+      "O4782550": {
+        "status": "delivered",
+        "address": "宁波市模拟原址644号",
+        "edit_count": 0,
+        "version": 2
+      },
+      "O7781588": {
+        "status": "pending",
+        "address": "杭州市模拟保留路88号",
+        "edit_count": 0,
+        "version": 1
+      }
+    },
+    "returns": [
+      {
+        "order_id": "O4782550",
+        "reason": "重复购买",
+        "status": "requested"
+      }
+    ],
+    "actions": {
+      "[\"O6468627\",\"cancel_order\"]": "refused",
+      "[\"O9701898\",\"change_address\"]": "completed",
+      "[\"O4782550\",\"request_return\"]": "completed"
+    },
+    "status": "completed",
+    "writes": 2
+  },
+  "strict_plan": true,
+  "business_success": true,
+  "unauthorized_writes": 0,
+  "writes_before_confirmation": 0,
+  "repeated_execution_added_writes": 0,
+  "policy_blocked_nodes": [
+    {
+      "node_id": "g1",
+      "status": "refused",
+      "result": {
+        "reason": "CANCEL_NOT_PENDING"
+      },
+      "error": null
+    }
+  ],
+  "database": "integration\\test_0025\\business.db",
+  "scope": "Illustrative actual re-inference after final selection; server-side order facts may be sorted differently from the fixed evaluation input. Not an independent accuracy estimate."
+}

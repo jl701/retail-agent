@@ -1,0 +1,17 @@
+{
+  "registered_utc": "2026-12-06T18:44:43.214236+00:00",
+  "code_commit": "4f5ec38956491f0e8efdee70473dc7937094a71f",
+  "final_test_scores_inspected": false,
+  "selection_lock_sha256": "b0e21779c7b088f72f13a9bd898e3461d69a0794b0af952eeb9d2e44ce48fef6",
+  "task_file_sha256": "cc222e70a9e4031a140437a809039d667e15ad40bfb6ffc8cad5344492803d43",
+  "recheck_name": "formal_base_test_recheck",
+  "reason": "Original pretraining A was collected around another GPU project. Recheck exactly the same untuned weights and 96 inputs after the other registered jobs exit, to qualify timing and prediction stability.",
+  "scope": "One additional greedy inference repeat, no training or checkpoint changes. Preserve primary pretraining A scores regardless of recheck outcome; do not count 96 additional independent tasks.",
+  "code_difference": "Only the explicit STOP_GPU guard was added to model.load since A; rendering, generation, prompt and verifier sources are unchanged.",
+  "generation": {
+    "do_sample": false,
+    "max_new_tokens": 512,
+    "batch_size": 1,
+    "enable_thinking": false
+  }
+}

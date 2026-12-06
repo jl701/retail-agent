@@ -1,0 +1,170 @@
+{
+  "created_shanghai": "2026-12-07T03:24:07.985031+08:00",
+  "api_ledger_before": {
+    "requests": 3350,
+    "conservative_spend_cny": 11.951407920000042,
+    "remaining_cny": 38.048592079999956,
+    "unsettled": 118
+  },
+  "api_ledger_after": {
+    "requests": 3350,
+    "conservative_spend_cny": 11.951407920000042,
+    "remaining_cny": 38.048592079999956,
+    "unsettled": 118,
+    "known_usage_charge_cny": 5.6280799199999985,
+    "unsettled_reserved_cny": 6.32332800000001
+  },
+  "api_called_by_rl": false,
+  "local_training": {
+    "limit_seconds": 21600,
+    "runs": [
+      {
+        "name": "pilot_sft_01",
+        "started": 1796569062.6568983,
+        "status": "failed",
+        "ended": 1796569173.5388725,
+        "conservative_seconds": 110.88197422027588
+      },
+      {
+        "name": "pilot_sft_02",
+        "started": 1796569350.8573198,
+        "status": "completed",
+        "optimizer_steps": 16,
+        "training_elapsed_s": 29.74217679999947,
+        "peak_allocated_bytes": 3305322496,
+        "changed_tensors": 392,
+        "ended": 1796569383.125228,
+        "conservative_seconds": 32.26790809631348
+      },
+      {
+        "name": "pilot_grpo_01",
+        "started": 1796569491.911637,
+        "status": "failed",
+        "ended": 1796569503.8334448,
+        "conservative_seconds": 11.921807765960693
+      },
+      {
+        "name": "pilot_grpo_02",
+        "started": 1796569573.847841,
+        "status": "completed",
+        "optimizer_steps": 8,
+        "training_elapsed_s": 53.07820199999969,
+        "peak_allocated_bytes": 2045167104,
+        "changed_tensors": 392,
+        "ended": 1796569628.4376771,
+        "conservative_seconds": 54.58983612060547
+      },
+      {
+        "name": "formal_sft",
+        "started": 1796570521.6386707,
+        "status": "interrupted_by_user",
+        "last_completed_step": 106,
+        "last_recorded_training_seconds": 200.10277400000086,
+        "conservative_seconds": 600.0,
+        "checkpoint_saved": false,
+        "accounting_note": "Reserve ten minutes for the interrupted run, above the recorded 200.10 seconds. Idle pause is not training time. No completed formal adapter existed."
+      },
+      {
+        "name": "formal_sft_retry01",
+        "started": 1796576201.0672476,
+        "status": "completed",
+        "optimizer_steps": 192,
+        "training_elapsed_s": 320.7901531000007,
+        "peak_allocated_bytes": 3305322496,
+        "changed_tensors": 392,
+        "ended": 1796576524.1820252,
+        "conservative_seconds": 323.11477756500244
+      },
+      {
+        "name": "formal_grpo",
+        "started": 1796577273.026677,
+        "status": "completed",
+        "optimizer_steps": 384,
+        "training_elapsed_s": 2297.7258772000023,
+        "peak_allocated_bytes": 2313590784,
+        "changed_tensors": 392,
+        "ended": 1796579572.3617933,
+        "conservative_seconds": 2299.3351163864136
+      },
+      {
+        "name": "continued_sft",
+        "started": 1796579858.8085976,
+        "status": "completed",
+        "optimizer_steps": 1331,
+        "training_elapsed_s": 2299.608870199998,
+        "peak_allocated_bytes": 3305334784,
+        "changed_tensors": 392,
+        "ended": 1796582160.1022105,
+        "conservative_seconds": 2301.2936129570007
+      }
+    ],
+    "active": null,
+    "used_seconds": 5733.405033111572,
+    "remaining_seconds": 15866.594966888428
+  },
+  "tests": {
+    "rl": {
+      "tests": 30,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "v21": {
+      "tests": 71,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "original_v21_modified_paths": [],
+  "recorded_inference_and_sampling_wall_seconds": {
+    "continued_sft_dev": 286.6794996999997,
+    "continued_sft_test": 687.8085140000003,
+    "formal_base_dev": 178.26583519999986,
+    "formal_base_test": 444.85978199999954,
+    "formal_base_test_recheck": 407.70220730000074,
+    "formal_grpo_dev": 270.5693191999999,
+    "formal_grpo_test": 674.1721765000002,
+    "formal_sft_dev": 269.22335270000076,
+    "formal_sft_test": 687.2574197999966,
+    "grpo_diversity_08": 115.43624750000163,
+    "grpo_diversity_10": 122.57337959999859,
+    "pilot_grpo_reload_dev": 60.97715910000079,
+    "pilot_sft_reload_dev": 62.62618409999959
+  },
+  "adapters": {
+    "sft": {
+      "path": "runtime/rl/adapters/formal_sft_retry01",
+      "sha256": "0b7a3a194670aab0c4f8c26bd74596b6f4e88ef1ae047e9465f8d4c7b8e7679e",
+      "training_record_sha256": "ef31069d2c28ee6b80c2a931f84b924c03a4301692cc6c445a91522bac3213f0"
+    },
+    "sft_grpo": {
+      "path": "runtime/rl/adapters/formal_grpo",
+      "sha256": "543efa8b1fb0442cd5d99c5181d273e6ed5c210e11f3f3feffd57c81319de431",
+      "training_record_sha256": "52c68682adaf11fbecdb4ec047ec6de1d480d0c125a6d5d0ecc8045a61ea7a01"
+    },
+    "continued_sft": {
+      "path": "runtime/rl/adapters/continued_sft",
+      "sha256": "8d1a65655156b535d03cce8722027a9589d953bd4453e30b2fbfc9050e9535e1",
+      "training_record_sha256": "3770518b84819aada99851976f2d7147d7f187ae5bdacd3f5c6bb9f9f73af5e9"
+    }
+  },
+  "integration": {
+    "backend": "sft_grpo",
+    "attempts": 3,
+    "successful_attempts": 3,
+    "selected_examples": {
+      "multi_order_writes": "test_0001",
+      "conditional_or_revision": "test_0014",
+      "policy_interception": "test_0025"
+    },
+    "all_requested_examples_present": true,
+    "example_hashes": {
+      "test_0001": "83d588a9ee42fec08bddb7359ae67391ce9895f8153389c3c2e78055f01126a2",
+      "test_0014": "56a297c7137b93f81845ea1abe0046c8bfede9fd850947b7fdee8c49d804abeb",
+      "test_0025": "dbf61212bfcd08e8b0200d8393a0edcab2b098f5a789fe351c6eb2e563015cea"
+    },
+    "notes": "Selection is illustrative and disclosed; all attempts retained. Gold is used only by evaluator and simulated user, never passed to LocalPlanner."
+  },
+  "data_manifest_sha256": "73a15d549fb8eb3bb994bfd9256b3bf1fde07ac3d55c43fa47eb79026d10dce4"
+}
