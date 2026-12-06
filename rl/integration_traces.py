@@ -77,6 +77,7 @@ async def main(args):
                 try:record=await one(planner,case,RUNTIME/'integration'/cid)
                 except (ValueError,RuntimeError) as exc:
                     record={'case_id':cid,'category':case['category'],'business_success':False,'error':type(exc).__name__+': '+str(exc)}
+                    if hasattr(exc,'planning_trace'):record['planning']=exc.planning_trace
                 seen[cid]=record;records.append(record);dump(destination/(cid+'.json'),record)
             ok=record.get('business_success',False)
             if kind=='policy_interception':ok=ok and bool(record.get('policy_blocked_nodes'))

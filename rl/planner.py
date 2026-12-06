@@ -11,6 +11,12 @@ from .common import RUNTIME,RESULTS,ROOT
 from retail_agent.v2.schema import Request
 from retail_agent.v2.planning import build_plan
 from retail_agent.v2.engine import Engine
+from retail_agent.store import DomainError
+
+class InvalidLocalPlan(ValueError):
+    def __init__(self,cause,trace):
+        super().__init__(type(cause).__name__+': '+str(cause))
+        self.planning_trace=trace
 
 def visible_orders(store,email):
     # Server-side ownership filter: user text cannot grant access to another account.
@@ -40,10 +46,14 @@ class LocalPlanner:
         public={'email':request.email,'message':request.message,'history':request.history,
                 'visible_orders':visible_orders(store,request.email)}
         with self._lock:prediction=generate(self.model,self.tokenizer,[{'input':public}])[0]
-        spec=parse(prediction['text'])
-        planned=Request(email=request.email,message=request.message,history=request.history,**spec.model_dump())
-        build_plan(planned,'planner_validation')
-        return planned,{'backend':self.backend,'raw_model_output':prediction,'public_input':public}
+        trace={'backend':self.backend,'raw_model_output':prediction,'public_input':public}
+        try:
+            spec=parse(prediction['text'])
+            planned=Request(email=request.email,message=request.message,history=request.history,**spec.model_dump())
+            build_plan(planned,'planner_validation')
+        except (ValueError,DomainError) as exc:
+            raise InvalidLocalPlan(exc,trace) from exc
+        return planned,trace
 
     async def plan_async(self,request,store):
         return await asyncio.to_thread(self.plan,request,store)
