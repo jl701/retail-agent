@@ -5,8 +5,8 @@ import json
 from typing import Literal
 from pydantic import Field
 from .schema import Strict,PlanSpec,Request
-from .planning import parse_explicit_text,build_plan
-from .context import upper_tokens
+from .planning import parse_explicit_text,build_plan,missing
+from .context import upper_tokens,select_planner_history
 from .engine import Engine
 from .transport import SyncBridge
 from ..agent import to_native
@@ -46,7 +46,7 @@ def qwen_loop(engine,bridge,context_strategy):
         return context
     def execute_node(node_id):
         future=asyncio.run_coroutine_threadsafe(engine.execute_node(node_id),bridge.loop)
-        return future.result(timeout=60)
+        return future.result()  # Await the bounded SQLite transaction, including cancellation drain.
     specs={'inspect_plan':(Empty,lambda:snapshot(),'读取当前节点、依赖、待确认方案和真实状态。'),
            'execute_node':(NodeArgs,execute_node,'执行一个当前ready的节点；不可跳过依赖或授权。'),
            'load_archive':(ArchiveArgs,lambda archive_id:engine.context.load(engine.plan['id'],archive_id),'按当前计划的归档引用补读原始上下文。')}
@@ -124,11 +124,13 @@ async def run_engine(engine,variant,transport=None,context_strategy=None):
     engine.event('output_validation',{'valid':valid,'reply':answer})
     return {**summary,'communication_valid':valid,'answer':answer,'backend':'real_deepseek'}
 
-async def prepare_request(request,transport=None,event=None,run_id='planner'):
+async def prepare_request(request,transport=None,event=None,run_id='planner',context_strategy='budget'):
     parsed=parse_explicit_text(request)
-    if parsed.goals or parsed.escalation or transport is None:return parsed
-    prompt={'instruction':'从用户请求提取售后子目标。不得执行或假设确认；缺失参数留空。查询不要生成改址动作。仅输出PlanSpec JSON。',
-            'schema':PlanSpec.model_json_schema(),'message':request.message,'history':request.history}
+    if request.goals or (parsed.goals and not missing(parsed)) or parsed.escalation or transport is None:return parsed
+    history=select_planner_history(request.history,context_strategy)
+    if event:event('planner_context',{'strategy':context_strategy,'original_turns':len(request.history),'loaded_turns':len(history),'utf8_upper_bound':upper_tokens(history)})
+    prompt={'instruction':'从用户请求及历史提取当前有效售后子目标。最新消息优先；保留条件和顺序依赖。不得执行或假设确认；地址和原因仅从用户提供的信息提取，缺失参数留空。查询不要生成改址动作。仅输出PlanSpec JSON。',
+            'schema':PlanSpec.model_json_schema(),'message':request.message,'history':history}
     for attempt in range(2):
         result,_=await transport.complete([{'role':'user','content':dumps(prompt)}],run_id=run_id,event=event,max_tokens=1200)
         text=result['choices'][0]['message'].get('content','')

@@ -6,6 +6,19 @@ def upper_tokens(value):
     # UTF-8 bytes are an intentionally conservative token proxy, NOT DeepSeek usage.
     return len(dumps(value).encode('utf-8'))
 
+def select_planner_history(history,strategy='budget',budget=6000):
+    """Extractive, source-indexed planner memory; latest message is supplied separately."""
+    if strategy=='full':return history
+    if strategy=='recent6':return history[-6:]
+    if strategy!='budget':raise ValueError('Unknown context strategy')
+    selected=[]
+    for i,h in reversed(list(enumerate(history))):
+        important=h.get('role')=='user' and any(w in h.get('content','') for w in ('订单','地址','改','取消','不要','退货','原因','O1','O2','O3','O4'))
+        if i>=len(history)-2 or important:
+            item={**h,'source_turn':i}
+            if upper_tokens([item,*selected])<=budget:selected.insert(0,item)
+    return selected
+
 class ContextBuilder:
     def __init__(self,store,budget=12000): self.store=store;self.budget=budget
     def archive(self,owner,value):

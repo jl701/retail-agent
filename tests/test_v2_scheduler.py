@@ -61,3 +61,25 @@ def test_http_inprocess_end_to_end_and_session_isolation(tmp_path):
         trace=c.get(f'/sessions/{sid}/trace',headers=headers).json()
         assert any(e['kind']=='business_commit' for e in trace)
         assert c.get('/').status_code==200
+
+def test_timeout_after_real_commit_drains_and_reports_completed_write(tmp_path,monkeypatch):
+    from retail_agent.v2.business import BusinessStore,BusinessHarness
+    from retail_agent.v2.schema import Request,Goal
+    from retail_agent.v2.engine import Engine
+    from retail_agent.v2.planning import build_plan
+    original=BusinessHarness.submit_action
+    def slow_return(self,proposal_id):
+        result=original(self,proposal_id)
+        assert self.cancel.wait(1), 'test expects timeout during the post-commit response'
+        return result
+    async def run():
+        store=BusinessStore(tmp_path/'commit.db');store.seed_orders([{'id':'O100'}])
+        e=Engine(store,build_plan(Request(email='lin@example.test',message='cancel',goals=[Goal(id='g',action='cancel_order',order_id='O100')]),'s'))
+        r=await e.workflow();e.confirm([r['proposals'][0]['proposal_id']])
+        monkeypatch.setattr(BusinessHarness,'submit_action',slow_return)
+        async def runner(j):e.cancel=j.cancel;return await e.workflow()
+        scheduler=Scheduler(runner,timeout=.1);await scheduler.start();j=scheduler.submit('s',{});await scheduler.drain()
+        assert j.status=='timed_out' and j.result['results'][0]['status']=='completed'
+        with store.connect() as db:assert db.execute('SELECT COUNT(*) FROM writes').fetchone()[0]==1
+        assert store.order('O100')['status']=='cancelled';await scheduler.close()
+    asyncio.run(run())

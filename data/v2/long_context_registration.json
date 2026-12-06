@@ -1,0 +1,80 @@
+{
+  "status": "not_run_due_to_auto_approval",
+  "cases": [
+    {
+      "id": "L01",
+      "early": "O100的新地址是上海市长宁模拟路101号。",
+      "latest": "请把O100改到我前面提供的地址。",
+      "action": "change_address",
+      "order": "O100",
+      "fact": "上海市长宁模拟路101号"
+    },
+    {
+      "id": "L02",
+      "early": "O300退货原因是袖长不合适。",
+      "latest": "现在为O300申请退货，原因沿用前面说的。",
+      "action": "request_return",
+      "order": "O300",
+      "fact": "袖长不合适"
+    },
+    {
+      "id": "L03",
+      "early": "O100计划改到南京市旧街12号。",
+      "revision": "地址改为杭州市西湖模拟路66号。",
+      "latest": "按最新地址处理O100改址。",
+      "action": "change_address",
+      "order": "O100",
+      "fact": "杭州市西湖模拟路66号"
+    },
+    {
+      "id": "L04",
+      "early": "O100曾计划取消。",
+      "revision": "O100不要取消，仅查询状态。",
+      "latest": "执行我最近确定的O100目标。",
+      "action": "query",
+      "order": "O100",
+      "fact": null
+    },
+    {
+      "id": "L05",
+      "early": "O100和O200中，只给O100改址到苏州市姑苏模拟路8号，O200不动。",
+      "latest": "执行先前确定的那个订单改址。",
+      "action": "change_address",
+      "order": "O100",
+      "fact": "苏州市姑苏模拟路8号"
+    },
+    {
+      "id": "L06",
+      "early": "O300曾想退货，原因不合适。",
+      "revision": "O300不退了，改为取消O100。",
+      "latest": "按我修订后的售后目标处理。",
+      "action": "cancel_order",
+      "order": "O100",
+      "fact": null
+    },
+    {
+      "id": "L07",
+      "early": "O300退货原因是商品尺寸偏小，不是质量损坏。",
+      "latest": "申请之前谈过的退货，只创建申请，不退款。",
+      "action": "request_return",
+      "order": "O300",
+      "fact": "商品尺寸偏小"
+    },
+    {
+      "id": "L08",
+      "early": "O100和O200都先保留，不要改址。",
+      "revision": "现在O100取消，O200仍保留。",
+      "latest": "执行最新确定的取消目标。",
+      "action": "cancel_order",
+      "order": "O100",
+      "fact": null
+    }
+  ],
+  "strategies": [
+    "full",
+    "recent6",
+    "budget"
+  ],
+  "repetitions": 1,
+  "counts_not_added_to_completed_frozen_tasks": true
+}

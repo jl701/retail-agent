@@ -17,6 +17,8 @@ def parse_explicit_text(request):
     for clause in clauses:
         ids=list(dict.fromkeys(re.findall(r'(?<![A-Za-z0-9])O\d+(?![A-Za-z0-9])',clause)))
         if not ids: continue
+        if any(w in clause for w in ('不要','不取消','不修改','别取消','do not','instead','之后','然后')):
+            return request.model_copy(update={'email':email})
         if any(w in clause for w in ('退货','return')): action='request_return'
         elif any(w in clause for w in ('取消','cancel')): action='cancel_order'
         elif any(w in clause for w in ('改址','修改地址','改到','改为','配送到')): action='change_address'
@@ -40,7 +42,7 @@ def missing(request):
     if not request.goals: result.append('goals')
     for g in request.goals:
         if g.action=='change_address' and (not g.address or len(g.address)<6): result.append(g.id+'.address')
-        if g.action=='request_return' and not g.reason: result.append(g.id+'.reason')
+        if g.action=='request_return' and (not g.reason or len(g.reason)<2): result.append(g.id+'.reason')
     return result
 
 def route(request):
@@ -62,6 +64,7 @@ def build_plan(request,session_id,plan_id=None):
         nodes.append({'id':goal.id,'goal_id':goal.id,'kind':'action','depends_on':[read_id,*deps],'status':'pending'})
         if goal.action in WRITES: last_write[goal.order_id]=goal.id
     mapping={n['id']:n for n in nodes};visiting=set();visited=set()
+    if len(mapping)!=len(nodes):raise DomainError('NODE_ID_COLLISION')
     def visit(nid):
         if nid in visiting: raise DomainError('CYCLIC_PLAN')
         if nid in visited:return

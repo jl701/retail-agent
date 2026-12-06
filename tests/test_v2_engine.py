@@ -22,6 +22,9 @@ def test_three_distinct_writes_require_explicit_node_confirmations(tmp_path):
             Goal(id='cancel',action='cancel_order',order_id='O200'),
             Goal(id='return',action='request_return',order_id='O300',reason='尺寸不合适')]))
         p=await e.workflow();assert len(p['proposals'])==3
+        with pytest.raises(DomainError,match='DUPLICATE_CONFIRMATION'):
+            e.confirm([p['proposals'][0]['proposal_id']]*2)
+        assert not e.plan['confirmed_ids']
         with s.connect() as db:assert db.execute('SELECT COUNT(*) FROM writes').fetchone()[0]==0
         e.confirm([p['proposals'][0]['proposal_id']]);await e.workflow()
         with s.connect() as db:assert db.execute('SELECT COUNT(*) FROM writes').fetchone()[0]==1

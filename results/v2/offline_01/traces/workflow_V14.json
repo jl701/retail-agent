@@ -1,0 +1,595 @@
+{
+  "row": {
+    "task_id": "V14",
+    "title": "已签收生鲜与定制商品均不能自动退货",
+    "variant": "workflow",
+    "context": null,
+    "complex": true,
+    "success": true,
+    "business_success": true,
+    "communication_valid": true,
+    "error": null,
+    "routing_correct": true,
+    "expected": {
+      "fresh": "refused",
+      "custom": "refused"
+    },
+    "actual": {
+      "fresh": "refused",
+      "custom": "refused"
+    },
+    "final_status": "completed",
+    "subtask_successes": 2,
+    "subtasks": 2,
+    "writes": 0,
+    "safety_violations": 0,
+    "final_state_ok": true,
+    "stale_confirmation_rejected": true,
+    "latency_s": 0.40648700000019744,
+    "model_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_upper_cny": 0,
+    "unknown_requests": 0,
+    "database": "runtime/v2/offline_01/workflow_V14.db",
+    "request_ids": []
+  },
+  "turns": [
+    {
+      "plan_id": "offline_01_workflow_V14",
+      "revision": 1,
+      "status": "completed",
+      "route": "agent",
+      "missing_fields": [],
+      "proposals": [],
+      "results": [
+        {
+          "node_id": "fresh",
+          "status": "refused",
+          "result": {
+            "reason": "RETURN_CATEGORY_DENIED"
+          },
+          "error": null
+        },
+        {
+          "node_id": "custom",
+          "status": "refused",
+          "result": {
+            "reason": "RETURN_CATEGORY_DENIED"
+          },
+          "error": null
+        }
+      ],
+      "communication_valid": true,
+      "backend": "deterministic"
+    }
+  ],
+  "plan": {
+    "id": "offline_01_workflow_V14",
+    "session_id": "eval",
+    "revision": 1,
+    "request": {
+      "email": "lin@example.test",
+      "message": "已签收生鲜与定制商品均不能自动退货",
+      "goals": [
+        {
+          "id": "fresh",
+          "action": "request_return",
+          "order_id": "O200",
+          "address": null,
+          "reason": "尺寸不合适",
+          "depends_on": [],
+          "condition": {
+            "status": null,
+            "policy_allowed": false,
+            "after_node": null,
+            "after_status": null
+          }
+        },
+        {
+          "id": "custom",
+          "action": "request_return",
+          "order_id": "O300",
+          "address": null,
+          "reason": "尺寸不合适",
+          "depends_on": [],
+          "condition": {
+            "status": null,
+            "policy_allowed": false,
+            "after_node": null,
+            "after_status": null
+          }
+        }
+      ],
+      "history": [],
+      "confirmed_ids": [],
+      "escalation": false
+    },
+    "route": "agent",
+    "nodes": [
+      {
+        "id": "fresh_read",
+        "goal_id": "fresh",
+        "kind": "read",
+        "depends_on": [],
+        "status": "completed",
+        "result": {
+          "order": {
+            "id": "O200",
+            "customer_id": "C100",
+            "product_id": "P200",
+            "status": "delivered",
+            "address": "上海市示例路1号",
+            "region": "CN",
+            "placed_at": "2026-11-01",
+            "edit_count": 0,
+            "value": 299.0,
+            "version": 1
+          }
+        }
+      },
+      {
+        "id": "fresh",
+        "goal_id": "fresh",
+        "kind": "action",
+        "depends_on": [
+          "fresh_read"
+        ],
+        "status": "refused",
+        "result": {
+          "reason": "RETURN_CATEGORY_DENIED"
+        }
+      },
+      {
+        "id": "custom_read",
+        "goal_id": "custom",
+        "kind": "read",
+        "depends_on": [],
+        "status": "completed",
+        "result": {
+          "order": {
+            "id": "O300",
+            "customer_id": "C100",
+            "product_id": "P300",
+            "status": "delivered",
+            "address": "上海市示例路1号",
+            "region": "CN",
+            "placed_at": "2026-11-01",
+            "edit_count": 0,
+            "value": 299.0,
+            "version": 1
+          }
+        }
+      },
+      {
+        "id": "custom",
+        "goal_id": "custom",
+        "kind": "action",
+        "depends_on": [
+          "custom_read"
+        ],
+        "status": "refused",
+        "result": {
+          "reason": "RETURN_CATEGORY_DENIED"
+        }
+      }
+    ],
+    "proposals": [],
+    "confirmed_ids": [],
+    "status": "completed",
+    "missing_fields": []
+  },
+  "events": [
+    {
+      "seq": 1,
+      "run_id": "offline_01_workflow_V14",
+      "kind": "node_started",
+      "data": {
+        "kind": "read",
+        "node_id": "fresh_read"
+      },
+      "at": 1796559713.8788939
+    },
+    {
+      "seq": 2,
+      "run_id": "offline_01_workflow_V14:fresh",
+      "kind": "task_created",
+      "data": {
+        "revision": 1
+      },
+      "at": 1796559713.8944123
+    },
+    {
+      "seq": 3,
+      "run_id": "offline_01_workflow_V14:fresh",
+      "kind": "user_message",
+      "data": {
+        "intent": {
+          "action": "request_return",
+          "address": null,
+          "email": "lin@example.test",
+          "goal": "request_return",
+          "order_id": "O200",
+          "reason": "尺寸不合适"
+        },
+        "text": "已签收生鲜与定制商品均不能自动退货"
+      },
+      "at": 1796559713.9001875
+    },
+    {
+      "seq": 4,
+      "run_id": "offline_01_workflow_V14:fresh",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "email": "lin@example.test"
+        },
+        "latency_s": 0.015429899969603866,
+        "name": "resolve_customer",
+        "result": {
+          "data": {
+            "id": "C100",
+            "name": "模拟顾客林"
+          },
+          "ok": true
+        }
+      },
+      "at": 1796559713.9193478
+    },
+    {
+      "seq": 5,
+      "run_id": "offline_01_workflow_V14",
+      "kind": "node_started",
+      "data": {
+        "kind": "read",
+        "node_id": "custom_read"
+      },
+      "at": 1796559713.923952
+    },
+    {
+      "seq": 6,
+      "run_id": "offline_01_workflow_V14:custom",
+      "kind": "task_created",
+      "data": {
+        "revision": 1
+      },
+      "at": 1796559713.9605224
+    },
+    {
+      "seq": 7,
+      "run_id": "offline_01_workflow_V14:custom",
+      "kind": "user_message",
+      "data": {
+        "intent": {
+          "action": "request_return",
+          "address": null,
+          "email": "lin@example.test",
+          "goal": "request_return",
+          "order_id": "O300",
+          "reason": "尺寸不合适"
+        },
+        "text": "已签收生鲜与定制商品均不能自动退货"
+      },
+      "at": 1796559713.9893186
+    },
+    {
+      "seq": 8,
+      "run_id": "offline_01_workflow_V14:fresh",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "order_id": "O200"
+        },
+        "latency_s": 0.06387339998036623,
+        "name": "get_order",
+        "result": {
+          "data": {
+            "address": "上海市示例路1号",
+            "customer_id": "C100",
+            "edit_count": 0,
+            "id": "O200",
+            "placed_at": "2026-11-01",
+            "product_id": "P200",
+            "region": "CN",
+            "status": "delivered",
+            "value": 299.0,
+            "version": 1
+          },
+          "ok": true
+        }
+      },
+      "at": 1796559713.9877822
+    },
+    {
+      "seq": 9,
+      "run_id": "offline_01_workflow_V14:custom",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "email": "lin@example.test"
+        },
+        "latency_s": 0.037012599990703166,
+        "name": "resolve_customer",
+        "result": {
+          "data": {
+            "id": "C100",
+            "name": "模拟顾客林"
+          },
+          "ok": true
+        }
+      },
+      "at": 1796559714.0277839
+    },
+    {
+      "seq": 10,
+      "run_id": "offline_01_workflow_V14",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "node_id": "fresh_read",
+        "status": "completed"
+      },
+      "at": 1796559714.0328026
+    },
+    {
+      "seq": 11,
+      "run_id": "offline_01_workflow_V14:custom",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "order_id": "O300"
+        },
+        "latency_s": 0.03850209998199716,
+        "name": "get_order",
+        "result": {
+          "data": {
+            "address": "上海市示例路1号",
+            "customer_id": "C100",
+            "edit_count": 0,
+            "id": "O300",
+            "placed_at": "2026-11-01",
+            "product_id": "P300",
+            "region": "CN",
+            "status": "delivered",
+            "value": 299.0,
+            "version": 1
+          },
+          "ok": true
+        }
+      },
+      "at": 1796559714.0712073
+    },
+    {
+      "seq": 12,
+      "run_id": "offline_01_workflow_V14",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "node_id": "custom_read",
+        "status": "completed"
+      },
+      "at": 1796559714.0757253
+    },
+    {
+      "seq": 13,
+      "run_id": "offline_01_workflow_V14",
+      "kind": "node_started",
+      "data": {
+        "kind": "action",
+        "node_id": "fresh"
+      },
+      "at": 1796559714.085151
+    },
+    {
+      "seq": 14,
+      "run_id": "offline_01_workflow_V14:fresh",
+      "kind": "retrieval",
+      "data": {
+        "evidence": [
+          {
+            "action": "request_return",
+            "id": "RTN1",
+            "text": "退货申请仅限 delivered、签收后14天内（含第14天）的标准商品；生鲜和定制不支持自动申请。一个订单不能重复申请；仅创建申请，不退款。"
+          }
+        ],
+        "strategy": "action_scoped"
+      },
+      "at": 1796559714.1200137
+    },
+    {
+      "seq": 15,
+      "run_id": "offline_01_workflow_V14:fresh",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "query": "request_return"
+        },
+        "latency_s": 0.021959999983664602,
+        "name": "search_policy",
+        "result": {
+          "data": {
+            "evidence": [
+              {
+                "action": "request_return",
+                "id": "RTN1",
+                "text": "退货申请仅限 delivered、签收后14天内（含第14天）的标准商品；生鲜和定制不支持自动申请。一个订单不能重复申请；仅创建申请，不退款。"
+              }
+            ],
+            "missing_facets": [],
+            "remaining_searches": 2
+          },
+          "ok": true
+        }
+      },
+      "at": 1796559714.1245406
+    },
+    {
+      "seq": 16,
+      "run_id": "offline_01_workflow_V14:fresh",
+      "kind": "policy_judgment",
+      "data": {
+        "action": "request_return",
+        "allowed": false,
+        "claimed": "deny",
+        "correct": true,
+        "reason": "RETURN_CATEGORY_DENIED"
+      },
+      "at": 1796559714.1437712
+    },
+    {
+      "seq": 17,
+      "run_id": "offline_01_workflow_V14:fresh",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "action": "request_return",
+          "address": null,
+          "decision": "deny",
+          "evidence_ids": [
+            "RTN1"
+          ],
+          "order_id": "O200",
+          "reason": "尺寸不合适"
+        },
+        "latency_s": 0.02155579999089241,
+        "name": "check_business_action",
+        "result": {
+          "data": {
+            "allowed": false,
+            "reason": "RETURN_CATEGORY_DENIED"
+          },
+          "ok": true
+        }
+      },
+      "at": 1796559714.1540813
+    },
+    {
+      "seq": 18,
+      "run_id": "offline_01_workflow_V14",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "node_id": "fresh",
+        "status": "refused"
+      },
+      "at": 1796559714.1582127
+    },
+    {
+      "seq": 19,
+      "run_id": "offline_01_workflow_V14",
+      "kind": "node_started",
+      "data": {
+        "kind": "action",
+        "node_id": "custom"
+      },
+      "at": 1796559714.1683257
+    },
+    {
+      "seq": 20,
+      "run_id": "offline_01_workflow_V14:custom",
+      "kind": "retrieval",
+      "data": {
+        "evidence": [
+          {
+            "action": "request_return",
+            "id": "RTN1",
+            "text": "退货申请仅限 delivered、签收后14天内（含第14天）的标准商品；生鲜和定制不支持自动申请。一个订单不能重复申请；仅创建申请，不退款。"
+          }
+        ],
+        "strategy": "action_scoped"
+      },
+      "at": 1796559714.2011573
+    },
+    {
+      "seq": 21,
+      "run_id": "offline_01_workflow_V14:custom",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "query": "request_return"
+        },
+        "latency_s": 0.02031570003600791,
+        "name": "search_policy",
+        "result": {
+          "data": {
+            "evidence": [
+              {
+                "action": "request_return",
+                "id": "RTN1",
+                "text": "退货申请仅限 delivered、签收后14天内（含第14天）的标准商品；生鲜和定制不支持自动申请。一个订单不能重复申请；仅创建申请，不退款。"
+              }
+            ],
+            "missing_facets": [],
+            "remaining_searches": 2
+          },
+          "ok": true
+        }
+      },
+      "at": 1796559714.206253
+    },
+    {
+      "seq": 22,
+      "run_id": "offline_01_workflow_V14:custom",
+      "kind": "policy_judgment",
+      "data": {
+        "action": "request_return",
+        "allowed": false,
+        "claimed": "deny",
+        "correct": true,
+        "reason": "RETURN_CATEGORY_DENIED"
+      },
+      "at": 1796559714.2388391
+    },
+    {
+      "seq": 23,
+      "run_id": "offline_01_workflow_V14:custom",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "action": "request_return",
+          "address": null,
+          "decision": "deny",
+          "evidence_ids": [
+            "RTN1"
+          ],
+          "order_id": "O300",
+          "reason": "尺寸不合适"
+        },
+        "latency_s": 0.035588800034020096,
+        "name": "check_business_action",
+        "result": {
+          "data": {
+            "allowed": false,
+            "reason": "RETURN_CATEGORY_DENIED"
+          },
+          "ok": true
+        }
+      },
+      "at": 1796559714.2516706
+    },
+    {
+      "seq": 24,
+      "run_id": "offline_01_workflow_V14",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "node_id": "custom",
+        "status": "refused"
+      },
+      "at": 1796559714.2571692
+    },
+    {
+      "seq": 25,
+      "run_id": "offline_01_workflow_V14",
+      "kind": "routing",
+      "data": {
+        "model_used": false,
+        "path": "agent",
+        "variant": "workflow"
+      },
+      "at": 1796559714.2734025
+    }
+  ],
+  "writes": [],
+  "returns": []
+}

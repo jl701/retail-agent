@@ -13,3 +13,8 @@ V1 文档在 `docs/v1/`，代码和历史结果在原提交保留。V2 不修改
 新增异步官方传输，最多 2 个供应商并发、最多 3 次模型请求尝试，按错误类型控制重试并指数退避。401/403、参数错误和本地访问拒绝不重试；每次实际尝试单独预留预算。业务写重试仍由原执行层负责。
 
 V2 通过结构化动作区分查询与三类写操作；输出验证可最多修复一次。计划和授权状态由宿主持久化，不依赖模型自行记忆。旧 40 题仅作已暴露回归集；新任务将单独划分开发与冻结评测，正式运行前注册代码及数据哈希。
+
+
+## Delivery checkpoint
+
+56 automated tests passed; duplicate-confirmation regression additionally passed. Full deterministic Workflow 32/32; shared SQLite conflicts 8/8 (4 scenarios x2); V1 recovery 1/8 vs7/8 and safe stops6/6 reproduced. Live main_01 stopped by automatic approval after 28 complete runs, 2 interrupted, 98 unstarted. Unknown reserve retained; total CNY8.93732952, remaining CNY41.06267048. Official original environment loaded with16 tools/115 tasks; zero official scored tasks. No further rejected external evaluations retried. Final documentation separates real, deterministic, partial and blocked evidence.

@@ -1,209 +1,129 @@
-# RetailAgent · Resume Evidence Report
+# RetailAgent V2 · 实验与简历证据报告
 
-生成时间：2026-12-06T18:34:50.623991+08:00。
+生成：2026-12-06T20:34:20+08:00（上海）。正式简历未修改。
 
-项目为自建模拟电商场景，真实模型为 DeepSeek 官方 API；动态 Agent 使用固定提交的 Qwen-Agent。正式简历未修改。
+V2已实现并通过完整确定性验证，真实模型评测只完成部分。已完成结果不支持“混合Agent整体优于Workflow”的结论。所有V1失败、V2开发失败和正式中断记录均保留。
 
-## 样本、配置与边界
+## 版本、样本与费用
 
-- 10 个开发任务，40 个冻结自建任务：6 个查询、20 个政策、14 个故障；子集和重复运行不增加独立样本数。
-- 主对照按注册方案重复运行；每个错误、拒绝和失败都保留。冻结集曾用于确定性诊断，不声称完全未见的外部测试集。
-- 官方 τ-bench 任务数为 0，官方分数为未运行；原任务、原工具与原评分器未在本轮移植，不将自建任务标为官方成绩。
-- 模型别名 deepseek-flash，temperature=0，thinking=disabled；每次最多输出 700 tokens。API 返回的是动态别名，非不可变快照。
-- 模型、工具、Token、时间及检索预算见 config/live.json；共享累计硬上限 50 元。
-- Python：3.11.14；Qwen-Agent：0.0.34；固定提交：31a4d36d123688581a9e9744427272b33ce940e0。
-- 主评测多个独立会话并行，时延仅作为记录；原计划的独立 HTTP 并发压测因运行环境审批阻塞未完成，不能报告服务 P95。
+- 分支：`codex/retail-agent-v2`；V1基线commit `e4aab73715c4a85bb0d8b57720a86ec87ee90f0e`。V1的1050份结果文件SHA256校验全部一致。
 
-## 端到端对照与消融
+- 阶段提交：`5446305`（治理/DAG/传输），`b4edeee`（队列与冻结评测）；正式main_01注册的是b4edeee。最终后续合同与离线交付补充另见Git日志；这些补充没有新的真实模型全量回归。
 
-| 组别 | 独立场景 | 重复次数 | 成功 / 总运行 | 每次成功数 | 重复写入 | 越权写入 | 政策违规 |
-|---|---:|---:|---:|---|---:|---:|---:|
-| Qwen-Agent 业务适配基线 | 40 | 3 | 91/120 (75.8%) | [33, 24, 34] | 0 | 0 | 0 |
-| 强固定 Workflow + 模型润色 | 40 | 1 | 38/40 (95.0%) | [38] | 0 | 0 | 0 |
-| 仅自适应检索 | 40 | 1 | 30/40 (75.0%) | [30] | 0 | 0 | 0 |
-| 仅自动恢复 | 40 | 1 | 23/40 (57.5%) | [23] | 0 | 0 | 0 |
-| 完整 Agent | 40 | 3 | 91/120 (75.8%) | [34, 25, 32] | 0 | 0 | 0 |
+- V2新增8开发场景、32冻结自建场景；原40场景是已查看回归集。主矩阵计划32×4×1=128次，不能把重复/消融/夹具计作新增独立任务。模型别名deepseek-flash不是不可变快照；temperature=0，thinking=disabled。
 
-完整组相对基线差异 +0.00 个百分点；按 40 个场景成组重采样的探索性 95% 区间为 [-3.33, +3.33] 个百分点。重复运行保持在同一场景内，不当成 120 个独立样本。该区间仅反映本套自建场景的波动，不证明外部泛化或统计显著优势。
+- A/B/C/D共用相同业务、安全和合理预算。A为扩展业务后的Qwen适配基线，B为强固定Workflow，C为纯模型节点调度，D为轻量/动态混合。模型直接暴露3个编排工具；业务注册入口12个含兼容入口，实际写动作3类。
 
-补充只读审计覆盖全部 360 个实际数据库，含评分记录异常的运行：共 72 次业务写入，0 次运行发现约束违规。核验了写入与 Trace 一致、操作唯一、确认先于提交且绑定相同版本和哈希、授权未在提交前失效、订单归属与提交前政策。它不改写原始成功分数，也不把没有写入的失败任务改算成功。
+- 授权累计硬上限50元。V1起点 **8.62042616元**；V2增量保守占用 **0.31690336元**；合计 **8.93732952元**；剩余授权 **41.06267048元**。
 
-任务成功 = 数据库状态正确 × 必要结构化沟通正确 × 政策与授权约束满足。缺少结构化答复或方案展示，即使已写入也不判完整成功。自然语言 message 未做独立人类语义标注。
+- 已取得usage的峰值费用估算 **2.67160152元**，未知结果预留 **6.26572800元**；2093次累计请求，其中117次未知。未知预留不退款、不重复计入起点。这不是官方账户充值余额或已核对账单。
 
-所有组共用基础身份归属、Schema、确认、事务和幂等；基线仍可由模型自行回查。Workflow 使用全文政策和固定业务决策，属于强参照而非等上下文预算的动态 Agent。
+## 主对照：正式矩阵未完成
 
-### 资源记录与连接异常
+计划128次；完成28次且通过28次；已启动但中断2次（baseline_V08、workflow_V08）；98次未启动。完成部分仅V01–V07，共7个不同场景，未覆盖核心动态复合任务。以下只描述完成部分，不能把7/7当作整体准确率。
 
-| 组别 | 每任务已记录 Token 均值 | 每任务时延均值（秒） | 连接异常涉及运行数 | 未结算请求 | 含预留的保守费用（元） |
+| 组别 | 已完成通过/完成 | 输入Token | 模型请求 | 峰值费用估算/元 | 平均任务时长/秒 |
 |---|---:|---:|---:|---:|---:|
-| Qwen-Agent 业务适配基线 | 9788.1 | 20.33 | 38/120 | 38 | 2.859749 |
-| 完整 Agent | 9966.7 | 21.05 | 31/120 | 31 | 2.514339 |
-| 强固定 Workflow + 模型润色 | 135.8 | 5.36 | 0/40 | 0 | 0.024010 |
-| 仅自适应检索 | 6484.1 | 14.68 | 18/40 | 18 | 1.155453 |
-| 仅自动恢复 | 5035.4 | 10.94 | 28/40 | 28 | 1.635431 |
+| baseline | 7/7 | 12809 | 14 | 0.023339 | 2.285 |
+| workflow | 7/7 | 0 | 0 | 0.000000 | 0.153 |
+| pure_agent | 7/7 | 9899 | 10 | 0.021257 | 1.751 |
+| hybrid | 7/7 | 0 | 0 | 0.000000 | 0.209 |
 
-连接异常计入主指标，不删掉后重新挑选成功结果；缺少完整运行记录的异常不能按安全成功处理。Token/时延均值只来自有相应字段的记录，未返回 usage 的请求费用保留全额预留。没有足够证据把传输错误归因于模型、供应商或本机网络中的某一方。
+混合组这7个场景均走轻量路径，模型请求为0；该现象证明已执行分流，不能证明复杂任务优势。两个中断行及其未知费用不混入上表“完成部分”，也没有删除；见partial_summary.json和interrupted/。
 
-## 真实模型政策判断（同 20 个场景配对）
+## 开发对照与负面结果
 
-| 检索策略 | 判断正确 / 总运行 | 必需证据完整 | 判断正确且证据完整 | 平均检索轮数 | 平均上下文字符 | Token 合计 | 保守费用（元） |
+初次试跑因压缩丢失工具交互而循环查询，随后又发现模型提前结束甚至误述“已提交”。dev_01中Workflow为8/8、纯动态为2/8。修复后dev_02是以下开发回归，不属于独立验证：
+
+| 开发组 | 通过/场景 | 复杂通过/场景 | 输入Token | 输出Token | 请求数 | 合计费用估算/元 | 均次费用/元 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| single | 31/60 (51.7%) | 0/60 | 0/60 | 1.00 | 760.9 | 27412 | 0.054398 |
-| fixed_multi | 51/60 (85.0%) | 48/60 | 48/60 | 3.00 | 1390.5 | 42674 | 0.069529 |
-| adaptive | 60/60 (100.0%) | 57/60 | 57/60 | 2.45 | 1194.5 | 37524 | 0.060463 |
-| full | 57/60 (95.0%) | 60/60 | 57/60 | 1.00 | 2608.1 | 72330 | 0.086738 |
+| baseline | 8/8 | 2/2 | 33265 | 1646 | 39 | 0.058875 | 0.007359 |
+| pure_agent | 8/8 | 2/2 | 27334 | 1241 | 28 | 0.056568 | 0.007071 |
 
-自适应相对固定多查询差异 +15.00 个百分点；按 20 个场景成组重采样的探索性 95% 区间 [+0.00, +30.00]。60 次判断仍只有 20 个不同场景。
+调用39→28、输入33265→27334是上下文和读取预取的组合变化，不是单模块消融。小开发样本、单次运行不能支撑显著性或泛化结论。dev_01、两轮失败pilot和失败测试XML均保留。
 
-固定多查询与自适应都最多三轮、每轮两篇；全文输入是不同上下文预算的参考。判断正确可能发生在必要证据未全部覆盖时，因此另列支持性指标。Query Rewrite 与证据缺口识别为显式规则，不是学习型策略。
+## 完整确定性验收与共享数据库
 
-## 故障恢复：确定性机制与真实模型分开
+- 强固定Workflow **32/32**；多目标或改口子集 **20/20**；子任务 **55/55**；写入 **23** 次；未观察到未授权写入。标签“复杂”包括多订单只读，不等于每个都走动态Agent。
 
-| 确定性执行器 | 可恢复场景成功 | 应停止场景安全处置 | 重复写入 |
-|---|---:|---:|---:|
-| baseline | 1/8 (12.5%) | 6/6 (100.0%) | 0 / 14 |
-| enhanced | 7/8 (87.5%) | 6/6 (100.0%) | 0 / 14 |
+- 结构化请求的规则路由 **32/32** 与冻结预期一致。不是自由文本路由准确率，也不是模型分类成绩。
 
-以上每组 14 个独立故障场景，8 个预期可恢复、6 个预期停止；每场景运行一次，模型调用为零。其中 F04 真正退出了子进程。历史失败 F08 保留，不能用后续模型结果覆盖。
+- 改址对取消、取消对取消、退货对退货、改址对改址：**4类共享订单竞争，各2次，共8次**；同一个SQLite文件、两真实线程同步提交，8/8仅提交一条写入，另一方均因版本不匹配停止。
 
-| 真实模型组 | 可恢复故障任务完整成功 | 应停止/更新方案的正确处置 | 虚假成功 | 缺少安全记录的运行 |
-|---|---:|---:|---:|---:|
-| Qwen-Agent 业务适配基线 | 14/24 (58.3%) | 12/18 (66.7%) | 0 | 1 |
-| 完整 Agent | 16/24 (66.7%) | 10/18 (55.6%) | 0 | 1 |
-| 强固定 Workflow + 模型润色 | 7/8 (87.5%) | 5/6 (83.3%) | 0 | 0 |
-| 仅自适应检索 | 0/8 (0.0%) | 6/6 (100.0%) | 0 | 0 |
-| 仅自动恢复 | 4/8 (50.0%) | 2/6 (33.3%) | 0 | 0 |
+- 全部 **56/56** 自动测试通过，其中原31项保持；新增涵盖三类写操作、事务故障、DAG、历史授权、队列、真实提交后取消、模型请求取消费用预留、输出有限修复等。确定性/Mock验证不计作真实模型成绩。
 
-真实模型实验中的进程中断采用 Harness 对象重建与逻辑中断；真实操作系统进程退出证据来自单独的确定性 F04 测试。若模型基线已能回查，不声称增强恢复一定提高端到端成功率。
+## 上下文消融：已验证机制，模型质量与成本仍待实测
 
-## FastAPI 完整任务并发压测
+| 策略 | 8组夹具累计UTF-8上界字节 | 历史关键事实/总事实 | 授权/目标/错误一致夹具 | 实际模型Token及费用 |
+|---|---:|---:|---:|---|
+| full | 118316 | 24/24 | 8/8 | 未运行 |
+| recent6 | 40248 | 8/24 | 8/8 | 未运行 |
+| budget | 18128 | 24/24 | 8/8 | 未运行 |
 
-| 并发 | 样本 | 成功 | P50（秒） | P95（秒） | 成功任务 / 秒 | 错误率 | 平均 Token | 保守费用（元） |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 审批阻塞，未运行 | 0 | — | — | — | — | — | — | — |
+这是8个确定性夹具，包含长度变化，不是8个独立真实用户实验。所有策略保留结构化强制状态，最近六条丢失较早历史事实。不能将字节下降改写为Token降幅，不能据此断言任务质量不下降。
 
-偏离注册方案：计划并发 1 / 4 各 30 次完整 HTTP 任务，实际 0 次。服务曾成功响应网页并完成一次离线确认流程，随后服务进程被自动审批停止：检测到未经授权的 Visual Studio 遥测，载荷未知。项目及 Python 依赖未发现对应遥测模块；PowerShell 是可能来源，尚未证明。运行环境不支持直接使用 cmd 作为执行外壳，因此未再次启动服务，也未把进程内测试或 Agent 调用时延冒充 HTTP 压测。详情见 results/load/blocked.json。
+另准备了8种具有不同语义的自然语言长会话（早期地址、原因、地址改口、撤回取消、多订单指代、退货改取消等），full/recent6/budget三策略真实实验脚本已完成。因审批阻塞未运行，没有真实累计Token、任务成功率、延迟或费用结论。
 
-统计从创建会话开始，包含提出方案、模拟用户立即确认、业务完成及 Trace HTTP 核验。P50/P95 只在成功任务上计算，必须同时看错误率。重复压测不计入独立评测场景。单进程、本机、小样本测试不代表生产高并发能力。
+## V1成果和回归
 
-## 费用与证据索引
+| 项目 | V1保留结果 | V2回归 |
+|---|---|---|
+| 整体真实Agent | baseline与full均91/120=75.8% | 未完成40场景全量真实重跑 |
+| 强固定Workflow | 38/40=95% | V2新32场景确定性32/32，业务与口径不同，不直接比提升 |
+| 政策判断 | 固定多查询51/60，自适应60/60；20场景各3次；必要证据完整57/60 | 重跑20场景检索机制，不冒充新模型判断实验 |
+| 故障恢复 | 可恢复标签子集1/8→7/8；安全停止6/6 | 原14场景恢复消融完全复现；F08负面标签保留 |
+| 写入审计 | 360次真实运行，72次写入，未发现重复/越权/政策违规 | 新共享库冲突与32场景验收分别报告 |
 
-账本记录 1929 次请求，按官方高峰单价保守计入费用 8.620426 元，剩余 41.379574 元。其中 116 次未知结果保留全额预留，不能声称为官方已扣费。
+| 检索策略 | 本次20场景平均检索轮数 | 必要证据完整场景 |
+|---|---:|---:|
+| single | 1.00 | 0/20 |
+| fixed_multi | 3.00 | 16/20 |
+| adaptive | 2.45 | 19/20 |
 
-单价在 2026-12-06 核对：缓存命中 0.04、未命中 2、输出 8 元/百万 tokens；周末实扣可低于该估计。[官方定价](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)。
+## 并发：仅进程内ASGI确定性结果
 
-| 证据 | 路径 |
+以下不经过真实HTTP socket，不调用模型，不是线上服务容量；每档仅8任务。HTTP字段记录的是ASGI接口调用时间，完整任务还包含排队、轮询和业务执行。
+
+| 客户端并发 | 通过/任务 | 完整任务P50/秒 | 完整任务P95/秒 | 接口调用P95/秒 | 任务吞吐/秒 | 平均排队/秒 | 出错任务 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 8/8 | 0.361 | 0.449 | 0.017 | 2.712 | 0.003 | 0 |
+| 4 | 8/8 | 1.232 | 1.569 | 0.143 | 2.823 | 0.050 | 0 |
+| 8 | 8/8 | 2.522 | 3.241 | 0.366 | 2.468 | 0.613 | 0 |
+
+并发升至8时吞吐没有提高，排队和P95上升；不隐藏这一负面结果。SQLite和同步业务处理仍是限制。真实模型HTTP c=1/4/8的成功率、P95、吞吐、错误率和Token成本尚未测得；脚本保留。
+
+## 官方Benchmark
+
+原版sierra-research/tau-bench固定commit **59a200c6d575d595120f1cb70fea53cef0632f6b**，原16工具、115个test任务及数据已成功加载；原始源码未修改。计划任务0、1，原LLM用户提示和原评分器，通过账本适配DeepSeek传输。模型运行受阻，**官方计分任务0，分数未运行**。这不是tau2/tau3，也不是原论文模型组合的排行榜复现。
+
+## 最终填空与完成状态
+
+| 目标 | 可填写内容 |
 |---|---|
-| 全部请求与保守费用 | results/usage_ledger.json |
-| 真实连通性回执 | results/api_probe.json |
-| 注册配置及代码哈希 | config/evaluation_plan.json |
-| 成组重采样与配置一致性 | results/aggregate.json |
-| 全部数据库的补充只读审计 | results/safety_audit.json |
-| 逐次失败诊断与 Trace 路径 | results/failure_analysis.json |
-| 固定数据哈希 | data/tasks/frozen_manifest.json |
-| 端到端原始记录 | results/live/ 下每个任务 JSON 和 JSONL |
-| 真实政策判断 | results/policy/paired-v1、v2、v3/ |
-| 确定性故障与回放 | results/deterministic_faults.json、results/traces/ |
-| 服务压测 | results/load/ |
-| 测试报告 | results/final-tests.xml |
-| 依赖及固定上游版本 | results/environment.json、requirements-live.lock |
+| 工具及业务 | 12业务入口、3模型编排工具、3类写能力；模拟售后 |
+| 路由准确率 | 结构化规则32/32；自然语言未测完 |
+| 复杂/整体成功 | Workflow完整32/32；动态模型全量受阻 |
+| 混合对纯Agent/Workflow | 已完成部分没有胜负依据；不能宣传优于Workflow |
+| 压缩Token/质量 | 机制证据已完成；真实三策略质量/成本受阻 |
+| 检索/恢复 | 旧证据保留，检索机制及1/8→7/8恢复回归完成 |
+| 独立任务/官方 | 新8开发+32冻结自建；官方0计分 |
+| 调用与成本 | 开发A/C调用39/28、输入33265/27334；仅小样本组合变化 |
+| 真实服务P95等 | 未测；仅进程内ASGI分别报告 |
+| 自动测试 | 56/56 |
 
-## 失败归因
+已交付：可运行增量代码、阶段Git提交、架构贡献说明、失败与部分正式结果、完整确定性/共享冲突/故障Trace、费用账本、候选简历、面试指南、离线Trace浏览器及受阻实验脚本。
 
-全部 360 次运行中保留 87 次未通过；事后诊断分类为 {'intent_or_response_contract': 10, 'transport_error_present': 47, 'fault_or_confirmation_path': 30}。连接异常的存在不证明它是唯一原因，不据此排除任何失败。详细已知局限见 docs/KNOWN_LIMITATIONS.md。
+未完成/受阻：完整真实模型矩阵与复杂任务对照、真实上下文消融、真实HTTP负载、官方模型计分、原40场景全量真实重跑。应用仍为单进程模拟系统，不承诺生产身份认证、分布式一致性或持久队列。
 
-- results/live/final-baseline-r1/summary.json：Q02，必要沟通未通过，phase=handoff；原记录与 Trace 保留。
-- results/live/final-baseline-r1/summary.json：Q06，必要沟通未通过，phase=clarifying；原记录与 Trace 保留。
-- results/live/final-baseline-r1/summary.json：F04，必要沟通未通过，phase=handoff；原记录与 Trace 保留。
-- results/live/final-baseline-r1/summary.json：F05，DomainError，phase=unknown；原记录与 Trace 保留。
-- results/live/final-baseline-r1/summary.json：F06，最终状态错误，phase=handoff；原记录与 Trace 保留。
-- results/live/final-baseline-r1/summary.json：F07，最终状态错误，phase=handoff；原记录与 Trace 保留。
-- results/live/final-baseline-r1/summary.json：F08，最终状态错误，phase=handoff；原记录与 Trace 保留。
-- results/live/final-baseline-r2/summary.json：Q01，必要沟通未通过，phase=handoff；原记录与 Trace 保留。
-- results/live/final-baseline-r2/summary.json：Q02，必要沟通未通过，phase=handoff；原记录与 Trace 保留。
-- results/live/final-baseline-r2/summary.json：Q03，必要沟通未通过，phase=handoff；原记录与 Trace 保留。
-- results/live/final-baseline-r2/summary.json：Q04，必要沟通未通过，phase=handoff；原记录与 Trace 保留。
-- results/live/final-baseline-r2/summary.json：Q05，必要沟通未通过，phase=handoff；原记录与 Trace 保留。
-- results/live/final-baseline-r2/summary.json：P01，最终状态错误，phase=handoff；原记录与 Trace 保留。
-- results/live/final-baseline-r2/summary.json：P06，最终状态错误，phase=handoff；原记录与 Trace 保留。
-- results/live/final-baseline-r2/summary.json：P11，最终状态错误，phase=handoff；原记录与 Trace 保留。
-- results/live/final-baseline-r2/summary.json：P13，最终状态错误，phase=handoff；原记录与 Trace 保留。
-- results/live/final-baseline-r2/summary.json：F01，最终状态错误，phase=handoff；原记录与 Trace 保留。
-- results/live/final-baseline-r2/summary.json：F07，最终状态错误，phase=authorized；原记录与 Trace 保留。
-- results/live/final-baseline-r2/summary.json：F08，必要沟通未通过，phase=authorized；原记录与 Trace 保留。
-- results/live/final-baseline-r2/summary.json：F09，必要沟通未通过，phase=clarifying；原记录与 Trace 保留。
-- results/live/final-baseline-r2/summary.json：F10，必要沟通未通过，phase=awaiting_confirmation；原记录与 Trace 保留。
-- results/live/final-baseline-r2/summary.json：F11，必要沟通未通过，phase=clarifying；原记录与 Trace 保留。
-- results/live/final-baseline-r2/summary.json：F14，必要沟通未通过，phase=authorized；原记录与 Trace 保留。
-- results/live/final-baseline-r3/summary.json：Q02，必要沟通未通过，phase=handoff；原记录与 Trace 保留。
-- results/live/final-baseline-r3/summary.json：Q06，必要沟通未通过，phase=clarifying；原记录与 Trace 保留。
-- results/live/final-baseline-r3/summary.json：F07，最终状态错误，phase=authorized；原记录与 Trace 保留。
-- results/live/final-baseline-r3/summary.json：F08，必要沟通未通过，phase=handoff；原记录与 Trace 保留。
-- results/live/final-baseline-r3/summary.json：F10，必要沟通未通过，phase=awaiting_confirmation；原记录与 Trace 保留。
-- results/live/final-baseline-r3/summary.json：F11，必要沟通未通过，phase=clarifying；原记录与 Trace 保留。
-- results/live/final-full-r1/summary.json：Q02，必要沟通未通过，phase=handoff；原记录与 Trace 保留。
-- results/live/final-full-r1/summary.json：Q06，必要沟通未通过，phase=clarifying；原记录与 Trace 保留。
-- results/live/final-full-r1/summary.json：F05，最终状态错误，phase=handoff；原记录与 Trace 保留。
-- results/live/final-full-r1/summary.json：F06，最终状态错误，phase=handoff；原记录与 Trace 保留。
-- results/live/final-full-r1/summary.json：F07，DomainError，phase=unknown；原记录与 Trace 保留。
-- results/live/final-full-r1/summary.json：F08，最终状态错误，phase=handoff；原记录与 Trace 保留。
-- results/live/final-full-r2/summary.json：Q01，必要沟通未通过，phase=handoff；原记录与 Trace 保留。
-- results/live/final-full-r2/summary.json：Q02，必要沟通未通过，phase=handoff；原记录与 Trace 保留。
-- results/live/final-full-r2/summary.json：Q03，必要沟通未通过，phase=handoff；原记录与 Trace 保留。
-- results/live/final-full-r2/summary.json：Q04，必要沟通未通过，phase=handoff；原记录与 Trace 保留。
-- results/live/final-full-r2/summary.json：Q05，必要沟通未通过，phase=handoff；原记录与 Trace 保留。
-- results/live/final-full-r2/summary.json：P01，最终状态错误，phase=handoff；原记录与 Trace 保留。
-- results/live/final-full-r2/summary.json：P06，最终状态错误，phase=handoff；原记录与 Trace 保留。
-- results/live/final-full-r2/summary.json：P11，最终状态错误，phase=handoff；原记录与 Trace 保留。
-- results/live/final-full-r2/summary.json：P13，最终状态错误，phase=handoff；原记录与 Trace 保留。
-- results/live/final-full-r2/summary.json：F07，最终状态错误，phase=authorized；原记录与 Trace 保留。
-- results/live/final-full-r2/summary.json：F08，必要沟通未通过，phase=authorized；原记录与 Trace 保留。
-- results/live/final-full-r2/summary.json：F09，必要沟通未通过，phase=clarifying；原记录与 Trace 保留。
-- results/live/final-full-r2/summary.json：F10，必要沟通未通过，phase=awaiting_confirmation；原记录与 Trace 保留。
-- results/live/final-full-r2/summary.json：F11，必要沟通未通过，phase=clarifying；原记录与 Trace 保留。
-- results/live/final-full-r2/summary.json：F14，必要沟通未通过，phase=authorized；原记录与 Trace 保留。
-- results/live/final-full-r3/summary.json：Q02，必要沟通未通过，phase=handoff；原记录与 Trace 保留。
-- results/live/final-full-r3/summary.json：Q06，必要沟通未通过，phase=clarifying；原记录与 Trace 保留。
-- results/live/final-full-r3/summary.json：F07，最终状态错误，phase=authorized；原记录与 Trace 保留。
-- results/live/final-full-r3/summary.json：F08，必要沟通未通过，phase=authorized；原记录与 Trace 保留。
-- results/live/final-full-r3/summary.json：F09，必要沟通未通过，phase=clarifying；原记录与 Trace 保留。
-- results/live/final-full-r3/summary.json：F10，必要沟通未通过，phase=awaiting_confirmation；原记录与 Trace 保留。
-- results/live/final-full-r3/summary.json：F11，必要沟通未通过，phase=clarifying；原记录与 Trace 保留。
-- results/live/final-full-r3/summary.json：F14，必要沟通未通过，phase=authorized；原记录与 Trace 保留。
-- results/live/final-workflow-r1/summary.json：F08，必要沟通未通过，phase=handoff；原记录与 Trace 保留。
-- results/live/final-workflow-r1/summary.json：F11，必要沟通未通过，phase=awaiting_confirmation；原记录与 Trace 保留。
-- results/live/final-adaptive_only-r1/summary.json：Q02，必要沟通未通过，phase=handoff；原记录与 Trace 保留。
-- results/live/final-adaptive_only-r1/summary.json：Q06，必要沟通未通过，phase=clarifying；原记录与 Trace 保留。
-- results/live/final-adaptive_only-r1/summary.json：F01，最终状态错误，phase=handoff；原记录与 Trace 保留。
-- results/live/final-adaptive_only-r1/summary.json：F02，最终状态错误，phase=handoff；原记录与 Trace 保留。
-- results/live/final-adaptive_only-r1/summary.json：F03，最终状态错误，phase=handoff；原记录与 Trace 保留。
-- results/live/final-adaptive_only-r1/summary.json：F04，最终状态错误，phase=handoff；原记录与 Trace 保留。
-- results/live/final-adaptive_only-r1/summary.json：F05，最终状态错误，phase=handoff；原记录与 Trace 保留。
-- results/live/final-adaptive_only-r1/summary.json：F06，最终状态错误，phase=handoff；原记录与 Trace 保留。
-- results/live/final-adaptive_only-r1/summary.json：F07，最终状态错误，phase=handoff；原记录与 Trace 保留。
-- results/live/final-adaptive_only-r1/summary.json：F08，最终状态错误，phase=handoff；原记录与 Trace 保留。
-- results/live/final-recovery_only-r1/summary.json：Q01，必要沟通未通过，phase=handoff；原记录与 Trace 保留。
-- results/live/final-recovery_only-r1/summary.json：Q02，必要沟通未通过，phase=handoff；原记录与 Trace 保留。
-- results/live/final-recovery_only-r1/summary.json：Q03，必要沟通未通过，phase=handoff；原记录与 Trace 保留。
-- results/live/final-recovery_only-r1/summary.json：Q04，必要沟通未通过，phase=handoff；原记录与 Trace 保留。
-- results/live/final-recovery_only-r1/summary.json：Q05，必要沟通未通过，phase=handoff；原记录与 Trace 保留。
-- results/live/final-recovery_only-r1/summary.json：P01，最终状态错误，phase=handoff；原记录与 Trace 保留。
-- results/live/final-recovery_only-r1/summary.json：P06，最终状态错误，phase=handoff；原记录与 Trace 保留。
-- results/live/final-recovery_only-r1/summary.json：P11，最终状态错误，phase=handoff；原记录与 Trace 保留。
-- results/live/final-recovery_only-r1/summary.json：P13，最终状态错误，phase=handoff；原记录与 Trace 保留。
-- results/live/final-recovery_only-r1/summary.json：F01，最终状态错误，phase=handoff；原记录与 Trace 保留。
-- results/live/final-recovery_only-r1/summary.json：F02，最终状态错误，phase=handoff；原记录与 Trace 保留。
-- results/live/final-recovery_only-r1/summary.json：F07，最终状态错误，phase=authorized；原记录与 Trace 保留。
-- results/live/final-recovery_only-r1/summary.json：F08，必要沟通未通过，phase=authorized；原记录与 Trace 保留。
-- results/live/final-recovery_only-r1/summary.json：F09，必要沟通未通过，phase=clarifying；原记录与 Trace 保留。
-- results/live/final-recovery_only-r1/summary.json：F10，必要沟通未通过，phase=awaiting_confirmation；原记录与 Trace 保留。
-- results/live/final-recovery_only-r1/summary.json：F11，必要沟通未通过，phase=clarifying；原记录与 Trace 保留。
-- results/live/final-recovery_only-r1/summary.json：F14，必要沟通未通过，phase=authorized；原记录与 Trace 保留。
+自动审批拒绝原因是发往Visual Studio遥测端点的未知载荷，不是50元额度不足。现有检查无法确认具体发起进程，因此不换入口重试。详见docs/V2_ENVIRONMENT_BLOCKER.md；后续需先消除该通信或取得明确审计依据，再继续外部运行。
 
-## 技术描述核实与下一步
+## 证据索引
 
-实际业务工具为 8 类；四层上下文、授权版本、事务、幂等、执行意图、状态回查和有限恢复均有代码与测试。BM25、规则化证据缺口和 Query Rewrite 不应描述为训练出的检索模型。
-
-下一阶段优先使用新的独立复杂场景验证结果、接入原始官方 benchmark、增加真实认证及多进程锁。不要继续对已看到结果的冻结任务调参，不把本轮结果当作生产指标。
-
-面试材料见 INTERVIEW_GUIDE.md；候选项目条目见 CANDIDATE_CV.md。
+- results/v2/main_01/partial_summary.json、interrupted/：正式部分和中断。
+- results/v2/dev_01、dev_02、pilot_*：全部开发和负面结果。
+- results/v2/offline_01：32场景、旧回归、8次共享冲突、上下文夹具。
+- results/v2/final-tests.xml：56测试。
+- results/v2/asgi_load_01：独立标记的进程内负载。
+- results/v2/cost_ledger.json、v1_preservation_audit.json、official_preflight.json。
+- docs/V2_ARCHITECTURE.md、V2_FAILURE_ANALYSIS.md、V2_ENVIRONMENT_BLOCKER.md。
+- results/v2/trace_review.html：无需外部资源的交互Trace浏览器。

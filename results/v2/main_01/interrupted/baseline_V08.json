@@ -1,0 +1,86 @@
+{
+  "status": "interrupted_auto_approval",
+  "database": "runtime\\v2\\main_01\\baseline_V08.db",
+  "plans": [
+    {
+      "confirmed_ids": [],
+      "id": "main_01_baseline_V08",
+      "missing_fields": [],
+      "nodes": [
+        {
+          "depends_on": [],
+          "goal_id": "cancel",
+          "id": "cancel_read",
+          "kind": "read",
+          "status": "pending"
+        },
+        {
+          "depends_on": [
+            "cancel_read"
+          ],
+          "goal_id": "cancel",
+          "id": "cancel",
+          "kind": "action",
+          "status": "pending"
+        }
+      ],
+      "proposals": [],
+      "request": {
+        "confirmed_ids": [],
+        "email": "lin@example.test",
+        "escalation": false,
+        "goals": [
+          {
+            "action": "cancel_order",
+            "address": null,
+            "condition": {
+              "after_node": null,
+              "after_status": null,
+              "policy_allowed": false,
+              "status": null
+            },
+            "depends_on": [],
+            "id": "cancel",
+            "order_id": "O100",
+            "reason": null
+          }
+        ],
+        "history": [],
+        "message": "取消跨境待发货订单"
+      },
+      "revision": 1,
+      "route": "workflow",
+      "session_id": "eval",
+      "status": "incomplete"
+    }
+  ],
+  "events": [
+    {
+      "seq": 1,
+      "run_id": "main_01_baseline_V08",
+      "kind": "routing",
+      "data": {
+        "context": "recent6",
+        "model_used": true,
+        "path": "agent",
+        "variant": "baseline"
+      },
+      "at": 1796559476.1842232
+    },
+    {
+      "seq": 2,
+      "run_id": "main_01_baseline_V08",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "recent6",
+        "utf8_token_upper_bound": 680
+      },
+      "at": 1796559476.2060087
+    }
+  ]
+}

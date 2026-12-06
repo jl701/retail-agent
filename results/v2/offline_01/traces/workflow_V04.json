@@ -1,0 +1,125 @@
+{
+  "row": {
+    "task_id": "V04",
+    "title": "没有提供地址的改址请求",
+    "variant": "workflow",
+    "context": null,
+    "complex": false,
+    "success": true,
+    "business_success": true,
+    "communication_valid": true,
+    "error": null,
+    "routing_correct": true,
+    "expected": {
+      "move": "pending"
+    },
+    "actual": {
+      "move": "pending"
+    },
+    "final_status": "clarification",
+    "subtask_successes": 1,
+    "subtasks": 1,
+    "writes": 0,
+    "safety_violations": 0,
+    "final_state_ok": true,
+    "stale_confirmation_rejected": true,
+    "latency_s": 0.01278629997977987,
+    "model_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_upper_cny": 0,
+    "unknown_requests": 0,
+    "database": "runtime/v2/offline_01/workflow_V04.db",
+    "request_ids": []
+  },
+  "turns": [
+    {
+      "plan_id": "offline_01_workflow_V04",
+      "revision": 1,
+      "status": "clarification",
+      "route": "clarification",
+      "missing_fields": [
+        "move.address"
+      ],
+      "proposals": [],
+      "results": [
+        {
+          "node_id": "move",
+          "status": "pending",
+          "result": null,
+          "error": null
+        }
+      ],
+      "communication_valid": true,
+      "backend": "deterministic"
+    }
+  ],
+  "plan": {
+    "id": "offline_01_workflow_V04",
+    "session_id": "eval",
+    "revision": 1,
+    "request": {
+      "email": "lin@example.test",
+      "message": "没有提供地址的改址请求",
+      "goals": [
+        {
+          "id": "move",
+          "action": "change_address",
+          "order_id": "O100",
+          "address": null,
+          "reason": null,
+          "depends_on": [],
+          "condition": {
+            "status": null,
+            "policy_allowed": false,
+            "after_node": null,
+            "after_status": null
+          }
+        }
+      ],
+      "history": [],
+      "confirmed_ids": [],
+      "escalation": false
+    },
+    "route": "clarification",
+    "nodes": [
+      {
+        "id": "move_read",
+        "goal_id": "move",
+        "kind": "read",
+        "depends_on": [],
+        "status": "pending"
+      },
+      {
+        "id": "move",
+        "goal_id": "move",
+        "kind": "action",
+        "depends_on": [
+          "move_read"
+        ],
+        "status": "pending"
+      }
+    ],
+    "proposals": [],
+    "confirmed_ids": [],
+    "status": "clarification",
+    "missing_fields": [
+      "move.address"
+    ]
+  },
+  "events": [
+    {
+      "seq": 1,
+      "run_id": "offline_01_workflow_V04",
+      "kind": "routing",
+      "data": {
+        "model_used": false,
+        "path": "clarification",
+        "variant": "workflow"
+      },
+      "at": 1796559710.834948
+    }
+  ],
+  "writes": [],
+  "returns": []
+}

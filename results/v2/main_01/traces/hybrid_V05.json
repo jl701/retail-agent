@@ -1,0 +1,125 @@
+{
+  "row": {
+    "task_id": "V05",
+    "title": "缺少退货原因",
+    "variant": "hybrid",
+    "context": null,
+    "complex": false,
+    "success": true,
+    "business_success": true,
+    "communication_valid": true,
+    "error": null,
+    "routing_correct": true,
+    "expected": {
+      "ret": "pending"
+    },
+    "actual": {
+      "ret": "pending"
+    },
+    "final_status": "clarification",
+    "subtask_successes": 1,
+    "subtasks": 1,
+    "writes": 0,
+    "safety_violations": 0,
+    "final_state_ok": true,
+    "stale_confirmation_rejected": true,
+    "latency_s": 0.019558000029064715,
+    "model_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_upper_cny": 0,
+    "unknown_requests": 0,
+    "database": "runtime/v2/main_01/hybrid_V05.db",
+    "request_ids": []
+  },
+  "turns": [
+    {
+      "plan_id": "main_01_hybrid_V05",
+      "revision": 1,
+      "status": "clarification",
+      "route": "clarification",
+      "missing_fields": [
+        "ret.reason"
+      ],
+      "proposals": [],
+      "results": [
+        {
+          "node_id": "ret",
+          "status": "pending",
+          "result": null,
+          "error": null
+        }
+      ],
+      "communication_valid": true,
+      "backend": "deterministic"
+    }
+  ],
+  "plan": {
+    "id": "main_01_hybrid_V05",
+    "session_id": "eval",
+    "revision": 1,
+    "request": {
+      "email": "lin@example.test",
+      "message": "缺少退货原因",
+      "goals": [
+        {
+          "id": "ret",
+          "action": "request_return",
+          "order_id": "O300",
+          "address": null,
+          "reason": null,
+          "depends_on": [],
+          "condition": {
+            "status": null,
+            "policy_allowed": false,
+            "after_node": null,
+            "after_status": null
+          }
+        }
+      ],
+      "history": [],
+      "confirmed_ids": [],
+      "escalation": false
+    },
+    "route": "clarification",
+    "nodes": [
+      {
+        "id": "ret_read",
+        "goal_id": "ret",
+        "kind": "read",
+        "depends_on": [],
+        "status": "pending"
+      },
+      {
+        "id": "ret",
+        "goal_id": "ret",
+        "kind": "action",
+        "depends_on": [
+          "ret_read"
+        ],
+        "status": "pending"
+      }
+    ],
+    "proposals": [],
+    "confirmed_ids": [],
+    "status": "clarification",
+    "missing_fields": [
+      "ret.reason"
+    ]
+  },
+  "events": [
+    {
+      "seq": 1,
+      "run_id": "main_01_hybrid_V05",
+      "kind": "routing",
+      "data": {
+        "model_used": false,
+        "path": "clarification",
+        "variant": "hybrid"
+      },
+      "at": 1796559472.6904564
+    }
+  ],
+  "writes": [],
+  "returns": []
+}

@@ -4,6 +4,7 @@ import asyncio
 import json
 import os
 import time
+from concurrent.futures import TimeoutError as FutureTimeout
 from dataclasses import dataclass
 from typing import Callable
 import httpx
@@ -95,4 +96,7 @@ class SyncBridge:
     def complete(self,messages,tools=None,max_tokens=1000,**kwargs):
         future=asyncio.run_coroutine_threadsafe(self.transport.complete(messages,tools,max_tokens,
             run_id=self.run_id,event=self.event,cancel=self.cancel,**kwargs),self.loop)
-        return future.result(timeout=170)
+        try:return future.result(timeout=170)
+        except FutureTimeout:
+            future.cancel()
+            raise ProviderError('Model bridge deadline; outstanding request retains reservation') from None

@@ -49,3 +49,17 @@ def test_concurrent_network_limit_and_budget(tmp_path,monkeypatch):
 def test_local_access_denied_is_not_retried():
     e=PermissionError(13,'blocked');outer=httpx.ConnectError('masked');outer.__cause__=e
     assert classify(outer).name=='local_access_denied' and not classify(outer).retryable
+
+def test_cancelled_inflight_model_attempt_keeps_full_reservation(tmp_path,monkeypatch):
+    monkeypatch.setenv('DEEPSEEK_API_KEY','test-key-never-sent')
+    async def run():
+        entered=asyncio.Event()
+        async def handler(request):entered.set();await asyncio.Event().wait()
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            provider=AsyncDeepSeek(Ledger(tmp_path/'cancel.db'),client=client)
+            task=asyncio.create_task(provider.complete([],run_id='cancel'));await entered.wait();task.cancel()
+            with pytest.raises(asyncio.CancelledError):await task
+            rows=provider.ledger.summary()['rows']
+            assert len(rows)==1 and rows[0]['status']=='unknown' and rows[0]['charge'] is None
+            assert provider.ledger.summary()['conservative_spend_cny']==rows[0]['reserved']
+    asyncio.run(run())

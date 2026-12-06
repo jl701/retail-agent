@@ -50,6 +50,7 @@ class Engine:
                 'missing_fields':self.plan['missing_fields'],'proposals':self.plan['proposals'],
                 'results':[{'node_id':n['id'],'status':n['status'],'result':n.get('result'),'error':n.get('error')} for n in self.plan['nodes'] if n['kind']=='action']}
     def confirm(self,ids):
+        if len(ids)!=len(set(ids)):raise DomainError('DUPLICATE_CONFIRMATION')
         available={p['proposal_id']:p for p in self.plan['proposals']}
         if not ids or any(x not in available for x in ids):raise DomainError('STALE_CONFIRMATION')
         # Validate every requested ID before granting any authorizations.
