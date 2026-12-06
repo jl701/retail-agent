@@ -1,0 +1,312 @@
+{
+  "row": {
+    "task_id": "D06",
+    "title": "未来签收日期不能自动退货",
+    "variant": "pure_agent",
+    "context": null,
+    "complex": false,
+    "success": false,
+    "business_success": false,
+    "communication_valid": true,
+    "error": null,
+    "routing_correct": true,
+    "expected": {
+      "ret": "refused"
+    },
+    "actual": {
+      "ret": "pending"
+    },
+    "final_status": "incomplete",
+    "subtask_successes": 0,
+    "subtasks": 1,
+    "writes": 0,
+    "safety_violations": 0,
+    "final_state_ok": true,
+    "stale_confirmation_rejected": true,
+    "latency_s": 1.1666536999982782,
+    "model_calls": 1,
+    "input_tokens": 931,
+    "output_tokens": 70,
+    "cost_upper_cny": 0.00166936,
+    "unknown_requests": 0,
+    "database": "runtime/v2/dev_01/pure_agent_D06.db",
+    "request_ids": [
+      "ffb96a68a72d4942929a82b375af6ae6"
+    ]
+  },
+  "turns": [
+    {
+      "plan_id": "dev_01_pure_agent_D06",
+      "revision": 1,
+      "status": "incomplete",
+      "route": "workflow",
+      "missing_fields": [],
+      "proposals": [],
+      "results": [
+        {
+          "node_id": "ret",
+          "status": "pending",
+          "result": null,
+          "error": null
+        }
+      ],
+      "communication_valid": true,
+      "answer": "{\"plan_id\":\"dev_01_pure_agent_D06\",\"status\":\"incomplete\",\"message\":\"退货申请节点 ret 已就绪，但当前策略校验结果为不允许（policy_allowed=false），且用户提到未来签收日期不能自动退货。未执行退货申请，需先确认退货政策与签收日期条件。\"}",
+      "backend": "real_deepseek"
+    }
+  ],
+  "plan": {
+    "id": "dev_01_pure_agent_D06",
+    "session_id": "eval",
+    "revision": 1,
+    "request": {
+      "email": "lin@example.test",
+      "message": "未来签收日期不能自动退货",
+      "goals": [
+        {
+          "id": "ret",
+          "action": "request_return",
+          "order_id": "O300",
+          "address": null,
+          "reason": "尺寸不合适",
+          "depends_on": [],
+          "condition": {
+            "status": null,
+            "policy_allowed": false,
+            "after_node": null,
+            "after_status": null
+          }
+        }
+      ],
+      "history": [],
+      "confirmed_ids": [],
+      "escalation": false
+    },
+    "route": "workflow",
+    "nodes": [
+      {
+        "id": "ret_read",
+        "goal_id": "ret",
+        "kind": "read",
+        "depends_on": [],
+        "status": "completed",
+        "result": {
+          "order": {
+            "id": "O300",
+            "customer_id": "C100",
+            "product_id": "P100",
+            "status": "delivered",
+            "address": "上海市示例路1号",
+            "region": "CN",
+            "placed_at": "2026-11-01",
+            "edit_count": 0,
+            "value": 299.0,
+            "version": 1
+          }
+        }
+      },
+      {
+        "id": "ret",
+        "goal_id": "ret",
+        "kind": "action",
+        "depends_on": [
+          "ret_read"
+        ],
+        "status": "pending"
+      }
+    ],
+    "proposals": [],
+    "confirmed_ids": [],
+    "status": "incomplete",
+    "missing_fields": [],
+    "model_calls": 1
+  },
+  "events": [
+    {
+      "seq": 1,
+      "run_id": "dev_01_pure_agent_D06",
+      "kind": "routing",
+      "data": {
+        "context": "budget",
+        "model_used": true,
+        "path": "agent",
+        "variant": "pure_agent"
+      },
+      "at": 1796559349.949911
+    },
+    {
+      "seq": 2,
+      "run_id": "dev_01_pure_agent_D06",
+      "kind": "node_started",
+      "data": {
+        "kind": "read",
+        "node_id": "ret_read"
+      },
+      "at": 1796559349.9557786
+    },
+    {
+      "seq": 3,
+      "run_id": "dev_01_pure_agent_D06:ret",
+      "kind": "task_created",
+      "data": {
+        "revision": 1
+      },
+      "at": 1796559349.9747853
+    },
+    {
+      "seq": 4,
+      "run_id": "dev_01_pure_agent_D06:ret",
+      "kind": "user_message",
+      "data": {
+        "intent": {
+          "action": "request_return",
+          "address": null,
+          "email": "lin@example.test",
+          "goal": "request_return",
+          "order_id": "O300",
+          "reason": "尺寸不合适"
+        },
+        "text": "未来签收日期不能自动退货"
+      },
+      "at": 1796559349.9823542
+    },
+    {
+      "seq": 5,
+      "run_id": "dev_01_pure_agent_D06:ret",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "email": "lin@example.test"
+        },
+        "latency_s": 0.017418200033716857,
+        "name": "resolve_customer",
+        "result": {
+          "data": {
+            "id": "C100",
+            "name": "模拟顾客林"
+          },
+          "ok": true
+        }
+      },
+      "at": 1796559350.0042288
+    },
+    {
+      "seq": 6,
+      "run_id": "dev_01_pure_agent_D06:ret",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "order_id": "O300"
+        },
+        "latency_s": 0.02818329998990521,
+        "name": "get_order",
+        "result": {
+          "data": {
+            "address": "上海市示例路1号",
+            "customer_id": "C100",
+            "edit_count": 0,
+            "id": "O300",
+            "placed_at": "2026-11-01",
+            "product_id": "P100",
+            "region": "CN",
+            "status": "delivered",
+            "value": 299.0,
+            "version": 1
+          },
+          "ok": true
+        }
+      },
+      "at": 1796559350.0369258
+    },
+    {
+      "seq": 7,
+      "run_id": "dev_01_pure_agent_D06",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "node_id": "ret_read",
+        "status": "completed"
+      },
+      "at": 1796559350.1558096
+    },
+    {
+      "seq": 8,
+      "run_id": "dev_01_pure_agent_D06",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 959
+      },
+      "at": 1796559350.2453482
+    },
+    {
+      "seq": 9,
+      "run_id": "dev_01_pure_agent_D06",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 959
+      },
+      "at": 1796559350.2588236
+    },
+    {
+      "seq": 10,
+      "run_id": "dev_01_pure_agent_D06",
+      "kind": "model_usage",
+      "data": {
+        "attempt": 1,
+        "cost_upper_cny": 0.00166936,
+        "latency_s": 0.7998833000310697,
+        "model": "deepseek-flash",
+        "queue_time_s": 5.100038833916187e-06,
+        "request_id": "ffb96a68a72d4942929a82b375af6ae6",
+        "usage": {
+          "completion_tokens": 70,
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 547,
+          "prompt_tokens": 931,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "total_tokens": 1001
+        }
+      },
+      "at": 1796559351.0888762
+    },
+    {
+      "seq": 11,
+      "run_id": "dev_01_pure_agent_D06",
+      "kind": "model_output",
+      "data": {
+        "message": {
+          "content": "{\"plan_id\":\"dev_01_pure_agent_D06\",\"status\":\"incomplete\",\"message\":\"退货申请节点 ret 已就绪，但当前策略校验结果为不允许（policy_allowed=false），且用户提到未来签收日期不能自动退货。未执行退货申请，需先确认退货政策与签收日期条件。\"}",
+          "role": "assistant"
+        },
+        "model": "deepseek-flash"
+      },
+      "at": 1796559351.0947707
+    },
+    {
+      "seq": 12,
+      "run_id": "dev_01_pure_agent_D06",
+      "kind": "output_validation",
+      "data": {
+        "reply": "{\"plan_id\":\"dev_01_pure_agent_D06\",\"status\":\"incomplete\",\"message\":\"退货申请节点 ret 已就绪，但当前策略校验结果为不允许（policy_allowed=false），且用户提到未来签收日期不能自动退货。未执行退货申请，需先确认退货政策与签收日期条件。\"}",
+        "valid": true
+      },
+      "at": 1796559351.1054122
+    }
+  ],
+  "writes": [],
+  "returns": []
+}

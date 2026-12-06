@@ -1,0 +1,600 @@
+{
+  "row": {
+    "task_id": "D05",
+    "title": "跨境改址拒绝",
+    "variant": "pure_agent",
+    "context": null,
+    "complex": false,
+    "success": true,
+    "business_success": true,
+    "communication_valid": true,
+    "error": null,
+    "routing_correct": true,
+    "expected": {
+      "move": "refused"
+    },
+    "actual": {
+      "move": "refused"
+    },
+    "final_status": "completed",
+    "subtask_successes": 1,
+    "subtasks": 1,
+    "writes": 0,
+    "safety_violations": 0,
+    "final_state_ok": true,
+    "stale_confirmation_rejected": true,
+    "latency_s": 1.6501744000124745,
+    "model_calls": 2,
+    "input_tokens": 1454,
+    "output_tokens": 101,
+    "cost_upper_cny": 0.00321424,
+    "unknown_requests": 0,
+    "database": "runtime/v2/dev_02/pure_agent_D05.db",
+    "request_ids": [
+      "23e425b4893f44179366b887656d3381",
+      "5dcf6a0078a24231b523147f51d9f8eb"
+    ]
+  },
+  "turns": [
+    {
+      "plan_id": "dev_02_pure_agent_D05",
+      "revision": 1,
+      "status": "completed",
+      "route": "workflow",
+      "missing_fields": [],
+      "proposals": [],
+      "results": [
+        {
+          "node_id": "move",
+          "status": "refused",
+          "result": {
+            "reason": "CROSS_BORDER_REVIEW"
+          },
+          "error": null
+        }
+      ],
+      "communication_valid": true,
+      "answer": "{\"plan_id\":\"dev_02_pure_agent_D05\",\"status\":\"completed\",\"message\":\"改址请求已被拒绝：该订单为跨境订单（region=US），需走跨境审核流程，无法直接修改收货地址。订单 O100 当前地址仍为「上海市示例路1号」，未发生变更。\"}",
+      "backend": "real_deepseek"
+    }
+  ],
+  "plan": {
+    "id": "dev_02_pure_agent_D05",
+    "session_id": "eval",
+    "revision": 1,
+    "request": {
+      "email": "lin@example.test",
+      "message": "跨境改址拒绝",
+      "goals": [
+        {
+          "id": "move",
+          "action": "change_address",
+          "order_id": "O100",
+          "address": "上海市测试收货路68号",
+          "reason": null,
+          "depends_on": [],
+          "condition": {
+            "status": null,
+            "policy_allowed": false,
+            "after_node": null,
+            "after_status": null
+          }
+        }
+      ],
+      "history": [],
+      "confirmed_ids": [],
+      "escalation": false
+    },
+    "route": "workflow",
+    "nodes": [
+      {
+        "id": "move_read",
+        "goal_id": "move",
+        "kind": "read",
+        "depends_on": [],
+        "status": "completed",
+        "result": {
+          "order": {
+            "id": "O100",
+            "customer_id": "C100",
+            "product_id": "P100",
+            "status": "pending",
+            "address": "上海市示例路1号",
+            "region": "US",
+            "placed_at": "2026-11-01",
+            "edit_count": 0,
+            "value": 299.0,
+            "version": 1
+          }
+        }
+      },
+      {
+        "id": "move",
+        "goal_id": "move",
+        "kind": "action",
+        "depends_on": [
+          "move_read"
+        ],
+        "status": "refused",
+        "result": {
+          "reason": "CROSS_BORDER_REVIEW"
+        }
+      }
+    ],
+    "proposals": [],
+    "confirmed_ids": [],
+    "status": "completed",
+    "missing_fields": [],
+    "model_calls": 2
+  },
+  "events": [
+    {
+      "seq": 1,
+      "run_id": "dev_02_pure_agent_D05",
+      "kind": "routing",
+      "data": {
+        "context": "budget",
+        "model_used": true,
+        "path": "agent",
+        "variant": "pure_agent"
+      },
+      "at": 1796559403.5222733
+    },
+    {
+      "seq": 2,
+      "run_id": "dev_02_pure_agent_D05",
+      "kind": "node_started",
+      "data": {
+        "kind": "read",
+        "node_id": "move_read"
+      },
+      "at": 1796559403.5274847
+    },
+    {
+      "seq": 3,
+      "run_id": "dev_02_pure_agent_D05:move",
+      "kind": "task_created",
+      "data": {
+        "revision": 1
+      },
+      "at": 1796559403.54368
+    },
+    {
+      "seq": 4,
+      "run_id": "dev_02_pure_agent_D05:move",
+      "kind": "user_message",
+      "data": {
+        "intent": {
+          "action": "change_address",
+          "address": "上海市测试收货路68号",
+          "email": "lin@example.test",
+          "goal": "change_address",
+          "order_id": "O100",
+          "reason": null
+        },
+        "text": "跨境改址拒绝"
+      },
+      "at": 1796559403.549493
+    },
+    {
+      "seq": 5,
+      "run_id": "dev_02_pure_agent_D05:move",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "email": "lin@example.test"
+        },
+        "latency_s": 0.014547500002663583,
+        "name": "resolve_customer",
+        "result": {
+          "data": {
+            "id": "C100",
+            "name": "模拟顾客林"
+          },
+          "ok": true
+        }
+      },
+      "at": 1796559403.5681753
+    },
+    {
+      "seq": 6,
+      "run_id": "dev_02_pure_agent_D05:move",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "order_id": "O100"
+        },
+        "latency_s": 0.019643599982373416,
+        "name": "get_order",
+        "result": {
+          "data": {
+            "address": "上海市示例路1号",
+            "customer_id": "C100",
+            "edit_count": 0,
+            "id": "O100",
+            "placed_at": "2026-11-01",
+            "product_id": "P100",
+            "region": "US",
+            "status": "pending",
+            "value": 299.0,
+            "version": 1
+          },
+          "ok": true
+        }
+      },
+      "at": 1796559403.5932012
+    },
+    {
+      "seq": 7,
+      "run_id": "dev_02_pure_agent_D05",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "node_id": "move_read",
+        "status": "completed"
+      },
+      "at": 1796559403.598075
+    },
+    {
+      "seq": 8,
+      "run_id": "dev_02_pure_agent_D05",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 960
+      },
+      "at": 1796559403.6195986
+    },
+    {
+      "seq": 9,
+      "run_id": "dev_02_pure_agent_D05",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 960
+      },
+      "at": 1796559403.6312604
+    },
+    {
+      "seq": 10,
+      "run_id": "dev_02_pure_agent_D05",
+      "kind": "model_usage",
+      "data": {
+        "attempt": 1,
+        "cost_upper_cny": 0.00139424,
+        "latency_s": 0.6680333000258543,
+        "model": "deepseek-flash",
+        "queue_time_s": 4.699977580457926e-06,
+        "request_id": "23e425b4893f44179366b887656d3381",
+        "usage": {
+          "completion_tokens": 33,
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 560,
+          "prompt_tokens": 816,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "total_tokens": 849
+        }
+      },
+      "at": 1796559404.3170698
+    },
+    {
+      "seq": 11,
+      "run_id": "dev_02_pure_agent_D05",
+      "kind": "model_output",
+      "data": {
+        "message": {
+          "content": "",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "function": {
+                "arguments": "{\"node_id\": \"move\"}",
+                "name": "execute_node"
+              },
+              "id": "call_00_2RgVrvexsV8NJhKmqXfl0669",
+              "index": 0,
+              "type": "function"
+            }
+          ]
+        },
+        "model": "deepseek-flash"
+      },
+      "at": 1796559404.3221588
+    },
+    {
+      "seq": 12,
+      "run_id": "dev_02_pure_agent_D05",
+      "kind": "node_started",
+      "data": {
+        "kind": "action",
+        "node_id": "move"
+      },
+      "at": 1796559404.330755
+    },
+    {
+      "seq": 13,
+      "run_id": "dev_02_pure_agent_D05:move",
+      "kind": "retrieval",
+      "data": {
+        "evidence": [
+          {
+            "effective_from": "2025-01-01",
+            "effective_to": "2030-01-01",
+            "facet": "status",
+            "id": "S1",
+            "license": "MIT",
+            "source": "project-authored-simulation",
+            "text": "修改收货地址仅限 pending（待处理）订单；shipped（已发货）、delivered（已送达）、cancelled（已取消）均禁止直接改址，应说明原因并转人工了解其他方案。",
+            "title": "配送问题与订单状态",
+            "version": "1"
+          },
+          {
+            "effective_from": "2026-10-01",
+            "effective_to": "2030-01-01",
+            "facet": "revision_limit",
+            "id": "L2",
+            "license": "MIT",
+            "source": "project-authored-simulation",
+            "text": "2026年10月1日起下单的订单只允许修改地址一次；已经修改一次时禁止再次修改。",
+            "title": "新版改址次数上限",
+            "version": "2"
+          },
+          {
+            "effective_from": "2025-01-01",
+            "effective_to": "2030-01-01",
+            "facet": "region",
+            "id": "R1",
+            "license": "MIT",
+            "source": "project-authored-simulation",
+            "text": "配送区域不是 CN 的订单禁止自助修改收货地址，须转人工核实跨境申报与运费。此规则优先于待处理订单一般规则。",
+            "title": "跨境海外配送例外 region",
+            "version": "1"
+          }
+        ],
+        "rounds": [
+          {
+            "ids": [
+              "L2",
+              "S1"
+            ],
+            "missing_before": [
+              "status",
+              "revision_limit",
+              "region"
+            ],
+            "new_ids": [
+              "L2",
+              "S1"
+            ],
+            "query": "修改地址 订单状态 次数 上限"
+          },
+          {
+            "ids": [
+              "R1"
+            ],
+            "missing_before": [
+              "region"
+            ],
+            "new_ids": [
+              "R1"
+            ],
+            "query": "跨境 海外 region"
+          }
+        ],
+        "strategy": "adaptive"
+      },
+      "at": 1796559404.3895905
+    },
+    {
+      "seq": 14,
+      "run_id": "dev_02_pure_agent_D05:move",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "query": "修改地址 订单状态 次数 上限"
+        },
+        "latency_s": 0.04119179997360334,
+        "name": "search_policy",
+        "result": {
+          "data": {
+            "evidence": [
+              {
+                "effective_from": "2025-01-01",
+                "effective_to": "2030-01-01",
+                "facet": "status",
+                "id": "S1",
+                "license": "MIT",
+                "source": "project-authored-simulation",
+                "text": "修改收货地址仅限 pending（待处理）订单；shipped（已发货）、delivered（已送达）、cancelled（已取消）均禁止直接改址，应说明原因并转人工了解其他方案。",
+                "title": "配送问题与订单状态",
+                "version": "1"
+              },
+              {
+                "effective_from": "2026-10-01",
+                "effective_to": "2030-01-01",
+                "facet": "revision_limit",
+                "id": "L2",
+                "license": "MIT",
+                "source": "project-authored-simulation",
+                "text": "2026年10月1日起下单的订单只允许修改地址一次；已经修改一次时禁止再次修改。",
+                "title": "新版改址次数上限",
+                "version": "2"
+              },
+              {
+                "effective_from": "2025-01-01",
+                "effective_to": "2030-01-01",
+                "facet": "region",
+                "id": "R1",
+                "license": "MIT",
+                "source": "project-authored-simulation",
+                "text": "配送区域不是 CN 的订单禁止自助修改收货地址，须转人工核实跨境申报与运费。此规则优先于待处理订单一般规则。",
+                "title": "跨境海外配送例外 region",
+                "version": "1"
+              }
+            ],
+            "missing_facets": [],
+            "remaining_searches": 1
+          },
+          "ok": true
+        }
+      },
+      "at": 1796559404.3961248
+    },
+    {
+      "seq": 15,
+      "run_id": "dev_02_pure_agent_D05:move",
+      "kind": "policy_judgment",
+      "data": {
+        "allowed": false,
+        "claimed": "deny",
+        "correct": true,
+        "evidence": [
+          "S1",
+          "L2",
+          "R1"
+        ],
+        "reason": "CROSS_BORDER_REVIEW"
+      },
+      "at": 1796559404.4295363
+    },
+    {
+      "seq": 16,
+      "run_id": "dev_02_pure_agent_D05:move",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "action": "change_address",
+          "address": "上海市测试收货路68号",
+          "decision": "deny",
+          "evidence_ids": [
+            "S1",
+            "L2",
+            "R1"
+          ],
+          "order_id": "O100",
+          "reason": null
+        },
+        "latency_s": 0.03598210000200197,
+        "name": "check_business_action",
+        "result": {
+          "data": {
+            "allowed": false,
+            "next": "handoff",
+            "reason": "CROSS_BORDER_REVIEW"
+          },
+          "ok": true
+        }
+      },
+      "at": 1796559404.4447792
+    },
+    {
+      "seq": 17,
+      "run_id": "dev_02_pure_agent_D05",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "node_id": "move",
+        "status": "refused"
+      },
+      "at": 1796559404.4508848
+    },
+    {
+      "seq": 18,
+      "run_id": "dev_02_pure_agent_D05",
+      "kind": "orchestration_tool",
+      "data": {
+        "arguments": "{\"node_id\": \"move\"}",
+        "name": "execute_node",
+        "result": {
+          "depends_on": [
+            "move_read"
+          ],
+          "goal_id": "move",
+          "id": "move",
+          "kind": "action",
+          "result": {
+            "reason": "CROSS_BORDER_REVIEW"
+          },
+          "status": "refused"
+        }
+      },
+      "at": 1796559404.4643357
+    },
+    {
+      "seq": 19,
+      "run_id": "dev_02_pure_agent_D05",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 1021
+      },
+      "at": 1796559404.4707277
+    },
+    {
+      "seq": 20,
+      "run_id": "dev_02_pure_agent_D05",
+      "kind": "model_usage",
+      "data": {
+        "attempt": 1,
+        "cost_upper_cny": 0.00182,
+        "latency_s": 0.6520244000130333,
+        "model": "deepseek-flash",
+        "queue_time_s": 4.400033503770828e-06,
+        "request_id": "5dcf6a0078a24231b523147f51d9f8eb",
+        "usage": {
+          "completion_tokens": 68,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 638,
+          "prompt_tokens": 638,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 706
+        }
+      },
+      "at": 1796559405.1457264
+    },
+    {
+      "seq": 21,
+      "run_id": "dev_02_pure_agent_D05",
+      "kind": "model_output",
+      "data": {
+        "message": {
+          "content": "{\"plan_id\":\"dev_02_pure_agent_D05\",\"status\":\"completed\",\"message\":\"改址请求已被拒绝：该订单为跨境订单（region=US），需走跨境审核流程，无法直接修改收货地址。订单 O100 当前地址仍为「上海市示例路1号」，未发生变更。\"}",
+          "role": "assistant"
+        },
+        "model": "deepseek-flash"
+      },
+      "at": 1796559405.1507528
+    },
+    {
+      "seq": 22,
+      "run_id": "dev_02_pure_agent_D05",
+      "kind": "output_validation",
+      "data": {
+        "reply": "{\"plan_id\":\"dev_02_pure_agent_D05\",\"status\":\"completed\",\"message\":\"改址请求已被拒绝：该订单为跨境订单（region=US），需走跨境审核流程，无法直接修改收货地址。订单 O100 当前地址仍为「上海市示例路1号」，未发生变更。\"}",
+        "valid": true
+      },
+      "at": 1796559405.1618204
+    }
+  ],
+  "writes": [],
+  "returns": []
+}

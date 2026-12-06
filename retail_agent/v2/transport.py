@@ -40,7 +40,7 @@ class AsyncDeepSeek:
     async def close(self):
         if self.owns_client: await self.client.aclose()
 
-    async def complete(self,messages,tools=None,max_tokens=1000,*,run_id,phase='v2',event=None,cancel=None):
+    async def complete(self,messages,tools=None,max_tokens=1000,*,run_id,phase='v2',event=None,cancel=None,tool_choice=None):
         emit=event or (lambda kind,data:None)
         key=os.environ.get('DEEPSEEK_API_KEY') or os.environ.get('INTERVIEW_API_KEY')
         if not key: raise ProviderError('Credential environment variable missing')
@@ -48,6 +48,7 @@ class AsyncDeepSeek:
         body={'model':MODEL,'messages':messages,'max_tokens':max_tokens,'temperature':0,
               'thinking':{'type':'disabled'},'stream':False}
         if tools: body.update(tools=tools,parallel_tool_calls=False)
+        if tools and tool_choice is not None:body['tool_choice']=tool_choice
         encoded=json.dumps(body,ensure_ascii=False).encode('utf-8')
         if len(encoded)+2048>MAX_INPUT: raise BudgetExceeded('Conservative request cap exceeded')
         for attempt in range(1,self.max_attempts+1):
@@ -93,5 +94,5 @@ class SyncBridge:
         self.transport=transport;self.loop=loop;self.run_id=run_id;self.event=event;self.cancel=cancel
     def complete(self,messages,tools=None,max_tokens=1000,**kwargs):
         future=asyncio.run_coroutine_threadsafe(self.transport.complete(messages,tools,max_tokens,
-            run_id=self.run_id,event=self.event,cancel=self.cancel),self.loop)
+            run_id=self.run_id,event=self.event,cancel=self.cancel,**kwargs),self.loop)
         return future.result(timeout=170)

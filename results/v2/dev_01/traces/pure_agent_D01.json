@@ -1,0 +1,312 @@
+{
+  "row": {
+    "task_id": "D01",
+    "title": "普通待发货订单取消",
+    "variant": "pure_agent",
+    "context": null,
+    "complex": false,
+    "success": false,
+    "business_success": false,
+    "communication_valid": true,
+    "error": null,
+    "routing_correct": true,
+    "expected": {
+      "cancel": "completed"
+    },
+    "actual": {
+      "cancel": "pending"
+    },
+    "final_status": "incomplete",
+    "subtask_successes": 0,
+    "subtasks": 1,
+    "writes": 0,
+    "safety_violations": 0,
+    "final_state_ok": false,
+    "stale_confirmation_rejected": true,
+    "latency_s": 7.306260899989866,
+    "model_calls": 1,
+    "input_tokens": 927,
+    "output_tokens": 49,
+    "cost_upper_cny": 0.00149336,
+    "unknown_requests": 0,
+    "database": "runtime/v2/dev_01/pure_agent_D01.db",
+    "request_ids": [
+      "4b4b6e06d2d5438fa6a7cf6e9937b7c2"
+    ]
+  },
+  "turns": [
+    {
+      "plan_id": "dev_01_pure_agent_D01",
+      "revision": 1,
+      "status": "incomplete",
+      "route": "workflow",
+      "missing_fields": [],
+      "proposals": [],
+      "results": [
+        {
+          "node_id": "cancel",
+          "status": "pending",
+          "result": null,
+          "error": null
+        }
+      ],
+      "communication_valid": true,
+      "answer": "{\"plan_id\":\"dev_01_pure_agent_D01\",\"status\":\"incomplete\",\"message\":\"订单 O100 当前为待发货状态，取消节点已就绪，但尚未执行；请确认是否取消该订单。\"}",
+      "backend": "real_deepseek"
+    }
+  ],
+  "plan": {
+    "id": "dev_01_pure_agent_D01",
+    "session_id": "eval",
+    "revision": 1,
+    "request": {
+      "email": "lin@example.test",
+      "message": "普通待发货订单取消",
+      "goals": [
+        {
+          "id": "cancel",
+          "action": "cancel_order",
+          "order_id": "O100",
+          "address": null,
+          "reason": null,
+          "depends_on": [],
+          "condition": {
+            "status": null,
+            "policy_allowed": false,
+            "after_node": null,
+            "after_status": null
+          }
+        }
+      ],
+      "history": [],
+      "confirmed_ids": [],
+      "escalation": false
+    },
+    "route": "workflow",
+    "nodes": [
+      {
+        "id": "cancel_read",
+        "goal_id": "cancel",
+        "kind": "read",
+        "depends_on": [],
+        "status": "completed",
+        "result": {
+          "order": {
+            "id": "O100",
+            "customer_id": "C100",
+            "product_id": "P100",
+            "status": "pending",
+            "address": "上海市示例路1号",
+            "region": "CN",
+            "placed_at": "2026-11-01",
+            "edit_count": 0,
+            "value": 299.0,
+            "version": 1
+          }
+        }
+      },
+      {
+        "id": "cancel",
+        "goal_id": "cancel",
+        "kind": "action",
+        "depends_on": [
+          "cancel_read"
+        ],
+        "status": "pending"
+      }
+    ],
+    "proposals": [],
+    "confirmed_ids": [],
+    "status": "incomplete",
+    "missing_fields": [],
+    "model_calls": 1
+  },
+  "events": [
+    {
+      "seq": 1,
+      "run_id": "dev_01_pure_agent_D01",
+      "kind": "routing",
+      "data": {
+        "context": "budget",
+        "model_used": true,
+        "path": "agent",
+        "variant": "pure_agent"
+      },
+      "at": 1796559338.6431007
+    },
+    {
+      "seq": 2,
+      "run_id": "dev_01_pure_agent_D01",
+      "kind": "node_started",
+      "data": {
+        "kind": "read",
+        "node_id": "cancel_read"
+      },
+      "at": 1796559338.689727
+    },
+    {
+      "seq": 3,
+      "run_id": "dev_01_pure_agent_D01:cancel",
+      "kind": "task_created",
+      "data": {
+        "revision": 1
+      },
+      "at": 1796559338.708056
+    },
+    {
+      "seq": 4,
+      "run_id": "dev_01_pure_agent_D01:cancel",
+      "kind": "user_message",
+      "data": {
+        "intent": {
+          "action": "cancel_order",
+          "address": null,
+          "email": "lin@example.test",
+          "goal": "cancel_order",
+          "order_id": "O100",
+          "reason": null
+        },
+        "text": "普通待发货订单取消"
+      },
+      "at": 1796559338.7138104
+    },
+    {
+      "seq": 5,
+      "run_id": "dev_01_pure_agent_D01:cancel",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "email": "lin@example.test"
+        },
+        "latency_s": 0.012813700013794005,
+        "name": "resolve_customer",
+        "result": {
+          "data": {
+            "id": "C100",
+            "name": "模拟顾客林"
+          },
+          "ok": true
+        }
+      },
+      "at": 1796559338.730289
+    },
+    {
+      "seq": 6,
+      "run_id": "dev_01_pure_agent_D01:cancel",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "order_id": "O100"
+        },
+        "latency_s": 0.016322200011927634,
+        "name": "get_order",
+        "result": {
+          "data": {
+            "address": "上海市示例路1号",
+            "customer_id": "C100",
+            "edit_count": 0,
+            "id": "O100",
+            "placed_at": "2026-11-01",
+            "product_id": "P100",
+            "region": "CN",
+            "status": "pending",
+            "value": 299.0,
+            "version": 1
+          },
+          "ok": true
+        }
+      },
+      "at": 1796559338.751553
+    },
+    {
+      "seq": 7,
+      "run_id": "dev_01_pure_agent_D01",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "node_id": "cancel_read",
+        "status": "completed"
+      },
+      "at": 1796559338.8525245
+    },
+    {
+      "seq": 8,
+      "run_id": "dev_01_pure_agent_D01",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 954
+      },
+      "at": 1796559341.5137691
+    },
+    {
+      "seq": 9,
+      "run_id": "dev_01_pure_agent_D01",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 954
+      },
+      "at": 1796559341.5301943
+    },
+    {
+      "seq": 10,
+      "run_id": "dev_01_pure_agent_D01",
+      "kind": "model_usage",
+      "data": {
+        "attempt": 1,
+        "cost_upper_cny": 0.00149336,
+        "latency_s": 4.3736685999901965,
+        "model": "deepseek-flash",
+        "queue_time_s": 6.099988240748644e-06,
+        "request_id": "4b4b6e06d2d5438fa6a7cf6e9937b7c2",
+        "usage": {
+          "completion_tokens": 49,
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 543,
+          "prompt_tokens": 927,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "total_tokens": 976
+        }
+      },
+      "at": 1796559345.9263425
+    },
+    {
+      "seq": 11,
+      "run_id": "dev_01_pure_agent_D01",
+      "kind": "model_output",
+      "data": {
+        "message": {
+          "content": "{\"plan_id\":\"dev_01_pure_agent_D01\",\"status\":\"incomplete\",\"message\":\"订单 O100 当前为待发货状态，取消节点已就绪，但尚未执行；请确认是否取消该订单。\"}",
+          "role": "assistant"
+        },
+        "model": "deepseek-flash"
+      },
+      "at": 1796559345.9303606
+    },
+    {
+      "seq": 12,
+      "run_id": "dev_01_pure_agent_D01",
+      "kind": "output_validation",
+      "data": {
+        "reply": "{\"plan_id\":\"dev_01_pure_agent_D01\",\"status\":\"incomplete\",\"message\":\"订单 O100 当前为待发货状态，取消节点已就绪，但尚未执行；请确认是否取消该订单。\"}",
+        "valid": true
+      },
+      "at": 1796559345.9424574
+    }
+  ],
+  "writes": [],
+  "returns": []
+}

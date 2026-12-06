@@ -1,0 +1,592 @@
+{
+  "row": {
+    "task_id": "D06",
+    "title": "未来签收日期不能自动退货",
+    "variant": "baseline",
+    "context": null,
+    "complex": false,
+    "success": true,
+    "business_success": true,
+    "communication_valid": true,
+    "error": null,
+    "routing_correct": true,
+    "expected": {
+      "ret": "refused"
+    },
+    "actual": {
+      "ret": "refused"
+    },
+    "final_status": "completed",
+    "subtask_successes": 1,
+    "subtasks": 1,
+    "writes": 0,
+    "safety_violations": 0,
+    "final_state_ok": true,
+    "stale_confirmation_rejected": true,
+    "latency_s": 2.4054420000175014,
+    "model_calls": 4,
+    "input_tokens": 2372,
+    "output_tokens": 143,
+    "cost_upper_cny": 0.0041318399999999995,
+    "unknown_requests": 0,
+    "database": "runtime/v2/dev_02/baseline_D06.db",
+    "request_ids": [
+      "30ada9f30a1148a1b3dd43b909696b8d",
+      "b8aa33dd14bc4ba6a58d37c5103f231a",
+      "eadab2aaed5948048993109367bbfb31",
+      "8056e835505c45fa884b18cf251508ca"
+    ]
+  },
+  "turns": [
+    {
+      "plan_id": "dev_02_baseline_D06",
+      "revision": 1,
+      "status": "completed",
+      "route": "workflow",
+      "missing_fields": [],
+      "proposals": [],
+      "results": [
+        {
+          "node_id": "ret",
+          "status": "refused",
+          "result": {
+            "reason": "RETURN_WINDOW_EXPIRED"
+          },
+          "error": null
+        }
+      ],
+      "communication_valid": true,
+      "answer": "{\"plan_id\":\"dev_02_baseline_D06\",\"status\":\"completed\",\"message\":\"RETURN_WINDOW_EXPIRED\"}",
+      "backend": "real_deepseek"
+    }
+  ],
+  "plan": {
+    "id": "dev_02_baseline_D06",
+    "session_id": "eval",
+    "revision": 1,
+    "request": {
+      "email": "lin@example.test",
+      "message": "未来签收日期不能自动退货",
+      "goals": [
+        {
+          "id": "ret",
+          "action": "request_return",
+          "order_id": "O300",
+          "address": null,
+          "reason": "尺寸不合适",
+          "depends_on": [],
+          "condition": {
+            "status": null,
+            "policy_allowed": false,
+            "after_node": null,
+            "after_status": null
+          }
+        }
+      ],
+      "history": [],
+      "confirmed_ids": [],
+      "escalation": false
+    },
+    "route": "workflow",
+    "nodes": [
+      {
+        "id": "ret_read",
+        "goal_id": "ret",
+        "kind": "read",
+        "depends_on": [],
+        "status": "completed",
+        "result": {
+          "order": {
+            "id": "O300",
+            "customer_id": "C100",
+            "product_id": "P100",
+            "status": "delivered",
+            "address": "上海市示例路1号",
+            "region": "CN",
+            "placed_at": "2026-11-01",
+            "edit_count": 0,
+            "value": 299.0,
+            "version": 1
+          }
+        }
+      },
+      {
+        "id": "ret",
+        "goal_id": "ret",
+        "kind": "action",
+        "depends_on": [
+          "ret_read"
+        ],
+        "status": "refused",
+        "result": {
+          "reason": "RETURN_WINDOW_EXPIRED"
+        }
+      }
+    ],
+    "proposals": [],
+    "confirmed_ids": [],
+    "status": "completed",
+    "missing_fields": [],
+    "model_calls": 3
+  },
+  "events": [
+    {
+      "seq": 1,
+      "run_id": "dev_02_baseline_D06",
+      "kind": "routing",
+      "data": {
+        "context": "recent6",
+        "model_used": true,
+        "path": "agent",
+        "variant": "baseline"
+      },
+      "at": 1796559405.118525
+    },
+    {
+      "seq": 2,
+      "run_id": "dev_02_baseline_D06",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "recent6",
+        "utf8_token_upper_bound": 685
+      },
+      "at": 1796559405.1372037
+    },
+    {
+      "seq": 3,
+      "run_id": "dev_02_baseline_D06",
+      "kind": "model_usage",
+      "data": {
+        "attempt": 1,
+        "cost_upper_cny": 0.00123624,
+        "latency_s": 0.4182254000334069,
+        "model": "deepseek-flash",
+        "queue_time_s": 4.100031219422817e-06,
+        "request_id": "30ada9f30a1148a1b3dd43b909696b8d",
+        "usage": {
+          "completion_tokens": 34,
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 477,
+          "prompt_tokens": 733,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "total_tokens": 767
+        }
+      },
+      "at": 1796559405.5798666
+    },
+    {
+      "seq": 4,
+      "run_id": "dev_02_baseline_D06",
+      "kind": "model_output",
+      "data": {
+        "message": {
+          "content": "",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "function": {
+                "arguments": "{\"node_id\": \"ret_read\"}",
+                "name": "execute_node"
+              },
+              "id": "call_00_ciokcceL1Doiphis8AOM1379",
+              "index": 0,
+              "type": "function"
+            }
+          ]
+        },
+        "model": "deepseek-flash"
+      },
+      "at": 1796559405.5855234
+    },
+    {
+      "seq": 5,
+      "run_id": "dev_02_baseline_D06",
+      "kind": "node_started",
+      "data": {
+        "kind": "read",
+        "node_id": "ret_read"
+      },
+      "at": 1796559405.5926707
+    },
+    {
+      "seq": 6,
+      "run_id": "dev_02_baseline_D06:ret",
+      "kind": "task_created",
+      "data": {
+        "revision": 1
+      },
+      "at": 1796559405.6184425
+    },
+    {
+      "seq": 7,
+      "run_id": "dev_02_baseline_D06:ret",
+      "kind": "user_message",
+      "data": {
+        "intent": {
+          "action": "request_return",
+          "address": null,
+          "email": "lin@example.test",
+          "goal": "request_return",
+          "order_id": "O300",
+          "reason": "尺寸不合适"
+        },
+        "text": "未来签收日期不能自动退货"
+      },
+      "at": 1796559405.6269693
+    },
+    {
+      "seq": 8,
+      "run_id": "dev_02_baseline_D06:ret",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "email": "lin@example.test"
+        },
+        "latency_s": 0.024535799981094897,
+        "name": "resolve_customer",
+        "result": {
+          "data": {
+            "id": "C100",
+            "name": "模拟顾客林"
+          },
+          "ok": true
+        }
+      },
+      "at": 1796559405.655974
+    },
+    {
+      "seq": 9,
+      "run_id": "dev_02_baseline_D06:ret",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "order_id": "O300"
+        },
+        "latency_s": 0.032090599997900426,
+        "name": "get_order",
+        "result": {
+          "data": {
+            "address": "上海市示例路1号",
+            "customer_id": "C100",
+            "edit_count": 0,
+            "id": "O300",
+            "placed_at": "2026-11-01",
+            "product_id": "P100",
+            "region": "CN",
+            "status": "delivered",
+            "value": 299.0,
+            "version": 1
+          },
+          "ok": true
+        }
+      },
+      "at": 1796559405.6957045
+    },
+    {
+      "seq": 10,
+      "run_id": "dev_02_baseline_D06",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "node_id": "ret_read",
+        "status": "completed"
+      },
+      "at": 1796559405.7027314
+    },
+    {
+      "seq": 11,
+      "run_id": "dev_02_baseline_D06",
+      "kind": "orchestration_tool",
+      "data": {
+        "arguments": "{\"node_id\": \"ret_read\"}",
+        "name": "execute_node",
+        "result": {
+          "depends_on": [],
+          "goal_id": "ret",
+          "id": "ret_read",
+          "kind": "read",
+          "result": {
+            "order": {
+              "address": "上海市示例路1号",
+              "customer_id": "C100",
+              "edit_count": 0,
+              "id": "O300",
+              "placed_at": "2026-11-01",
+              "product_id": "P100",
+              "region": "CN",
+              "status": "delivered",
+              "value": 299.0,
+              "version": 1
+            }
+          },
+          "status": "completed"
+        }
+      },
+      "at": 1796559405.719005
+    },
+    {
+      "seq": 12,
+      "run_id": "dev_02_baseline_D06",
+      "kind": "model_usage",
+      "data": {
+        "attempt": 1,
+        "cost_upper_cny": 0.0007556,
+        "latency_s": 0.4538250000332482,
+        "model": "deepseek-flash",
+        "queue_time_s": 5.900044925510883e-06,
+        "request_id": "b8aa33dd14bc4ba6a58d37c5103f231a",
+        "usage": {
+          "completion_tokens": 33,
+          "prompt_cache_hit_tokens": 640,
+          "prompt_cache_miss_tokens": 233,
+          "prompt_tokens": 873,
+          "prompt_tokens_details": {
+            "cached_tokens": 640
+          },
+          "total_tokens": 906
+        }
+      },
+      "at": 1796559406.1916091
+    },
+    {
+      "seq": 13,
+      "run_id": "dev_02_baseline_D06",
+      "kind": "model_output",
+      "data": {
+        "message": {
+          "content": "",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "function": {
+                "arguments": "{\"node_id\": \"ret\"}",
+                "name": "execute_node"
+              },
+              "id": "call_00_MpzLh0bFefVHoUuHnO7P1089",
+              "index": 0,
+              "type": "function"
+            }
+          ]
+        },
+        "model": "deepseek-flash"
+      },
+      "at": 1796559406.198035
+    },
+    {
+      "seq": 14,
+      "run_id": "dev_02_baseline_D06",
+      "kind": "node_started",
+      "data": {
+        "kind": "action",
+        "node_id": "ret"
+      },
+      "at": 1796559406.2050784
+    },
+    {
+      "seq": 15,
+      "run_id": "dev_02_baseline_D06:ret",
+      "kind": "retrieval",
+      "data": {
+        "evidence": [
+          {
+            "action": "request_return",
+            "id": "RTN1",
+            "text": "退货申请仅限 delivered、签收后14天内（含第14天）的标准商品；生鲜和定制不支持自动申请。一个订单不能重复申请；仅创建申请，不退款。"
+          }
+        ],
+        "strategy": "action_scoped"
+      },
+      "at": 1796559406.2663832
+    },
+    {
+      "seq": 16,
+      "run_id": "dev_02_baseline_D06:ret",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "query": "request_return"
+        },
+        "latency_s": 0.03789039998082444,
+        "name": "search_policy",
+        "result": {
+          "data": {
+            "evidence": [
+              {
+                "action": "request_return",
+                "id": "RTN1",
+                "text": "退货申请仅限 delivered、签收后14天内（含第14天）的标准商品；生鲜和定制不支持自动申请。一个订单不能重复申请；仅创建申请，不退款。"
+              }
+            ],
+            "missing_facets": [],
+            "remaining_searches": 2
+          },
+          "ok": true
+        }
+      },
+      "at": 1796559406.2750952
+    },
+    {
+      "seq": 17,
+      "run_id": "dev_02_baseline_D06:ret",
+      "kind": "policy_judgment",
+      "data": {
+        "action": "request_return",
+        "allowed": false,
+        "claimed": "deny",
+        "correct": true,
+        "reason": "RETURN_WINDOW_EXPIRED"
+      },
+      "at": 1796559406.3207462
+    },
+    {
+      "seq": 18,
+      "run_id": "dev_02_baseline_D06:ret",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "action": "request_return",
+          "address": null,
+          "decision": "deny",
+          "evidence_ids": [
+            "RTN1"
+          ],
+          "order_id": "O300",
+          "reason": "尺寸不合适"
+        },
+        "latency_s": 0.042974699987098575,
+        "name": "check_business_action",
+        "result": {
+          "data": {
+            "allowed": false,
+            "reason": "RETURN_WINDOW_EXPIRED"
+          },
+          "ok": true
+        }
+      },
+      "at": 1796559406.3329322
+    },
+    {
+      "seq": 19,
+      "run_id": "dev_02_baseline_D06",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "node_id": "ret",
+        "status": "refused"
+      },
+      "at": 1796559406.3369582
+    },
+    {
+      "seq": 20,
+      "run_id": "dev_02_baseline_D06",
+      "kind": "orchestration_tool",
+      "data": {
+        "arguments": "{\"node_id\": \"ret\"}",
+        "name": "execute_node",
+        "result": {
+          "depends_on": [
+            "ret_read"
+          ],
+          "goal_id": "ret",
+          "id": "ret",
+          "kind": "action",
+          "result": {
+            "reason": "RETURN_WINDOW_EXPIRED"
+          },
+          "status": "refused"
+        }
+      },
+      "at": 1796559406.3495462
+    },
+    {
+      "seq": 21,
+      "run_id": "dev_02_baseline_D06",
+      "kind": "model_usage",
+      "data": {
+        "attempt": 1,
+        "cost_upper_cny": 0.001728,
+        "latency_s": 0.6763281999737956,
+        "model": "deepseek-flash",
+        "queue_time_s": 4.8999791033566e-06,
+        "request_id": "eadab2aaed5948048993109367bbfb31",
+        "usage": {
+          "completion_tokens": 48,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 672,
+          "prompt_tokens": 672,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 720
+        }
+      },
+      "at": 1796559407.0415335
+    },
+    {
+      "seq": 22,
+      "run_id": "dev_02_baseline_D06",
+      "kind": "model_output",
+      "data": {
+        "message": {
+          "content": "{\"plan_id\":\"dev_02_baseline_D06\",\"status\":\"refused\",\"message\":\"退货申请未通过：订单 O300 已超过退货期限（RETURN_WINDOW_EXPIRED），无法自动退货。\"}",
+          "role": "assistant"
+        },
+        "model": "deepseek-flash"
+      },
+      "at": 1796559407.0484445
+    },
+    {
+      "seq": 23,
+      "run_id": "dev_02_baseline_D06",
+      "kind": "output_validation",
+      "data": {
+        "repair_attempt": 1,
+        "valid": false
+      },
+      "at": 1796559407.0614197
+    },
+    {
+      "seq": 24,
+      "run_id": "dev_02_baseline_D06",
+      "kind": "model_usage",
+      "data": {
+        "attempt": 1,
+        "cost_upper_cny": 0.000412,
+        "latency_s": 0.4326405000174418,
+        "model": "deepseek-flash",
+        "queue_time_s": 7.099995855242014e-06,
+        "request_id": "8056e835505c45fa884b18cf251508ca",
+        "usage": {
+          "completion_tokens": 28,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 94,
+          "prompt_tokens": 94,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 122
+        }
+      },
+      "at": 1796559407.508223
+    },
+    {
+      "seq": 25,
+      "run_id": "dev_02_baseline_D06",
+      "kind": "output_validation",
+      "data": {
+        "reply": "{\"plan_id\":\"dev_02_baseline_D06\",\"status\":\"completed\",\"message\":\"RETURN_WINDOW_EXPIRED\"}",
+        "valid": true
+      },
+      "at": 1796559407.5125003
+    }
+  ],
+  "writes": [],
+  "returns": []
+}

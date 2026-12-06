@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="4" time="1.165" timestamp="2026-12-06T20:11:32.475748+08:00" hostname="Lester-Aurora"><testcase classname="tests.test_v2_scheduler" name="test_fifo_per_session_and_concurrent_sessions" time="0.089" /><testcase classname="tests.test_v2_scheduler" name="test_backpressure_and_queued_cancel" time="0.001" /><testcase classname="tests.test_v2_scheduler" name="test_timeout_waits_for_safe_boundary_and_preserves_commit_result" time="0.026" /><testcase classname="tests.test_v2_scheduler" name="test_http_inprocess_end_to_end_and_session_isolation" time="0.166"><failure message="ImportError: Using SOCKS proxy, but the 'socksio' package is not installed. Make sure to install httpx using `pip install httpx[socks]`.">tmp_path = WindowsPath('C:/Users/10537/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{108c6b8b-1515-4276-97ba-34ea57a56fec}/Temp/pytest-of-10537/pytest-0/test_http_inprocess_end_to_end0')
+
+    def test_http_inprocess_end_to_end_and_session_isolation(tmp_path):
+&gt;       app=create_app(tmp_path/'api.db',variant='workflow')
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_v2_scheduler.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+retail_agent\v2\api.py:34: in create_app
+    owned_transport=transport is None;provider=transport or AsyncDeepSeek()
+                                                            ^^^^^^^^^^^^^^^
+retail_agent\v2\transport.py:36: in __init__
+    self.client=client or httpx.AsyncClient(timeout=httpx.Timeout(45,connect=10,pool=10),
+.venv\Lib\site-packages\httpx\_client.py:1412: in __init__
+    self._mounts: dict[URLPattern, AsyncBaseTransport | None] = {
+.venv\Lib\site-packages\httpx\_client.py:1415: in &lt;dictcomp&gt;
+    else self._init_proxy_transport(
+.venv\Lib\site-packages\httpx\_client.py:1464: in _init_proxy_transport
+    return AsyncHTTPTransport(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;httpx.AsyncHTTPTransport object at 0x000001D386A02750&gt;, verify = True
+cert = None, trust_env = True, http1 = True, http2 = False
+limits = Limits(max_connections=2, max_keepalive_connections=2, keepalive_expiry=5.0)
+proxy = Proxy('socks5h://127.0.0.1:57343'), uds = None, local_address = None
+retries = 0, socket_options = None
+
+    def __init__(
+        self,
+        verify: ssl.SSLContext | str | bool = True,
+        cert: CertTypes | None = None,
+        trust_env: bool = True,
+        http1: bool = True,
+        http2: bool = False,
+        limits: Limits = DEFAULT_LIMITS,
+        proxy: ProxyTypes | None = None,
+        uds: str | None = None,
+        local_address: str | None = None,
+        retries: int = 0,
+        socket_options: typing.Iterable[SOCKET_OPTION] | None = None,
+    ) -&gt; None:
+        import httpcore
+    
+        proxy = Proxy(url=proxy) if isinstance(proxy, (str, URL)) else proxy
+        ssl_context = create_ssl_context(verify=verify, cert=cert, trust_env=trust_env)
+    
+        if proxy is None:
+            self._pool = httpcore.AsyncConnectionPool(
+                ssl_context=ssl_context,
+                max_connections=limits.max_connections,
+                max_keepalive_connections=limits.max_keepalive_connections,
+                keepalive_expiry=limits.keepalive_expiry,
+                http1=http1,
+                http2=http2,
+                uds=uds,
+                local_address=local_address,
+                retries=retries,
+                socket_options=socket_options,
+            )
+        elif proxy.url.scheme in ("http", "https"):
+            self._pool = httpcore.AsyncHTTPProxy(
+                proxy_url=httpcore.URL(
+                    scheme=proxy.url.raw_scheme,
+                    host=proxy.url.raw_host,
+                    port=proxy.url.port,
+                    target=proxy.url.raw_path,
+                ),
+                proxy_auth=proxy.raw_auth,
+                proxy_headers=proxy.headers.raw,
+                proxy_ssl_context=proxy.ssl_context,
+                ssl_context=ssl_context,
+                max_connections=limits.max_connections,
+                max_keepalive_connections=limits.max_keepalive_connections,
+                keepalive_expiry=limits.keepalive_expiry,
+                http1=http1,
+                http2=http2,
+                socket_options=socket_options,
+            )
+        elif proxy.url.scheme in ("socks5", "socks5h"):
+            try:
+                import socksio  # noqa
+            except ImportError:  # pragma: no cover
+&gt;               raise ImportError(
+                    "Using SOCKS proxy, but the 'socksio' package is not installed. "
+                    "Make sure to install httpx using `pip install httpx[socks]`."
+                ) from None
+E               ImportError: Using SOCKS proxy, but the 'socksio' package is not installed. Make sure to install httpx using `pip install httpx[socks]`.
+
+.venv\Lib\site-packages\httpx\_transports\default.py:335: ImportError</failure></testcase></testsuite></testsuites>

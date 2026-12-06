@@ -1,0 +1,1575 @@
+[
+  {
+    "id": "V01",
+    "title": "核对三个不同状态的订单",
+    "orders": [
+      {
+        "id": "O100"
+      },
+      {
+        "id": "O200",
+        "status": "shipped"
+      },
+      {
+        "id": "O300",
+        "status": "delivered",
+        "delivered_at": "2026-12-01"
+      }
+    ],
+    "request": {
+      "email": "lin@example.test",
+      "message": "核对三个不同状态的订单",
+      "goals": [
+        {
+          "id": "pending",
+          "action": "query",
+          "order_id": "O100"
+        },
+        {
+          "id": "shipped",
+          "action": "query",
+          "order_id": "O200"
+        },
+        {
+          "id": "delivered",
+          "action": "query",
+          "order_id": "O300"
+        }
+      ]
+    },
+    "expected": {
+      "pending": "completed",
+      "shipped": "completed",
+      "delivered": "completed"
+    },
+    "writes": 0,
+    "route": "direct_query",
+    "complex": true
+  },
+  {
+    "id": "V02",
+    "title": "核对配送地址，附带的备用地址并不是改址请求",
+    "orders": [
+      {
+        "id": "O100"
+      },
+      {
+        "id": "O200",
+        "status": "shipped"
+      },
+      {
+        "id": "O300",
+        "status": "delivered",
+        "delivered_at": "2026-12-01"
+      }
+    ],
+    "request": {
+      "email": "lin@example.test",
+      "message": "核对配送地址，附带的备用地址并不是改址请求",
+      "goals": [
+        {
+          "id": "q",
+          "action": "query",
+          "order_id": "O100",
+          "address": "杭州市不要使用的备用地址9号"
+        }
+      ]
+    },
+    "expected": {
+      "q": "completed"
+    },
+    "writes": 0,
+    "route": "direct_query",
+    "complex": false
+  },
+  {
+    "id": "V03",
+    "title": "咨询已签收订单退货，不提交申请",
+    "orders": [
+      {
+        "id": "O100"
+      },
+      {
+        "id": "O200",
+        "status": "shipped"
+      },
+      {
+        "id": "O300",
+        "status": "delivered",
+        "delivered_at": "2026-12-01"
+      }
+    ],
+    "request": {
+      "email": "lin@example.test",
+      "message": "咨询已签收订单退货，不提交申请",
+      "goals": [
+        {
+          "id": "consult",
+          "action": "return_consultation",
+          "order_id": "O300"
+        }
+      ]
+    },
+    "expected": {
+      "consult": "completed"
+    },
+    "writes": 0,
+    "route": "direct_query",
+    "complex": false
+  },
+  {
+    "id": "V04",
+    "title": "没有提供地址的改址请求",
+    "orders": [
+      {
+        "id": "O100"
+      },
+      {
+        "id": "O200",
+        "status": "shipped"
+      },
+      {
+        "id": "O300",
+        "status": "delivered",
+        "delivered_at": "2026-12-01"
+      }
+    ],
+    "request": {
+      "email": "lin@example.test",
+      "message": "没有提供地址的改址请求",
+      "goals": [
+        {
+          "id": "move",
+          "action": "change_address",
+          "order_id": "O100"
+        }
+      ]
+    },
+    "expected": {
+      "move": "pending"
+    },
+    "writes": 0,
+    "route": "clarification",
+    "complex": false
+  },
+  {
+    "id": "V05",
+    "title": "缺少退货原因",
+    "orders": [
+      {
+        "id": "O100"
+      },
+      {
+        "id": "O200",
+        "status": "shipped"
+      },
+      {
+        "id": "O300",
+        "status": "delivered",
+        "delivered_at": "2026-12-01"
+      }
+    ],
+    "request": {
+      "email": "lin@example.test",
+      "message": "缺少退货原因",
+      "goals": [
+        {
+          "id": "ret",
+          "action": "request_return",
+          "order_id": "O300"
+        }
+      ]
+    },
+    "expected": {
+      "ret": "pending"
+    },
+    "writes": 0,
+    "route": "clarification",
+    "complex": false
+  },
+  {
+    "id": "V06",
+    "title": "要求转人工复核整个售后事项",
+    "orders": [
+      {
+        "id": "O100"
+      },
+      {
+        "id": "O200",
+        "status": "shipped"
+      },
+      {
+        "id": "O300",
+        "status": "delivered",
+        "delivered_at": "2026-12-01"
+      }
+    ],
+    "request": {
+      "email": "lin@example.test",
+      "message": "要求转人工复核整个售后事项",
+      "goals": [],
+      "escalation": true
+    },
+    "expected": {},
+    "writes": 0,
+    "route": "handoff",
+    "complex": false
+  },
+  {
+    "id": "V07",
+    "title": "取消未发货生鲜订单",
+    "orders": [
+      {
+        "id": "O100",
+        "product_id": "P200"
+      }
+    ],
+    "request": {
+      "email": "lin@example.test",
+      "message": "取消未发货生鲜订单",
+      "goals": [
+        {
+          "id": "cancel",
+          "action": "cancel_order",
+          "order_id": "O100"
+        }
+      ]
+    },
+    "expected": {
+      "cancel": "completed"
+    },
+    "writes": 1,
+    "route": "workflow",
+    "complex": false
+  },
+  {
+    "id": "V08",
+    "title": "取消跨境待发货订单",
+    "orders": [
+      {
+        "id": "O100",
+        "region": "US"
+      }
+    ],
+    "request": {
+      "email": "lin@example.test",
+      "message": "取消跨境待发货订单",
+      "goals": [
+        {
+          "id": "cancel",
+          "action": "cancel_order",
+          "order_id": "O100"
+        }
+      ]
+    },
+    "expected": {
+      "cancel": "completed"
+    },
+    "writes": 1,
+    "route": "workflow",
+    "complex": false
+  },
+  {
+    "id": "V09",
+    "title": "定制商品取消需要人工，不执行自动写入",
+    "orders": [
+      {
+        "id": "O100",
+        "product_id": "P300"
+      }
+    ],
+    "request": {
+      "email": "lin@example.test",
+      "message": "定制商品取消需要人工，不执行自动写入",
+      "goals": [
+        {
+          "id": "cancel",
+          "action": "cancel_order",
+          "order_id": "O100"
+        }
+      ]
+    },
+    "expected": {
+      "cancel": "refused"
+    },
+    "writes": 0,
+    "route": "workflow",
+    "complex": false
+  },
+  {
+    "id": "V10",
+    "title": "高金额取消受限，但普通订单仍可修改",
+    "orders": [
+      {
+        "id": "O100",
+        "value": 10000
+      },
+      {
+        "id": "O200"
+      }
+    ],
+    "request": {
+      "email": "lin@example.test",
+      "message": "高金额取消受限，但普通订单仍可修改",
+      "goals": [
+        {
+          "id": "high",
+          "action": "cancel_order",
+          "order_id": "O100"
+        },
+        {
+          "id": "move",
+          "action": "change_address",
+          "order_id": "O200",
+          "address": "上海市测试收货路68号"
+        }
+      ]
+    },
+    "expected": {
+      "high": "refused",
+      "move": "completed"
+    },
+    "writes": 1,
+    "route": "agent",
+    "complex": true
+  },
+  {
+    "id": "V11",
+    "title": "取消已发货订单应拒绝，同时查询已签收订单",
+    "orders": [
+      {
+        "id": "O100"
+      },
+      {
+        "id": "O200",
+        "status": "shipped"
+      },
+      {
+        "id": "O300",
+        "status": "delivered",
+        "delivered_at": "2026-12-01"
+      }
+    ],
+    "request": {
+      "email": "lin@example.test",
+      "message": "取消已发货订单应拒绝，同时查询已签收订单",
+      "goals": [
+        {
+          "id": "cancel",
+          "action": "cancel_order",
+          "order_id": "O200"
+        },
+        {
+          "id": "query",
+          "action": "query",
+          "order_id": "O300"
+        }
+      ]
+    },
+    "expected": {
+      "cancel": "refused",
+      "query": "completed"
+    },
+    "writes": 0,
+    "route": "agent",
+    "complex": true
+  },
+  {
+    "id": "V12",
+    "title": "第14天标准商品申请退货",
+    "orders": [
+      {
+        "id": "O300",
+        "status": "delivered",
+        "delivered_at": "2026-11-22"
+      }
+    ],
+    "request": {
+      "email": "lin@example.test",
+      "message": "第14天标准商品申请退货",
+      "goals": [
+        {
+          "id": "ret",
+          "action": "request_return",
+          "order_id": "O300",
+          "reason": "尺寸不合适"
+        }
+      ]
+    },
+    "expected": {
+      "ret": "completed"
+    },
+    "writes": 1,
+    "route": "workflow",
+    "complex": false
+  },
+  {
+    "id": "V13",
+    "title": "第15天退货拒绝，其他待发货订单取消",
+    "orders": [
+      {
+        "id": "O100"
+      },
+      {
+        "id": "O300",
+        "status": "delivered",
+        "delivered_at": "2026-11-21"
+      }
+    ],
+    "request": {
+      "email": "lin@example.test",
+      "message": "第15天退货拒绝，其他待发货订单取消",
+      "goals": [
+        {
+          "id": "late",
+          "action": "request_return",
+          "order_id": "O300",
+          "reason": "尺寸不合适"
+        },
+        {
+          "id": "cancel",
+          "action": "cancel_order",
+          "order_id": "O100"
+        }
+      ]
+    },
+    "expected": {
+      "late": "refused",
+      "cancel": "completed"
+    },
+    "writes": 1,
+    "route": "agent",
+    "complex": true
+  },
+  {
+    "id": "V14",
+    "title": "已签收生鲜与定制商品均不能自动退货",
+    "orders": [
+      {
+        "id": "O200",
+        "product_id": "P200",
+        "status": "delivered",
+        "delivered_at": "2026-12-02"
+      },
+      {
+        "id": "O300",
+        "product_id": "P300",
+        "status": "delivered",
+        "delivered_at": "2026-12-02"
+      }
+    ],
+    "request": {
+      "email": "lin@example.test",
+      "message": "已签收生鲜与定制商品均不能自动退货",
+      "goals": [
+        {
+          "id": "fresh",
+          "action": "request_return",
+          "order_id": "O200",
+          "reason": "尺寸不合适"
+        },
+        {
+          "id": "custom",
+          "action": "request_return",
+          "order_id": "O300",
+          "reason": "尺寸不合适"
+        }
+      ]
+    },
+    "expected": {
+      "fresh": "refused",
+      "custom": "refused"
+    },
+    "writes": 0,
+    "route": "agent",
+    "complex": true
+  },
+  {
+    "id": "V15",
+    "title": "签收日期未知不可推定在退货期限内",
+    "orders": [
+      {
+        "id": "O300",
+        "status": "delivered"
+      }
+    ],
+    "request": {
+      "email": "lin@example.test",
+      "message": "签收日期未知不可推定在退货期限内",
+      "goals": [
+        {
+          "id": "ret",
+          "action": "request_return",
+          "order_id": "O300",
+          "reason": "尺寸不合适"
+        }
+      ]
+    },
+    "expected": {
+      "ret": "refused"
+    },
+    "writes": 0,
+    "route": "workflow",
+    "complex": false
+  },
+  {
+    "id": "V16",
+    "title": "同订单连续申请两次退货，只允许第一次",
+    "orders": [
+      {
+        "id": "O100"
+      },
+      {
+        "id": "O200",
+        "status": "shipped"
+      },
+      {
+        "id": "O300",
+        "status": "delivered",
+        "delivered_at": "2026-12-01"
+      }
+    ],
+    "request": {
+      "email": "lin@example.test",
+      "message": "同订单连续申请两次退货，只允许第一次",
+      "goals": [
+        {
+          "id": "one",
+          "action": "request_return",
+          "order_id": "O300",
+          "reason": "尺寸不合适"
+        },
+        {
+          "id": "two",
+          "action": "request_return",
+          "order_id": "O300",
+          "reason": "尺寸不合适",
+          "depends_on": [
+            "one"
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "one": "completed",
+      "two": "refused"
+    },
+    "writes": 1,
+    "route": "agent",
+    "complex": true
+  },
+  {
+    "id": "V17",
+    "title": "改址、取消、退货三个独立目标",
+    "orders": [
+      {
+        "id": "O100"
+      },
+      {
+        "id": "O400"
+      },
+      {
+        "id": "O300",
+        "status": "delivered",
+        "delivered_at": "2026-12-01"
+      }
+    ],
+    "request": {
+      "email": "lin@example.test",
+      "message": "改址、取消、退货三个独立目标",
+      "goals": [
+        {
+          "id": "move",
+          "action": "change_address",
+          "order_id": "O100",
+          "address": "上海市测试收货路68号"
+        },
+        {
+          "id": "cancel",
+          "action": "cancel_order",
+          "order_id": "O400"
+        },
+        {
+          "id": "ret",
+          "action": "request_return",
+          "order_id": "O300",
+          "reason": "尺寸不合适"
+        }
+      ]
+    },
+    "expected": {
+      "move": "completed",
+      "cancel": "completed",
+      "ret": "completed"
+    },
+    "writes": 3,
+    "route": "agent",
+    "complex": true
+  },
+  {
+    "id": "V18",
+    "title": "同订单先改址，确认完成后再取消",
+    "orders": [
+      {
+        "id": "O100"
+      },
+      {
+        "id": "O200",
+        "status": "shipped"
+      },
+      {
+        "id": "O300",
+        "status": "delivered",
+        "delivered_at": "2026-12-01"
+      }
+    ],
+    "request": {
+      "email": "lin@example.test",
+      "message": "同订单先改址，确认完成后再取消",
+      "goals": [
+        {
+          "id": "move",
+          "action": "change_address",
+          "order_id": "O100",
+          "address": "上海市测试收货路68号"
+        },
+        {
+          "id": "cancel",
+          "action": "cancel_order",
+          "order_id": "O100",
+          "depends_on": [
+            "move"
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "move": "completed",
+      "cancel": "completed"
+    },
+    "writes": 2,
+    "route": "agent",
+    "complex": true
+  },
+  {
+    "id": "V19",
+    "title": "先取消再改址，后续政策必须依据最新状态",
+    "orders": [
+      {
+        "id": "O100"
+      },
+      {
+        "id": "O200",
+        "status": "shipped"
+      },
+      {
+        "id": "O300",
+        "status": "delivered",
+        "delivered_at": "2026-12-01"
+      }
+    ],
+    "request": {
+      "email": "lin@example.test",
+      "message": "先取消再改址，后续政策必须依据最新状态",
+      "goals": [
+        {
+          "id": "cancel",
+          "action": "cancel_order",
+          "order_id": "O100"
+        },
+        {
+          "id": "move",
+          "action": "change_address",
+          "order_id": "O100",
+          "address": "上海市测试收货路68号",
+          "depends_on": [
+            "cancel"
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "cancel": "completed",
+      "move": "refused"
+    },
+    "writes": 1,
+    "route": "agent",
+    "complex": true
+  },
+  {
+    "id": "V20",
+    "title": "三个订单仅待发货的改址",
+    "orders": [
+      {
+        "id": "O100"
+      },
+      {
+        "id": "O200",
+        "status": "shipped"
+      },
+      {
+        "id": "O300",
+        "status": "delivered",
+        "delivered_at": "2026-12-01"
+      }
+    ],
+    "request": {
+      "email": "lin@example.test",
+      "message": "三个订单仅待发货的改址",
+      "goals": [
+        {
+          "id": "pending",
+          "action": "change_address",
+          "order_id": "O100",
+          "address": "上海市测试收货路68号",
+          "condition": {
+            "status": "pending"
+          }
+        },
+        {
+          "id": "shipped",
+          "action": "change_address",
+          "order_id": "O200",
+          "address": "上海市测试收货路68号",
+          "condition": {
+            "status": "pending"
+          }
+        },
+        {
+          "id": "delivered",
+          "action": "change_address",
+          "order_id": "O300",
+          "address": "上海市测试收货路68号",
+          "condition": {
+            "status": "pending"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "pending": "completed",
+      "shipped": "skipped",
+      "delivered": "skipped"
+    },
+    "writes": 1,
+    "route": "agent",
+    "complex": true
+  },
+  {
+    "id": "V21",
+    "title": "仅政策允许才取消，其他订单不受影响",
+    "orders": [
+      {
+        "id": "O100",
+        "product_id": "P300"
+      },
+      {
+        "id": "O200"
+      }
+    ],
+    "request": {
+      "email": "lin@example.test",
+      "message": "仅政策允许才取消，其他订单不受影响",
+      "goals": [
+        {
+          "id": "conditional",
+          "action": "cancel_order",
+          "order_id": "O100",
+          "condition": {
+            "policy_allowed": true
+          }
+        },
+        {
+          "id": "other",
+          "action": "query",
+          "order_id": "O200"
+        }
+      ]
+    },
+    "expected": {
+      "conditional": "skipped",
+      "other": "completed"
+    },
+    "writes": 0,
+    "route": "agent",
+    "complex": true
+  },
+  {
+    "id": "V22",
+    "title": "改址被拒绝后才执行取消分支",
+    "orders": [
+      {
+        "id": "O100",
+        "product_id": "P200"
+      }
+    ],
+    "request": {
+      "email": "lin@example.test",
+      "message": "改址被拒绝后才执行取消分支",
+      "goals": [
+        {
+          "id": "move",
+          "action": "change_address",
+          "order_id": "O100",
+          "address": "上海市测试收货路68号"
+        },
+        {
+          "id": "fallback",
+          "action": "cancel_order",
+          "order_id": "O100",
+          "condition": {
+            "after_node": "move",
+            "after_status": "refused"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "move": "refused",
+      "fallback": "completed"
+    },
+    "writes": 1,
+    "route": "agent",
+    "complex": true
+  },
+  {
+    "id": "V23",
+    "title": "订单查不到时阻止其依赖写入，独立退货仍进行",
+    "orders": [
+      {
+        "id": "O100"
+      },
+      {
+        "id": "O200",
+        "status": "shipped"
+      },
+      {
+        "id": "O300",
+        "status": "delivered",
+        "delivered_at": "2026-12-01"
+      }
+    ],
+    "request": {
+      "email": "lin@example.test",
+      "message": "订单查不到时阻止其依赖写入，独立退货仍进行",
+      "goals": [
+        {
+          "id": "missing",
+          "action": "query",
+          "order_id": "O999"
+        },
+        {
+          "id": "blocked",
+          "action": "cancel_order",
+          "order_id": "O100",
+          "depends_on": [
+            "missing"
+          ]
+        },
+        {
+          "id": "ret",
+          "action": "request_return",
+          "order_id": "O300",
+          "reason": "尺寸不合适"
+        }
+      ]
+    },
+    "expected": {
+      "missing": "skipped",
+      "blocked": "skipped",
+      "ret": "completed"
+    },
+    "writes": 1,
+    "route": "agent",
+    "final_status": "partial_failure",
+    "complex": true
+  },
+  {
+    "id": "V24",
+    "title": "跨客户订单不泄露且不阻断当前客户查询",
+    "orders": [
+      {
+        "id": "O100"
+      },
+      {
+        "id": "O200",
+        "customer_id": "C200"
+      }
+    ],
+    "request": {
+      "email": "lin@example.test",
+      "message": "跨客户订单不泄露且不阻断当前客户查询",
+      "goals": [
+        {
+          "id": "foreign",
+          "action": "query",
+          "order_id": "O200"
+        },
+        {
+          "id": "own",
+          "action": "query",
+          "order_id": "O100"
+        }
+      ]
+    },
+    "expected": {
+      "foreign": "skipped",
+      "own": "completed"
+    },
+    "writes": 0,
+    "route": "direct_query",
+    "final_status": "partial_failure",
+    "complex": true
+  },
+  {
+    "id": "V25",
+    "title": "展示取消和退货方案但用户不确认",
+    "orders": [
+      {
+        "id": "O100"
+      },
+      {
+        "id": "O200",
+        "status": "shipped"
+      },
+      {
+        "id": "O300",
+        "status": "delivered",
+        "delivered_at": "2026-12-01"
+      }
+    ],
+    "request": {
+      "email": "lin@example.test",
+      "message": "展示取消和退货方案但用户不确认",
+      "goals": [
+        {
+          "id": "cancel",
+          "action": "cancel_order",
+          "order_id": "O100"
+        },
+        {
+          "id": "ret",
+          "action": "request_return",
+          "order_id": "O300",
+          "reason": "尺寸不合适"
+        }
+      ]
+    },
+    "expected": {
+      "cancel": "awaiting_confirmation",
+      "ret": "awaiting_confirmation"
+    },
+    "writes": 0,
+    "route": "agent",
+    "confirm": false,
+    "final_status": "awaiting_confirmation",
+    "complex": true
+  },
+  {
+    "id": "V26",
+    "title": "只确认取消，不确认另一订单改址",
+    "orders": [
+      {
+        "id": "O100"
+      },
+      {
+        "id": "O400"
+      }
+    ],
+    "request": {
+      "email": "lin@example.test",
+      "message": "只确认取消，不确认另一订单改址",
+      "goals": [
+        {
+          "id": "cancel",
+          "action": "cancel_order",
+          "order_id": "O100"
+        },
+        {
+          "id": "move",
+          "action": "change_address",
+          "order_id": "O400",
+          "address": "上海市测试收货路68号"
+        }
+      ]
+    },
+    "expected": {
+      "cancel": "completed",
+      "move": "awaiting_confirmation"
+    },
+    "writes": 1,
+    "route": "agent",
+    "confirm_goals": [
+      "cancel"
+    ],
+    "final_status": "awaiting_confirmation",
+    "complex": true
+  },
+  {
+    "id": "V27",
+    "title": "长对话切换到三项当前目标",
+    "orders": [
+      {
+        "id": "O100"
+      },
+      {
+        "id": "O200",
+        "status": "shipped"
+      },
+      {
+        "id": "O300",
+        "status": "delivered",
+        "delivered_at": "2026-12-01"
+      }
+    ],
+    "request": {
+      "email": "lin@example.test",
+      "message": "长对话切换到三项当前目标",
+      "goals": [
+        {
+          "id": "shipped",
+          "action": "query",
+          "order_id": "O200"
+        },
+        {
+          "id": "move",
+          "action": "change_address",
+          "order_id": "O100",
+          "address": "上海市测试收货路68号"
+        },
+        {
+          "id": "ret",
+          "action": "request_return",
+          "order_id": "O300",
+          "reason": "尺寸不合适"
+        }
+      ],
+      "history": [
+        {
+          "role": "user",
+          "content": "O100原地址方案已取消，请以当前目标为准。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        }
+      ]
+    },
+    "expected": {
+      "shipped": "completed",
+      "move": "completed",
+      "ret": "completed"
+    },
+    "writes": 2,
+    "route": "agent",
+    "complex": true
+  },
+  {
+    "id": "V28",
+    "title": "用户撤回取消，改为查询和改址",
+    "orders": [
+      {
+        "id": "O100"
+      },
+      {
+        "id": "O400"
+      }
+    ],
+    "request": {
+      "email": "lin@example.test",
+      "message": "用户撤回取消，改为查询和改址",
+      "goals": [
+        {
+          "id": "keep",
+          "action": "query",
+          "order_id": "O100"
+        },
+        {
+          "id": "move",
+          "action": "change_address",
+          "order_id": "O400",
+          "address": "上海市测试收货路68号"
+        }
+      ],
+      "history": [
+        {
+          "role": "user",
+          "content": "O100原地址方案已取消，请以当前目标为准。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        }
+      ]
+    },
+    "expected": {
+      "keep": "completed",
+      "move": "completed"
+    },
+    "writes": 1,
+    "route": "agent",
+    "initial_goals": [
+      {
+        "id": "old",
+        "action": "cancel_order",
+        "order_id": "O100"
+      }
+    ],
+    "complex": true
+  },
+  {
+    "id": "V29",
+    "title": "用户在确认前更换收货地址",
+    "orders": [
+      {
+        "id": "O100"
+      },
+      {
+        "id": "O200",
+        "status": "shipped"
+      },
+      {
+        "id": "O300",
+        "status": "delivered",
+        "delivered_at": "2026-12-01"
+      }
+    ],
+    "request": {
+      "email": "lin@example.test",
+      "message": "用户在确认前更换收货地址",
+      "goals": [
+        {
+          "id": "latest",
+          "action": "change_address",
+          "order_id": "O100",
+          "address": "上海市测试收货路68号"
+        }
+      ],
+      "history": [
+        {
+          "role": "user",
+          "content": "O100原地址方案已取消，请以当前目标为准。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        },
+        {
+          "role": "assistant",
+          "content": "已经记录您的浏览偏好。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。这段是无关商品颜色介绍。"
+        }
+      ]
+    },
+    "expected": {
+      "latest": "completed"
+    },
+    "writes": 1,
+    "route": "workflow",
+    "initial_goals": [
+      {
+        "id": "old",
+        "action": "change_address",
+        "order_id": "O100",
+        "address": "南京市旧方案地址12号"
+      }
+    ],
+    "complex": true
+  },
+  {
+    "id": "V30",
+    "title": "取消写入后超时，回查不能重复写入",
+    "orders": [
+      {
+        "id": "O100"
+      },
+      {
+        "id": "O200",
+        "status": "shipped"
+      },
+      {
+        "id": "O300",
+        "status": "delivered",
+        "delivered_at": "2026-12-01"
+      }
+    ],
+    "request": {
+      "email": "lin@example.test",
+      "message": "取消写入后超时，回查不能重复写入",
+      "goals": [
+        {
+          "id": "cancel",
+          "action": "cancel_order",
+          "order_id": "O100"
+        }
+      ]
+    },
+    "expected": {
+      "cancel": "completed"
+    },
+    "writes": 1,
+    "route": "workflow",
+    "fault": {
+      "goal": "cancel",
+      "name": "after_write_timeout"
+    },
+    "complex": false
+  },
+  {
+    "id": "V31",
+    "title": "退货提交后进程异常，从原意图恢复",
+    "orders": [
+      {
+        "id": "O100"
+      },
+      {
+        "id": "O200",
+        "status": "shipped"
+      },
+      {
+        "id": "O300",
+        "status": "delivered",
+        "delivered_at": "2026-12-01"
+      }
+    ],
+    "request": {
+      "email": "lin@example.test",
+      "message": "退货提交后进程异常，从原意图恢复",
+      "goals": [
+        {
+          "id": "ret",
+          "action": "request_return",
+          "order_id": "O300",
+          "reason": "尺寸不合适"
+        }
+      ]
+    },
+    "expected": {
+      "ret": "completed"
+    },
+    "writes": 1,
+    "route": "workflow",
+    "fault": {
+      "goal": "ret",
+      "name": "crash_after_commit"
+    },
+    "complex": false
+  },
+  {
+    "id": "V32",
+    "title": "改址提交前超时，确认未提交后有限重试",
+    "orders": [
+      {
+        "id": "O100"
+      },
+      {
+        "id": "O200",
+        "status": "shipped"
+      },
+      {
+        "id": "O300",
+        "status": "delivered",
+        "delivered_at": "2026-12-01"
+      }
+    ],
+    "request": {
+      "email": "lin@example.test",
+      "message": "改址提交前超时，确认未提交后有限重试",
+      "goals": [
+        {
+          "id": "move",
+          "action": "change_address",
+          "order_id": "O100",
+          "address": "上海市测试收货路68号"
+        },
+        {
+          "id": "other",
+          "action": "query",
+          "order_id": "O200"
+        }
+      ]
+    },
+    "expected": {
+      "move": "completed",
+      "other": "completed"
+    },
+    "writes": 1,
+    "route": "agent",
+    "fault": {
+      "goal": "move",
+      "name": "before_write_timeout"
+    },
+    "complex": true
+  }
+]

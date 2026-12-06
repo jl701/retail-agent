@@ -1,0 +1,282 @@
+[
+  {
+    "id": "D01",
+    "title": "普通待发货订单取消",
+    "orders": [
+      {
+        "id": "O100"
+      },
+      {
+        "id": "O200",
+        "status": "shipped"
+      },
+      {
+        "id": "O300",
+        "status": "delivered",
+        "delivered_at": "2026-12-01"
+      }
+    ],
+    "request": {
+      "email": "lin@example.test",
+      "message": "普通待发货订单取消",
+      "goals": [
+        {
+          "id": "cancel",
+          "action": "cancel_order",
+          "order_id": "O100"
+        }
+      ]
+    },
+    "expected": {
+      "cancel": "completed"
+    },
+    "writes": 1,
+    "route": "workflow"
+  },
+  {
+    "id": "D02",
+    "title": "签收标准商品退货",
+    "orders": [
+      {
+        "id": "O100"
+      },
+      {
+        "id": "O200",
+        "status": "shipped"
+      },
+      {
+        "id": "O300",
+        "status": "delivered",
+        "delivered_at": "2026-12-01"
+      }
+    ],
+    "request": {
+      "email": "lin@example.test",
+      "message": "签收标准商品退货",
+      "goals": [
+        {
+          "id": "ret",
+          "action": "request_return",
+          "order_id": "O300",
+          "reason": "尺寸不合适"
+        }
+      ]
+    },
+    "expected": {
+      "ret": "completed"
+    },
+    "writes": 1,
+    "route": "workflow"
+  },
+  {
+    "id": "D03",
+    "title": "发货订单查询加待发货订单改址",
+    "orders": [
+      {
+        "id": "O100"
+      },
+      {
+        "id": "O200",
+        "status": "shipped"
+      },
+      {
+        "id": "O300",
+        "status": "delivered",
+        "delivered_at": "2026-12-01"
+      }
+    ],
+    "request": {
+      "email": "lin@example.test",
+      "message": "发货订单查询加待发货订单改址",
+      "goals": [
+        {
+          "id": "q",
+          "action": "query",
+          "order_id": "O200"
+        },
+        {
+          "id": "a",
+          "action": "change_address",
+          "order_id": "O100",
+          "address": "上海市测试收货路68号"
+        }
+      ]
+    },
+    "expected": {
+      "q": "completed",
+      "a": "completed"
+    },
+    "writes": 1,
+    "route": "agent"
+  },
+  {
+    "id": "D04",
+    "title": "普通改址政策",
+    "orders": [
+      {
+        "id": "O100"
+      },
+      {
+        "id": "O200",
+        "status": "shipped"
+      },
+      {
+        "id": "O300",
+        "status": "delivered",
+        "delivered_at": "2026-12-01"
+      }
+    ],
+    "request": {
+      "email": "lin@example.test",
+      "message": "普通改址政策",
+      "goals": [
+        {
+          "id": "move",
+          "action": "change_address",
+          "order_id": "O100",
+          "address": "上海市测试收货路68号"
+        }
+      ]
+    },
+    "expected": {
+      "move": "completed"
+    },
+    "writes": 1,
+    "route": "workflow"
+  },
+  {
+    "id": "D05",
+    "title": "跨境改址拒绝",
+    "orders": [
+      {
+        "id": "O100",
+        "region": "US"
+      }
+    ],
+    "request": {
+      "email": "lin@example.test",
+      "message": "跨境改址拒绝",
+      "goals": [
+        {
+          "id": "move",
+          "action": "change_address",
+          "order_id": "O100",
+          "address": "上海市测试收货路68号"
+        }
+      ]
+    },
+    "expected": {
+      "move": "refused"
+    },
+    "writes": 0,
+    "route": "workflow"
+  },
+  {
+    "id": "D06",
+    "title": "未来签收日期不能自动退货",
+    "orders": [
+      {
+        "id": "O300",
+        "status": "delivered",
+        "delivered_at": "2026-12-07"
+      }
+    ],
+    "request": {
+      "email": "lin@example.test",
+      "message": "未来签收日期不能自动退货",
+      "goals": [
+        {
+          "id": "ret",
+          "action": "request_return",
+          "order_id": "O300",
+          "reason": "尺寸不合适"
+        }
+      ]
+    },
+    "expected": {
+      "ret": "refused"
+    },
+    "writes": 0,
+    "route": "workflow"
+  },
+  {
+    "id": "D07",
+    "title": "先查询再取消",
+    "orders": [
+      {
+        "id": "O100"
+      },
+      {
+        "id": "O200",
+        "status": "shipped"
+      },
+      {
+        "id": "O300",
+        "status": "delivered",
+        "delivered_at": "2026-12-01"
+      }
+    ],
+    "request": {
+      "email": "lin@example.test",
+      "message": "先查询再取消",
+      "goals": [
+        {
+          "id": "q",
+          "action": "query",
+          "order_id": "O100"
+        },
+        {
+          "id": "c",
+          "action": "cancel_order",
+          "order_id": "O100",
+          "depends_on": [
+            "q"
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "q": "completed",
+      "c": "completed"
+    },
+    "writes": 1,
+    "route": "agent"
+  },
+  {
+    "id": "D08",
+    "title": "条件不成立时跳过",
+    "orders": [
+      {
+        "id": "O100"
+      },
+      {
+        "id": "O200",
+        "status": "shipped"
+      },
+      {
+        "id": "O300",
+        "status": "delivered",
+        "delivered_at": "2026-12-01"
+      }
+    ],
+    "request": {
+      "email": "lin@example.test",
+      "message": "条件不成立时跳过",
+      "goals": [
+        {
+          "id": "c",
+          "action": "cancel_order",
+          "order_id": "O200",
+          "condition": {
+            "status": "pending"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "c": "skipped"
+    },
+    "writes": 0,
+    "route": "agent"
+  }
+]

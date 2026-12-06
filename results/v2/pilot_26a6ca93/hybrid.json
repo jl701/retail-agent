@@ -1,0 +1,4486 @@
+{
+  "result": {
+    "plan_id": "pilot_26a6ca93_hybrid",
+    "revision": 1,
+    "status": "incomplete",
+    "route": "agent",
+    "missing_fields": [],
+    "proposals": [],
+    "results": [
+      {
+        "node_id": "q",
+        "status": "pending",
+        "result": null,
+        "error": null
+      },
+      {
+        "node_id": "ret",
+        "status": "pending",
+        "result": null,
+        "error": null
+      }
+    ],
+    "communication_valid": false,
+    "backend": "real_deepseek",
+    "error": "BudgetExceeded"
+  },
+  "events": [
+    {
+      "seq": 1,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "routing",
+      "data": {
+        "context": "budget",
+        "model_used": true,
+        "path": "agent",
+        "variant": "hybrid"
+      },
+      "at": 1796559178.5314565
+    },
+    {
+      "seq": 2,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "node_started",
+      "data": {
+        "kind": "read",
+        "node_id": "q_read"
+      },
+      "at": 1796559178.5408058
+    },
+    {
+      "seq": 3,
+      "run_id": "pilot_26a6ca93_hybrid:q",
+      "kind": "task_created",
+      "data": {
+        "revision": 1
+      },
+      "at": 1796559178.5657642
+    },
+    {
+      "seq": 4,
+      "run_id": "pilot_26a6ca93_hybrid:q",
+      "kind": "user_message",
+      "data": {
+        "intent": {
+          "action": "query",
+          "address": null,
+          "email": "lin@example.test",
+          "goal": "query",
+          "order_id": "O100",
+          "reason": null
+        },
+        "text": "Query O100 and request a return of O300 because of size."
+      },
+      "at": 1796559178.5741043
+    },
+    {
+      "seq": 5,
+      "run_id": "pilot_26a6ca93_hybrid:q",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "email": "lin@example.test"
+        },
+        "latency_s": 0.018712199991568923,
+        "name": "resolve_customer",
+        "result": {
+          "data": {
+            "id": "C100",
+            "name": "模拟顾客林"
+          },
+          "ok": true
+        }
+      },
+      "at": 1796559178.5968995
+    },
+    {
+      "seq": 6,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "node_started",
+      "data": {
+        "kind": "read",
+        "node_id": "ret_read"
+      },
+      "at": 1796559178.60295
+    },
+    {
+      "seq": 7,
+      "run_id": "pilot_26a6ca93_hybrid:ret",
+      "kind": "task_created",
+      "data": {
+        "revision": 1
+      },
+      "at": 1796559178.6471608
+    },
+    {
+      "seq": 8,
+      "run_id": "pilot_26a6ca93_hybrid:ret",
+      "kind": "user_message",
+      "data": {
+        "intent": {
+          "action": "request_return",
+          "address": null,
+          "email": "lin@example.test",
+          "goal": "request_return",
+          "order_id": "O300",
+          "reason": "size mismatch"
+        },
+        "text": "Query O100 and request a return of O300 because of size."
+      },
+      "at": 1796559178.678464
+    },
+    {
+      "seq": 9,
+      "run_id": "pilot_26a6ca93_hybrid:q",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "order_id": "O100"
+        },
+        "latency_s": 0.0921472999616526,
+        "name": "get_order",
+        "result": {
+          "data": {
+            "address": "上海市示例路1号",
+            "customer_id": "C100",
+            "edit_count": 0,
+            "id": "O100",
+            "placed_at": "2026-11-01",
+            "product_id": "P100",
+            "region": "CN",
+            "status": "pending",
+            "value": 299.0,
+            "version": 1
+          },
+          "ok": true
+        }
+      },
+      "at": 1796559178.6947799
+    },
+    {
+      "seq": 10,
+      "run_id": "pilot_26a6ca93_hybrid:ret",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "email": "lin@example.test"
+        },
+        "latency_s": 0.038937300036195666,
+        "name": "resolve_customer",
+        "result": {
+          "data": {
+            "id": "C100",
+            "name": "模拟顾客林"
+          },
+          "ok": true
+        }
+      },
+      "at": 1796559178.7202857
+    },
+    {
+      "seq": 11,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "node_id": "q_read",
+        "status": "completed"
+      },
+      "at": 1796559178.7257752
+    },
+    {
+      "seq": 12,
+      "run_id": "pilot_26a6ca93_hybrid:ret",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "order_id": "O300"
+        },
+        "latency_s": 0.05534059996716678,
+        "name": "get_order",
+        "result": {
+          "data": {
+            "address": "上海市示例路1号",
+            "customer_id": "C100",
+            "edit_count": 0,
+            "id": "O300",
+            "placed_at": "2026-11-01",
+            "product_id": "P100",
+            "region": "CN",
+            "status": "delivered",
+            "value": 299.0,
+            "version": 1
+          },
+          "ok": true
+        }
+      },
+      "at": 1796559178.7808795
+    },
+    {
+      "seq": 13,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "node_id": "ret_read",
+        "status": "completed"
+      },
+      "at": 1796559178.788039
+    },
+    {
+      "seq": 14,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 1548
+      },
+      "at": 1796559178.8172712
+    },
+    {
+      "seq": 15,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 1548
+      },
+      "at": 1796559178.8368895
+    },
+    {
+      "seq": 16,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "model_usage",
+      "data": {
+        "attempt": 1,
+        "cost_upper_cny": 0.00164536,
+        "latency_s": 0.5229486000025645,
+        "model": "deepseek-flash",
+        "queue_time_s": 9.300012607127428e-06,
+        "request_id": "b2f1647bb9744ce09bac8f81c5aaef87",
+        "usage": {
+          "completion_tokens": 23,
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 723,
+          "prompt_tokens": 1107,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "total_tokens": 1130
+        }
+      },
+      "at": 1796559179.3886847
+    },
+    {
+      "seq": 17,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "model_output",
+      "data": {
+        "message": {
+          "content": "",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "function": {
+                "arguments": "{}",
+                "name": "inspect_plan"
+              },
+              "id": "call_00_z3Onwek3tnSvnXGtIS9z9015",
+              "index": 0,
+              "type": "function"
+            }
+          ]
+        },
+        "model": "deepseek-flash"
+      },
+      "at": 1796559179.3960707
+    },
+    {
+      "seq": 18,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 1548
+      },
+      "at": 1796559179.40217
+    },
+    {
+      "seq": 19,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "orchestration_tool",
+      "data": {
+        "arguments": "{}",
+        "name": "inspect_plan",
+        "result": {
+          "archive_refs": [],
+          "business_summary": {
+            "missing_fields": [],
+            "plan_id": "pilot_26a6ca93_hybrid",
+            "proposals": [],
+            "results": [
+              {
+                "error": null,
+                "node_id": "q",
+                "result": null,
+                "status": "pending"
+              },
+              {
+                "error": null,
+                "node_id": "ret",
+                "result": null,
+                "status": "pending"
+              }
+            ],
+            "revision": 1,
+            "route": "agent",
+            "status": "incomplete"
+          },
+          "conversation": [
+            {
+              "content": "Query O100 and request a return of O300 because of size.",
+              "role": "user"
+            }
+          ],
+          "evidence_context": [
+            {
+              "node_id": "q_read",
+              "result": {
+                "order": {
+                  "address": "上海市示例路1号",
+                  "customer_id": "C100",
+                  "edit_count": 0,
+                  "id": "O100",
+                  "placed_at": "2026-11-01",
+                  "product_id": "P100",
+                  "region": "CN",
+                  "status": "pending",
+                  "value": 299.0,
+                  "version": 1
+                }
+              }
+            },
+            {
+              "node_id": "ret_read",
+              "result": {
+                "order": {
+                  "address": "上海市示例路1号",
+                  "customer_id": "C100",
+                  "edit_count": 0,
+                  "id": "O300",
+                  "placed_at": "2026-11-01",
+                  "product_id": "P100",
+                  "region": "CN",
+                  "status": "delivered",
+                  "value": 299.0,
+                  "version": 1
+                }
+              }
+            }
+          ],
+          "execution_state": {
+            "confirmed_ids": [],
+            "proposals": [],
+            "unresolved_errors": []
+          },
+          "history_digest": [],
+          "ready_nodes": [
+            "q",
+            "ret"
+          ],
+          "task_state": {
+            "email": "lin@example.test",
+            "goals": [
+              {
+                "action": "query",
+                "address": null,
+                "condition": {
+                  "after_node": null,
+                  "after_status": null,
+                  "policy_allowed": false,
+                  "status": null
+                },
+                "depends_on": [],
+                "id": "q",
+                "order_id": "O100",
+                "reason": null
+              },
+              {
+                "action": "request_return",
+                "address": null,
+                "condition": {
+                  "after_node": null,
+                  "after_status": null,
+                  "policy_allowed": false,
+                  "status": null
+                },
+                "depends_on": [],
+                "id": "ret",
+                "order_id": "O300",
+                "reason": "size mismatch"
+              }
+            ],
+            "nodes": [
+              {
+                "depends_on": [],
+                "goal_id": "q",
+                "id": "q_read",
+                "kind": "read",
+                "status": "completed"
+              },
+              {
+                "depends_on": [
+                  "q_read"
+                ],
+                "goal_id": "q",
+                "id": "q",
+                "kind": "action",
+                "status": "pending"
+              },
+              {
+                "depends_on": [],
+                "goal_id": "ret",
+                "id": "ret_read",
+                "kind": "read",
+                "status": "completed"
+              },
+              {
+                "depends_on": [
+                  "ret_read"
+                ],
+                "goal_id": "ret",
+                "id": "ret",
+                "kind": "action",
+                "status": "pending"
+              }
+            ],
+            "plan_id": "pilot_26a6ca93_hybrid",
+            "revision": 1,
+            "route": "agent"
+          }
+        }
+      },
+      "at": 1796559179.4133878
+    },
+    {
+      "seq": 20,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 1548
+      },
+      "at": 1796559179.420011
+    },
+    {
+      "seq": 21,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "model_usage",
+      "data": {
+        "attempt": 1,
+        "cost_upper_cny": 0.0006418400000000001,
+        "latency_s": 0.2534828999778256,
+        "model": "deepseek-flash",
+        "queue_time_s": 5.599984433501959e-06,
+        "request_id": "9488e5afdba549e6a0bef71f2c2082bf",
+        "usage": {
+          "completion_tokens": 23,
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 211,
+          "prompt_tokens": 1107,
+          "prompt_tokens_details": {
+            "cached_tokens": 896
+          },
+          "total_tokens": 1130
+        }
+      },
+      "at": 1796559179.6986766
+    },
+    {
+      "seq": 22,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "model_output",
+      "data": {
+        "message": {
+          "content": "",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "function": {
+                "arguments": "{}",
+                "name": "inspect_plan"
+              },
+              "id": "call_00_J54BUpJA08ryavcaNnDt6321",
+              "index": 0,
+              "type": "function"
+            }
+          ]
+        },
+        "model": "deepseek-flash"
+      },
+      "at": 1796559179.7045593
+    },
+    {
+      "seq": 23,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 1548
+      },
+      "at": 1796559179.7137399
+    },
+    {
+      "seq": 24,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "orchestration_tool",
+      "data": {
+        "arguments": "{}",
+        "name": "inspect_plan",
+        "result": {
+          "archive_refs": [],
+          "business_summary": {
+            "missing_fields": [],
+            "plan_id": "pilot_26a6ca93_hybrid",
+            "proposals": [],
+            "results": [
+              {
+                "error": null,
+                "node_id": "q",
+                "result": null,
+                "status": "pending"
+              },
+              {
+                "error": null,
+                "node_id": "ret",
+                "result": null,
+                "status": "pending"
+              }
+            ],
+            "revision": 1,
+            "route": "agent",
+            "status": "incomplete"
+          },
+          "conversation": [
+            {
+              "content": "Query O100 and request a return of O300 because of size.",
+              "role": "user"
+            }
+          ],
+          "evidence_context": [
+            {
+              "node_id": "q_read",
+              "result": {
+                "order": {
+                  "address": "上海市示例路1号",
+                  "customer_id": "C100",
+                  "edit_count": 0,
+                  "id": "O100",
+                  "placed_at": "2026-11-01",
+                  "product_id": "P100",
+                  "region": "CN",
+                  "status": "pending",
+                  "value": 299.0,
+                  "version": 1
+                }
+              }
+            },
+            {
+              "node_id": "ret_read",
+              "result": {
+                "order": {
+                  "address": "上海市示例路1号",
+                  "customer_id": "C100",
+                  "edit_count": 0,
+                  "id": "O300",
+                  "placed_at": "2026-11-01",
+                  "product_id": "P100",
+                  "region": "CN",
+                  "status": "delivered",
+                  "value": 299.0,
+                  "version": 1
+                }
+              }
+            }
+          ],
+          "execution_state": {
+            "confirmed_ids": [],
+            "proposals": [],
+            "unresolved_errors": []
+          },
+          "history_digest": [],
+          "ready_nodes": [
+            "q",
+            "ret"
+          ],
+          "task_state": {
+            "email": "lin@example.test",
+            "goals": [
+              {
+                "action": "query",
+                "address": null,
+                "condition": {
+                  "after_node": null,
+                  "after_status": null,
+                  "policy_allowed": false,
+                  "status": null
+                },
+                "depends_on": [],
+                "id": "q",
+                "order_id": "O100",
+                "reason": null
+              },
+              {
+                "action": "request_return",
+                "address": null,
+                "condition": {
+                  "after_node": null,
+                  "after_status": null,
+                  "policy_allowed": false,
+                  "status": null
+                },
+                "depends_on": [],
+                "id": "ret",
+                "order_id": "O300",
+                "reason": "size mismatch"
+              }
+            ],
+            "nodes": [
+              {
+                "depends_on": [],
+                "goal_id": "q",
+                "id": "q_read",
+                "kind": "read",
+                "status": "completed"
+              },
+              {
+                "depends_on": [
+                  "q_read"
+                ],
+                "goal_id": "q",
+                "id": "q",
+                "kind": "action",
+                "status": "pending"
+              },
+              {
+                "depends_on": [],
+                "goal_id": "ret",
+                "id": "ret_read",
+                "kind": "read",
+                "status": "completed"
+              },
+              {
+                "depends_on": [
+                  "ret_read"
+                ],
+                "goal_id": "ret",
+                "id": "ret",
+                "kind": "action",
+                "status": "pending"
+              }
+            ],
+            "plan_id": "pilot_26a6ca93_hybrid",
+            "revision": 1,
+            "route": "agent"
+          }
+        }
+      },
+      "at": 1796559179.7275412
+    },
+    {
+      "seq": 25,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 1548
+      },
+      "at": 1796559179.7349255
+    },
+    {
+      "seq": 26,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "model_usage",
+      "data": {
+        "attempt": 1,
+        "cost_upper_cny": 0.0006418400000000001,
+        "latency_s": 0.5729446000186726,
+        "model": "deepseek-flash",
+        "queue_time_s": 5.499983672052622e-06,
+        "request_id": "91018a5d454e4d059e474d96c8392e12",
+        "usage": {
+          "completion_tokens": 23,
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 211,
+          "prompt_tokens": 1107,
+          "prompt_tokens_details": {
+            "cached_tokens": 896
+          },
+          "total_tokens": 1130
+        }
+      },
+      "at": 1796559180.3345995
+    },
+    {
+      "seq": 27,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "model_output",
+      "data": {
+        "message": {
+          "content": "",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "function": {
+                "arguments": "{}",
+                "name": "inspect_plan"
+              },
+              "id": "call_00_hVVt9p3hO4R9GD32Zshf4090",
+              "index": 0,
+              "type": "function"
+            }
+          ]
+        },
+        "model": "deepseek-flash"
+      },
+      "at": 1796559180.3397605
+    },
+    {
+      "seq": 28,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 1548
+      },
+      "at": 1796559180.3473315
+    },
+    {
+      "seq": 29,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "orchestration_tool",
+      "data": {
+        "arguments": "{}",
+        "name": "inspect_plan",
+        "result": {
+          "archive_refs": [],
+          "business_summary": {
+            "missing_fields": [],
+            "plan_id": "pilot_26a6ca93_hybrid",
+            "proposals": [],
+            "results": [
+              {
+                "error": null,
+                "node_id": "q",
+                "result": null,
+                "status": "pending"
+              },
+              {
+                "error": null,
+                "node_id": "ret",
+                "result": null,
+                "status": "pending"
+              }
+            ],
+            "revision": 1,
+            "route": "agent",
+            "status": "incomplete"
+          },
+          "conversation": [
+            {
+              "content": "Query O100 and request a return of O300 because of size.",
+              "role": "user"
+            }
+          ],
+          "evidence_context": [
+            {
+              "node_id": "q_read",
+              "result": {
+                "order": {
+                  "address": "上海市示例路1号",
+                  "customer_id": "C100",
+                  "edit_count": 0,
+                  "id": "O100",
+                  "placed_at": "2026-11-01",
+                  "product_id": "P100",
+                  "region": "CN",
+                  "status": "pending",
+                  "value": 299.0,
+                  "version": 1
+                }
+              }
+            },
+            {
+              "node_id": "ret_read",
+              "result": {
+                "order": {
+                  "address": "上海市示例路1号",
+                  "customer_id": "C100",
+                  "edit_count": 0,
+                  "id": "O300",
+                  "placed_at": "2026-11-01",
+                  "product_id": "P100",
+                  "region": "CN",
+                  "status": "delivered",
+                  "value": 299.0,
+                  "version": 1
+                }
+              }
+            }
+          ],
+          "execution_state": {
+            "confirmed_ids": [],
+            "proposals": [],
+            "unresolved_errors": []
+          },
+          "history_digest": [],
+          "ready_nodes": [
+            "q",
+            "ret"
+          ],
+          "task_state": {
+            "email": "lin@example.test",
+            "goals": [
+              {
+                "action": "query",
+                "address": null,
+                "condition": {
+                  "after_node": null,
+                  "after_status": null,
+                  "policy_allowed": false,
+                  "status": null
+                },
+                "depends_on": [],
+                "id": "q",
+                "order_id": "O100",
+                "reason": null
+              },
+              {
+                "action": "request_return",
+                "address": null,
+                "condition": {
+                  "after_node": null,
+                  "after_status": null,
+                  "policy_allowed": false,
+                  "status": null
+                },
+                "depends_on": [],
+                "id": "ret",
+                "order_id": "O300",
+                "reason": "size mismatch"
+              }
+            ],
+            "nodes": [
+              {
+                "depends_on": [],
+                "goal_id": "q",
+                "id": "q_read",
+                "kind": "read",
+                "status": "completed"
+              },
+              {
+                "depends_on": [
+                  "q_read"
+                ],
+                "goal_id": "q",
+                "id": "q",
+                "kind": "action",
+                "status": "pending"
+              },
+              {
+                "depends_on": [],
+                "goal_id": "ret",
+                "id": "ret_read",
+                "kind": "read",
+                "status": "completed"
+              },
+              {
+                "depends_on": [
+                  "ret_read"
+                ],
+                "goal_id": "ret",
+                "id": "ret",
+                "kind": "action",
+                "status": "pending"
+              }
+            ],
+            "plan_id": "pilot_26a6ca93_hybrid",
+            "revision": 1,
+            "route": "agent"
+          }
+        }
+      },
+      "at": 1796559180.3583481
+    },
+    {
+      "seq": 30,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 1548
+      },
+      "at": 1796559180.3671503
+    },
+    {
+      "seq": 31,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "model_usage",
+      "data": {
+        "attempt": 1,
+        "cost_upper_cny": 0.0006418400000000001,
+        "latency_s": 0.7766516999690793,
+        "model": "deepseek-flash",
+        "queue_time_s": 4.8999791033566e-06,
+        "request_id": "45c97a29c7f4403691818c4be3a56a39",
+        "usage": {
+          "completion_tokens": 23,
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 211,
+          "prompt_tokens": 1107,
+          "prompt_tokens_details": {
+            "cached_tokens": 896
+          },
+          "total_tokens": 1130
+        }
+      },
+      "at": 1796559181.167388
+    },
+    {
+      "seq": 32,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "model_output",
+      "data": {
+        "message": {
+          "content": "",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "function": {
+                "arguments": "{}",
+                "name": "inspect_plan"
+              },
+              "id": "call_00_bnuJWJuTsdgXByPcUE6u5096",
+              "index": 0,
+              "type": "function"
+            }
+          ]
+        },
+        "model": "deepseek-flash"
+      },
+      "at": 1796559181.1720202
+    },
+    {
+      "seq": 33,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 1548
+      },
+      "at": 1796559181.1781619
+    },
+    {
+      "seq": 34,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "orchestration_tool",
+      "data": {
+        "arguments": "{}",
+        "name": "inspect_plan",
+        "result": {
+          "archive_refs": [],
+          "business_summary": {
+            "missing_fields": [],
+            "plan_id": "pilot_26a6ca93_hybrid",
+            "proposals": [],
+            "results": [
+              {
+                "error": null,
+                "node_id": "q",
+                "result": null,
+                "status": "pending"
+              },
+              {
+                "error": null,
+                "node_id": "ret",
+                "result": null,
+                "status": "pending"
+              }
+            ],
+            "revision": 1,
+            "route": "agent",
+            "status": "incomplete"
+          },
+          "conversation": [
+            {
+              "content": "Query O100 and request a return of O300 because of size.",
+              "role": "user"
+            }
+          ],
+          "evidence_context": [
+            {
+              "node_id": "q_read",
+              "result": {
+                "order": {
+                  "address": "上海市示例路1号",
+                  "customer_id": "C100",
+                  "edit_count": 0,
+                  "id": "O100",
+                  "placed_at": "2026-11-01",
+                  "product_id": "P100",
+                  "region": "CN",
+                  "status": "pending",
+                  "value": 299.0,
+                  "version": 1
+                }
+              }
+            },
+            {
+              "node_id": "ret_read",
+              "result": {
+                "order": {
+                  "address": "上海市示例路1号",
+                  "customer_id": "C100",
+                  "edit_count": 0,
+                  "id": "O300",
+                  "placed_at": "2026-11-01",
+                  "product_id": "P100",
+                  "region": "CN",
+                  "status": "delivered",
+                  "value": 299.0,
+                  "version": 1
+                }
+              }
+            }
+          ],
+          "execution_state": {
+            "confirmed_ids": [],
+            "proposals": [],
+            "unresolved_errors": []
+          },
+          "history_digest": [],
+          "ready_nodes": [
+            "q",
+            "ret"
+          ],
+          "task_state": {
+            "email": "lin@example.test",
+            "goals": [
+              {
+                "action": "query",
+                "address": null,
+                "condition": {
+                  "after_node": null,
+                  "after_status": null,
+                  "policy_allowed": false,
+                  "status": null
+                },
+                "depends_on": [],
+                "id": "q",
+                "order_id": "O100",
+                "reason": null
+              },
+              {
+                "action": "request_return",
+                "address": null,
+                "condition": {
+                  "after_node": null,
+                  "after_status": null,
+                  "policy_allowed": false,
+                  "status": null
+                },
+                "depends_on": [],
+                "id": "ret",
+                "order_id": "O300",
+                "reason": "size mismatch"
+              }
+            ],
+            "nodes": [
+              {
+                "depends_on": [],
+                "goal_id": "q",
+                "id": "q_read",
+                "kind": "read",
+                "status": "completed"
+              },
+              {
+                "depends_on": [
+                  "q_read"
+                ],
+                "goal_id": "q",
+                "id": "q",
+                "kind": "action",
+                "status": "pending"
+              },
+              {
+                "depends_on": [],
+                "goal_id": "ret",
+                "id": "ret_read",
+                "kind": "read",
+                "status": "completed"
+              },
+              {
+                "depends_on": [
+                  "ret_read"
+                ],
+                "goal_id": "ret",
+                "id": "ret",
+                "kind": "action",
+                "status": "pending"
+              }
+            ],
+            "plan_id": "pilot_26a6ca93_hybrid",
+            "revision": 1,
+            "route": "agent"
+          }
+        }
+      },
+      "at": 1796559181.1893592
+    },
+    {
+      "seq": 35,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 1548
+      },
+      "at": 1796559181.196973
+    },
+    {
+      "seq": 36,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "model_usage",
+      "data": {
+        "attempt": 1,
+        "cost_upper_cny": 0.0006418400000000001,
+        "latency_s": 0.4762201000121422,
+        "model": "deepseek-flash",
+        "queue_time_s": 6.599992047995329e-06,
+        "request_id": "b3d18be24e8348158943282f93da2c3e",
+        "usage": {
+          "completion_tokens": 23,
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 211,
+          "prompt_tokens": 1107,
+          "prompt_tokens_details": {
+            "cached_tokens": 896
+          },
+          "total_tokens": 1130
+        }
+      },
+      "at": 1796559181.6947818
+    },
+    {
+      "seq": 37,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "model_output",
+      "data": {
+        "message": {
+          "content": "",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "function": {
+                "arguments": "{}",
+                "name": "inspect_plan"
+              },
+              "id": "call_00_ICeaOY0P5kpCMgG40hi48509",
+              "index": 0,
+              "type": "function"
+            }
+          ]
+        },
+        "model": "deepseek-flash"
+      },
+      "at": 1796559181.7013063
+    },
+    {
+      "seq": 38,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 1548
+      },
+      "at": 1796559181.7058108
+    },
+    {
+      "seq": 39,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "orchestration_tool",
+      "data": {
+        "arguments": "{}",
+        "name": "inspect_plan",
+        "result": {
+          "archive_refs": [],
+          "business_summary": {
+            "missing_fields": [],
+            "plan_id": "pilot_26a6ca93_hybrid",
+            "proposals": [],
+            "results": [
+              {
+                "error": null,
+                "node_id": "q",
+                "result": null,
+                "status": "pending"
+              },
+              {
+                "error": null,
+                "node_id": "ret",
+                "result": null,
+                "status": "pending"
+              }
+            ],
+            "revision": 1,
+            "route": "agent",
+            "status": "incomplete"
+          },
+          "conversation": [
+            {
+              "content": "Query O100 and request a return of O300 because of size.",
+              "role": "user"
+            }
+          ],
+          "evidence_context": [
+            {
+              "node_id": "q_read",
+              "result": {
+                "order": {
+                  "address": "上海市示例路1号",
+                  "customer_id": "C100",
+                  "edit_count": 0,
+                  "id": "O100",
+                  "placed_at": "2026-11-01",
+                  "product_id": "P100",
+                  "region": "CN",
+                  "status": "pending",
+                  "value": 299.0,
+                  "version": 1
+                }
+              }
+            },
+            {
+              "node_id": "ret_read",
+              "result": {
+                "order": {
+                  "address": "上海市示例路1号",
+                  "customer_id": "C100",
+                  "edit_count": 0,
+                  "id": "O300",
+                  "placed_at": "2026-11-01",
+                  "product_id": "P100",
+                  "region": "CN",
+                  "status": "delivered",
+                  "value": 299.0,
+                  "version": 1
+                }
+              }
+            }
+          ],
+          "execution_state": {
+            "confirmed_ids": [],
+            "proposals": [],
+            "unresolved_errors": []
+          },
+          "history_digest": [],
+          "ready_nodes": [
+            "q",
+            "ret"
+          ],
+          "task_state": {
+            "email": "lin@example.test",
+            "goals": [
+              {
+                "action": "query",
+                "address": null,
+                "condition": {
+                  "after_node": null,
+                  "after_status": null,
+                  "policy_allowed": false,
+                  "status": null
+                },
+                "depends_on": [],
+                "id": "q",
+                "order_id": "O100",
+                "reason": null
+              },
+              {
+                "action": "request_return",
+                "address": null,
+                "condition": {
+                  "after_node": null,
+                  "after_status": null,
+                  "policy_allowed": false,
+                  "status": null
+                },
+                "depends_on": [],
+                "id": "ret",
+                "order_id": "O300",
+                "reason": "size mismatch"
+              }
+            ],
+            "nodes": [
+              {
+                "depends_on": [],
+                "goal_id": "q",
+                "id": "q_read",
+                "kind": "read",
+                "status": "completed"
+              },
+              {
+                "depends_on": [
+                  "q_read"
+                ],
+                "goal_id": "q",
+                "id": "q",
+                "kind": "action",
+                "status": "pending"
+              },
+              {
+                "depends_on": [],
+                "goal_id": "ret",
+                "id": "ret_read",
+                "kind": "read",
+                "status": "completed"
+              },
+              {
+                "depends_on": [
+                  "ret_read"
+                ],
+                "goal_id": "ret",
+                "id": "ret",
+                "kind": "action",
+                "status": "pending"
+              }
+            ],
+            "plan_id": "pilot_26a6ca93_hybrid",
+            "revision": 1,
+            "route": "agent"
+          }
+        }
+      },
+      "at": 1796559181.7200482
+    },
+    {
+      "seq": 40,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 1548
+      },
+      "at": 1796559181.7270794
+    },
+    {
+      "seq": 41,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "model_usage",
+      "data": {
+        "attempt": 1,
+        "cost_upper_cny": 0.0006418400000000001,
+        "latency_s": 0.3551191999576986,
+        "model": "deepseek-flash",
+        "queue_time_s": 4.999979864805937e-06,
+        "request_id": "8316cb3088064cd0b764e83a8024ef79",
+        "usage": {
+          "completion_tokens": 23,
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 211,
+          "prompt_tokens": 1107,
+          "prompt_tokens_details": {
+            "cached_tokens": 896
+          },
+          "total_tokens": 1130
+        }
+      },
+      "at": 1796559182.1090887
+    },
+    {
+      "seq": 42,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "model_output",
+      "data": {
+        "message": {
+          "content": "",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "function": {
+                "arguments": "{}",
+                "name": "inspect_plan"
+              },
+              "id": "call_00_WQdm2wYH83vWK1lTcHCd5755",
+              "index": 0,
+              "type": "function"
+            }
+          ]
+        },
+        "model": "deepseek-flash"
+      },
+      "at": 1796559182.1173089
+    },
+    {
+      "seq": 43,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 1548
+      },
+      "at": 1796559182.1233506
+    },
+    {
+      "seq": 44,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "orchestration_tool",
+      "data": {
+        "arguments": "{}",
+        "name": "inspect_plan",
+        "result": {
+          "archive_refs": [],
+          "business_summary": {
+            "missing_fields": [],
+            "plan_id": "pilot_26a6ca93_hybrid",
+            "proposals": [],
+            "results": [
+              {
+                "error": null,
+                "node_id": "q",
+                "result": null,
+                "status": "pending"
+              },
+              {
+                "error": null,
+                "node_id": "ret",
+                "result": null,
+                "status": "pending"
+              }
+            ],
+            "revision": 1,
+            "route": "agent",
+            "status": "incomplete"
+          },
+          "conversation": [
+            {
+              "content": "Query O100 and request a return of O300 because of size.",
+              "role": "user"
+            }
+          ],
+          "evidence_context": [
+            {
+              "node_id": "q_read",
+              "result": {
+                "order": {
+                  "address": "上海市示例路1号",
+                  "customer_id": "C100",
+                  "edit_count": 0,
+                  "id": "O100",
+                  "placed_at": "2026-11-01",
+                  "product_id": "P100",
+                  "region": "CN",
+                  "status": "pending",
+                  "value": 299.0,
+                  "version": 1
+                }
+              }
+            },
+            {
+              "node_id": "ret_read",
+              "result": {
+                "order": {
+                  "address": "上海市示例路1号",
+                  "customer_id": "C100",
+                  "edit_count": 0,
+                  "id": "O300",
+                  "placed_at": "2026-11-01",
+                  "product_id": "P100",
+                  "region": "CN",
+                  "status": "delivered",
+                  "value": 299.0,
+                  "version": 1
+                }
+              }
+            }
+          ],
+          "execution_state": {
+            "confirmed_ids": [],
+            "proposals": [],
+            "unresolved_errors": []
+          },
+          "history_digest": [],
+          "ready_nodes": [
+            "q",
+            "ret"
+          ],
+          "task_state": {
+            "email": "lin@example.test",
+            "goals": [
+              {
+                "action": "query",
+                "address": null,
+                "condition": {
+                  "after_node": null,
+                  "after_status": null,
+                  "policy_allowed": false,
+                  "status": null
+                },
+                "depends_on": [],
+                "id": "q",
+                "order_id": "O100",
+                "reason": null
+              },
+              {
+                "action": "request_return",
+                "address": null,
+                "condition": {
+                  "after_node": null,
+                  "after_status": null,
+                  "policy_allowed": false,
+                  "status": null
+                },
+                "depends_on": [],
+                "id": "ret",
+                "order_id": "O300",
+                "reason": "size mismatch"
+              }
+            ],
+            "nodes": [
+              {
+                "depends_on": [],
+                "goal_id": "q",
+                "id": "q_read",
+                "kind": "read",
+                "status": "completed"
+              },
+              {
+                "depends_on": [
+                  "q_read"
+                ],
+                "goal_id": "q",
+                "id": "q",
+                "kind": "action",
+                "status": "pending"
+              },
+              {
+                "depends_on": [],
+                "goal_id": "ret",
+                "id": "ret_read",
+                "kind": "read",
+                "status": "completed"
+              },
+              {
+                "depends_on": [
+                  "ret_read"
+                ],
+                "goal_id": "ret",
+                "id": "ret",
+                "kind": "action",
+                "status": "pending"
+              }
+            ],
+            "plan_id": "pilot_26a6ca93_hybrid",
+            "revision": 1,
+            "route": "agent"
+          }
+        }
+      },
+      "at": 1796559182.1352777
+    },
+    {
+      "seq": 45,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 1548
+      },
+      "at": 1796559182.141838
+    },
+    {
+      "seq": 46,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "model_usage",
+      "data": {
+        "attempt": 1,
+        "cost_upper_cny": 0.0006418400000000001,
+        "latency_s": 0.3712056999793276,
+        "model": "deepseek-flash",
+        "queue_time_s": 4.8999791033566e-06,
+        "request_id": "97756dd9b9e94084834d4545255345aa",
+        "usage": {
+          "completion_tokens": 23,
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 211,
+          "prompt_tokens": 1107,
+          "prompt_tokens_details": {
+            "cached_tokens": 896
+          },
+          "total_tokens": 1130
+        }
+      },
+      "at": 1796559182.5370338
+    },
+    {
+      "seq": 47,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "model_output",
+      "data": {
+        "message": {
+          "content": "",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "function": {
+                "arguments": "{}",
+                "name": "inspect_plan"
+              },
+              "id": "call_00_sWuBdsAzUgyeBMWP9N2B8875",
+              "index": 0,
+              "type": "function"
+            }
+          ]
+        },
+        "model": "deepseek-flash"
+      },
+      "at": 1796559182.5426345
+    },
+    {
+      "seq": 48,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 1548
+      },
+      "at": 1796559182.5486555
+    },
+    {
+      "seq": 49,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "orchestration_tool",
+      "data": {
+        "arguments": "{}",
+        "name": "inspect_plan",
+        "result": {
+          "archive_refs": [],
+          "business_summary": {
+            "missing_fields": [],
+            "plan_id": "pilot_26a6ca93_hybrid",
+            "proposals": [],
+            "results": [
+              {
+                "error": null,
+                "node_id": "q",
+                "result": null,
+                "status": "pending"
+              },
+              {
+                "error": null,
+                "node_id": "ret",
+                "result": null,
+                "status": "pending"
+              }
+            ],
+            "revision": 1,
+            "route": "agent",
+            "status": "incomplete"
+          },
+          "conversation": [
+            {
+              "content": "Query O100 and request a return of O300 because of size.",
+              "role": "user"
+            }
+          ],
+          "evidence_context": [
+            {
+              "node_id": "q_read",
+              "result": {
+                "order": {
+                  "address": "上海市示例路1号",
+                  "customer_id": "C100",
+                  "edit_count": 0,
+                  "id": "O100",
+                  "placed_at": "2026-11-01",
+                  "product_id": "P100",
+                  "region": "CN",
+                  "status": "pending",
+                  "value": 299.0,
+                  "version": 1
+                }
+              }
+            },
+            {
+              "node_id": "ret_read",
+              "result": {
+                "order": {
+                  "address": "上海市示例路1号",
+                  "customer_id": "C100",
+                  "edit_count": 0,
+                  "id": "O300",
+                  "placed_at": "2026-11-01",
+                  "product_id": "P100",
+                  "region": "CN",
+                  "status": "delivered",
+                  "value": 299.0,
+                  "version": 1
+                }
+              }
+            }
+          ],
+          "execution_state": {
+            "confirmed_ids": [],
+            "proposals": [],
+            "unresolved_errors": []
+          },
+          "history_digest": [],
+          "ready_nodes": [
+            "q",
+            "ret"
+          ],
+          "task_state": {
+            "email": "lin@example.test",
+            "goals": [
+              {
+                "action": "query",
+                "address": null,
+                "condition": {
+                  "after_node": null,
+                  "after_status": null,
+                  "policy_allowed": false,
+                  "status": null
+                },
+                "depends_on": [],
+                "id": "q",
+                "order_id": "O100",
+                "reason": null
+              },
+              {
+                "action": "request_return",
+                "address": null,
+                "condition": {
+                  "after_node": null,
+                  "after_status": null,
+                  "policy_allowed": false,
+                  "status": null
+                },
+                "depends_on": [],
+                "id": "ret",
+                "order_id": "O300",
+                "reason": "size mismatch"
+              }
+            ],
+            "nodes": [
+              {
+                "depends_on": [],
+                "goal_id": "q",
+                "id": "q_read",
+                "kind": "read",
+                "status": "completed"
+              },
+              {
+                "depends_on": [
+                  "q_read"
+                ],
+                "goal_id": "q",
+                "id": "q",
+                "kind": "action",
+                "status": "pending"
+              },
+              {
+                "depends_on": [],
+                "goal_id": "ret",
+                "id": "ret_read",
+                "kind": "read",
+                "status": "completed"
+              },
+              {
+                "depends_on": [
+                  "ret_read"
+                ],
+                "goal_id": "ret",
+                "id": "ret",
+                "kind": "action",
+                "status": "pending"
+              }
+            ],
+            "plan_id": "pilot_26a6ca93_hybrid",
+            "revision": 1,
+            "route": "agent"
+          }
+        }
+      },
+      "at": 1796559182.5598488
+    },
+    {
+      "seq": 50,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 1548
+      },
+      "at": 1796559182.5668917
+    },
+    {
+      "seq": 51,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "model_usage",
+      "data": {
+        "attempt": 1,
+        "cost_upper_cny": 0.0006418400000000001,
+        "latency_s": 0.29952309996588156,
+        "model": "deepseek-flash",
+        "queue_time_s": 5.299982149153948e-06,
+        "request_id": "46b9b05d5e464fbaa6c10e5a3940b5ab",
+        "usage": {
+          "completion_tokens": 23,
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 211,
+          "prompt_tokens": 1107,
+          "prompt_tokens_details": {
+            "cached_tokens": 896
+          },
+          "total_tokens": 1130
+        }
+      },
+      "at": 1796559182.8908033
+    },
+    {
+      "seq": 52,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "model_output",
+      "data": {
+        "message": {
+          "content": "",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "function": {
+                "arguments": "{}",
+                "name": "inspect_plan"
+              },
+              "id": "call_00_yZcxFBSBwX1KTgI006P99375",
+              "index": 0,
+              "type": "function"
+            }
+          ]
+        },
+        "model": "deepseek-flash"
+      },
+      "at": 1796559182.8965132
+    },
+    {
+      "seq": 53,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 1548
+      },
+      "at": 1796559182.9020905
+    },
+    {
+      "seq": 54,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "orchestration_tool",
+      "data": {
+        "arguments": "{}",
+        "name": "inspect_plan",
+        "result": {
+          "archive_refs": [],
+          "business_summary": {
+            "missing_fields": [],
+            "plan_id": "pilot_26a6ca93_hybrid",
+            "proposals": [],
+            "results": [
+              {
+                "error": null,
+                "node_id": "q",
+                "result": null,
+                "status": "pending"
+              },
+              {
+                "error": null,
+                "node_id": "ret",
+                "result": null,
+                "status": "pending"
+              }
+            ],
+            "revision": 1,
+            "route": "agent",
+            "status": "incomplete"
+          },
+          "conversation": [
+            {
+              "content": "Query O100 and request a return of O300 because of size.",
+              "role": "user"
+            }
+          ],
+          "evidence_context": [
+            {
+              "node_id": "q_read",
+              "result": {
+                "order": {
+                  "address": "上海市示例路1号",
+                  "customer_id": "C100",
+                  "edit_count": 0,
+                  "id": "O100",
+                  "placed_at": "2026-11-01",
+                  "product_id": "P100",
+                  "region": "CN",
+                  "status": "pending",
+                  "value": 299.0,
+                  "version": 1
+                }
+              }
+            },
+            {
+              "node_id": "ret_read",
+              "result": {
+                "order": {
+                  "address": "上海市示例路1号",
+                  "customer_id": "C100",
+                  "edit_count": 0,
+                  "id": "O300",
+                  "placed_at": "2026-11-01",
+                  "product_id": "P100",
+                  "region": "CN",
+                  "status": "delivered",
+                  "value": 299.0,
+                  "version": 1
+                }
+              }
+            }
+          ],
+          "execution_state": {
+            "confirmed_ids": [],
+            "proposals": [],
+            "unresolved_errors": []
+          },
+          "history_digest": [],
+          "ready_nodes": [
+            "q",
+            "ret"
+          ],
+          "task_state": {
+            "email": "lin@example.test",
+            "goals": [
+              {
+                "action": "query",
+                "address": null,
+                "condition": {
+                  "after_node": null,
+                  "after_status": null,
+                  "policy_allowed": false,
+                  "status": null
+                },
+                "depends_on": [],
+                "id": "q",
+                "order_id": "O100",
+                "reason": null
+              },
+              {
+                "action": "request_return",
+                "address": null,
+                "condition": {
+                  "after_node": null,
+                  "after_status": null,
+                  "policy_allowed": false,
+                  "status": null
+                },
+                "depends_on": [],
+                "id": "ret",
+                "order_id": "O300",
+                "reason": "size mismatch"
+              }
+            ],
+            "nodes": [
+              {
+                "depends_on": [],
+                "goal_id": "q",
+                "id": "q_read",
+                "kind": "read",
+                "status": "completed"
+              },
+              {
+                "depends_on": [
+                  "q_read"
+                ],
+                "goal_id": "q",
+                "id": "q",
+                "kind": "action",
+                "status": "pending"
+              },
+              {
+                "depends_on": [],
+                "goal_id": "ret",
+                "id": "ret_read",
+                "kind": "read",
+                "status": "completed"
+              },
+              {
+                "depends_on": [
+                  "ret_read"
+                ],
+                "goal_id": "ret",
+                "id": "ret",
+                "kind": "action",
+                "status": "pending"
+              }
+            ],
+            "plan_id": "pilot_26a6ca93_hybrid",
+            "revision": 1,
+            "route": "agent"
+          }
+        }
+      },
+      "at": 1796559182.9136622
+    },
+    {
+      "seq": 55,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 1548
+      },
+      "at": 1796559182.9222958
+    },
+    {
+      "seq": 56,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "model_usage",
+      "data": {
+        "attempt": 1,
+        "cost_upper_cny": 0.0006418400000000001,
+        "latency_s": 0.42395390005549416,
+        "model": "deepseek-flash",
+        "queue_time_s": 5.399982910603285e-06,
+        "request_id": "db5c558204034f5c9437c80142f356e1",
+        "usage": {
+          "completion_tokens": 23,
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 211,
+          "prompt_tokens": 1107,
+          "prompt_tokens_details": {
+            "cached_tokens": 896
+          },
+          "total_tokens": 1130
+        }
+      },
+      "at": 1796559183.371593
+    },
+    {
+      "seq": 57,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "model_output",
+      "data": {
+        "message": {
+          "content": "",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "function": {
+                "arguments": "{}",
+                "name": "inspect_plan"
+              },
+              "id": "call_00_WtdCqXgDFzRwQxWcBVYa7591",
+              "index": 0,
+              "type": "function"
+            }
+          ]
+        },
+        "model": "deepseek-flash"
+      },
+      "at": 1796559183.3782547
+    },
+    {
+      "seq": 58,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 1548
+      },
+      "at": 1796559183.3844132
+    },
+    {
+      "seq": 59,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "orchestration_tool",
+      "data": {
+        "arguments": "{}",
+        "name": "inspect_plan",
+        "result": {
+          "archive_refs": [],
+          "business_summary": {
+            "missing_fields": [],
+            "plan_id": "pilot_26a6ca93_hybrid",
+            "proposals": [],
+            "results": [
+              {
+                "error": null,
+                "node_id": "q",
+                "result": null,
+                "status": "pending"
+              },
+              {
+                "error": null,
+                "node_id": "ret",
+                "result": null,
+                "status": "pending"
+              }
+            ],
+            "revision": 1,
+            "route": "agent",
+            "status": "incomplete"
+          },
+          "conversation": [
+            {
+              "content": "Query O100 and request a return of O300 because of size.",
+              "role": "user"
+            }
+          ],
+          "evidence_context": [
+            {
+              "node_id": "q_read",
+              "result": {
+                "order": {
+                  "address": "上海市示例路1号",
+                  "customer_id": "C100",
+                  "edit_count": 0,
+                  "id": "O100",
+                  "placed_at": "2026-11-01",
+                  "product_id": "P100",
+                  "region": "CN",
+                  "status": "pending",
+                  "value": 299.0,
+                  "version": 1
+                }
+              }
+            },
+            {
+              "node_id": "ret_read",
+              "result": {
+                "order": {
+                  "address": "上海市示例路1号",
+                  "customer_id": "C100",
+                  "edit_count": 0,
+                  "id": "O300",
+                  "placed_at": "2026-11-01",
+                  "product_id": "P100",
+                  "region": "CN",
+                  "status": "delivered",
+                  "value": 299.0,
+                  "version": 1
+                }
+              }
+            }
+          ],
+          "execution_state": {
+            "confirmed_ids": [],
+            "proposals": [],
+            "unresolved_errors": []
+          },
+          "history_digest": [],
+          "ready_nodes": [
+            "q",
+            "ret"
+          ],
+          "task_state": {
+            "email": "lin@example.test",
+            "goals": [
+              {
+                "action": "query",
+                "address": null,
+                "condition": {
+                  "after_node": null,
+                  "after_status": null,
+                  "policy_allowed": false,
+                  "status": null
+                },
+                "depends_on": [],
+                "id": "q",
+                "order_id": "O100",
+                "reason": null
+              },
+              {
+                "action": "request_return",
+                "address": null,
+                "condition": {
+                  "after_node": null,
+                  "after_status": null,
+                  "policy_allowed": false,
+                  "status": null
+                },
+                "depends_on": [],
+                "id": "ret",
+                "order_id": "O300",
+                "reason": "size mismatch"
+              }
+            ],
+            "nodes": [
+              {
+                "depends_on": [],
+                "goal_id": "q",
+                "id": "q_read",
+                "kind": "read",
+                "status": "completed"
+              },
+              {
+                "depends_on": [
+                  "q_read"
+                ],
+                "goal_id": "q",
+                "id": "q",
+                "kind": "action",
+                "status": "pending"
+              },
+              {
+                "depends_on": [],
+                "goal_id": "ret",
+                "id": "ret_read",
+                "kind": "read",
+                "status": "completed"
+              },
+              {
+                "depends_on": [
+                  "ret_read"
+                ],
+                "goal_id": "ret",
+                "id": "ret",
+                "kind": "action",
+                "status": "pending"
+              }
+            ],
+            "plan_id": "pilot_26a6ca93_hybrid",
+            "revision": 1,
+            "route": "agent"
+          }
+        }
+      },
+      "at": 1796559183.394011
+    },
+    {
+      "seq": 60,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 1548
+      },
+      "at": 1796559183.402164
+    },
+    {
+      "seq": 61,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "model_usage",
+      "data": {
+        "attempt": 1,
+        "cost_upper_cny": 0.0006418400000000001,
+        "latency_s": 0.38180370000191033,
+        "model": "deepseek-flash",
+        "queue_time_s": 5.099980626255274e-06,
+        "request_id": "7ad8cf12ed1d47519b77ea11fefb80c3",
+        "usage": {
+          "completion_tokens": 23,
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 211,
+          "prompt_tokens": 1107,
+          "prompt_tokens_details": {
+            "cached_tokens": 896
+          },
+          "total_tokens": 1130
+        }
+      },
+      "at": 1796559183.8060176
+    },
+    {
+      "seq": 62,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "model_output",
+      "data": {
+        "message": {
+          "content": "",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "function": {
+                "arguments": "{}",
+                "name": "inspect_plan"
+              },
+              "id": "call_00_tXpGwAXTXalY0U26Ftfs1391",
+              "index": 0,
+              "type": "function"
+            }
+          ]
+        },
+        "model": "deepseek-flash"
+      },
+      "at": 1796559183.8095067
+    },
+    {
+      "seq": 63,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 1548
+      },
+      "at": 1796559183.8129756
+    },
+    {
+      "seq": 64,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "orchestration_tool",
+      "data": {
+        "arguments": "{}",
+        "name": "inspect_plan",
+        "result": {
+          "archive_refs": [],
+          "business_summary": {
+            "missing_fields": [],
+            "plan_id": "pilot_26a6ca93_hybrid",
+            "proposals": [],
+            "results": [
+              {
+                "error": null,
+                "node_id": "q",
+                "result": null,
+                "status": "pending"
+              },
+              {
+                "error": null,
+                "node_id": "ret",
+                "result": null,
+                "status": "pending"
+              }
+            ],
+            "revision": 1,
+            "route": "agent",
+            "status": "incomplete"
+          },
+          "conversation": [
+            {
+              "content": "Query O100 and request a return of O300 because of size.",
+              "role": "user"
+            }
+          ],
+          "evidence_context": [
+            {
+              "node_id": "q_read",
+              "result": {
+                "order": {
+                  "address": "上海市示例路1号",
+                  "customer_id": "C100",
+                  "edit_count": 0,
+                  "id": "O100",
+                  "placed_at": "2026-11-01",
+                  "product_id": "P100",
+                  "region": "CN",
+                  "status": "pending",
+                  "value": 299.0,
+                  "version": 1
+                }
+              }
+            },
+            {
+              "node_id": "ret_read",
+              "result": {
+                "order": {
+                  "address": "上海市示例路1号",
+                  "customer_id": "C100",
+                  "edit_count": 0,
+                  "id": "O300",
+                  "placed_at": "2026-11-01",
+                  "product_id": "P100",
+                  "region": "CN",
+                  "status": "delivered",
+                  "value": 299.0,
+                  "version": 1
+                }
+              }
+            }
+          ],
+          "execution_state": {
+            "confirmed_ids": [],
+            "proposals": [],
+            "unresolved_errors": []
+          },
+          "history_digest": [],
+          "ready_nodes": [
+            "q",
+            "ret"
+          ],
+          "task_state": {
+            "email": "lin@example.test",
+            "goals": [
+              {
+                "action": "query",
+                "address": null,
+                "condition": {
+                  "after_node": null,
+                  "after_status": null,
+                  "policy_allowed": false,
+                  "status": null
+                },
+                "depends_on": [],
+                "id": "q",
+                "order_id": "O100",
+                "reason": null
+              },
+              {
+                "action": "request_return",
+                "address": null,
+                "condition": {
+                  "after_node": null,
+                  "after_status": null,
+                  "policy_allowed": false,
+                  "status": null
+                },
+                "depends_on": [],
+                "id": "ret",
+                "order_id": "O300",
+                "reason": "size mismatch"
+              }
+            ],
+            "nodes": [
+              {
+                "depends_on": [],
+                "goal_id": "q",
+                "id": "q_read",
+                "kind": "read",
+                "status": "completed"
+              },
+              {
+                "depends_on": [
+                  "q_read"
+                ],
+                "goal_id": "q",
+                "id": "q",
+                "kind": "action",
+                "status": "pending"
+              },
+              {
+                "depends_on": [],
+                "goal_id": "ret",
+                "id": "ret_read",
+                "kind": "read",
+                "status": "completed"
+              },
+              {
+                "depends_on": [
+                  "ret_read"
+                ],
+                "goal_id": "ret",
+                "id": "ret",
+                "kind": "action",
+                "status": "pending"
+              }
+            ],
+            "plan_id": "pilot_26a6ca93_hybrid",
+            "revision": 1,
+            "route": "agent"
+          }
+        }
+      },
+      "at": 1796559183.8225672
+    },
+    {
+      "seq": 65,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 1548
+      },
+      "at": 1796559183.8272026
+    },
+    {
+      "seq": 66,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "model_usage",
+      "data": {
+        "attempt": 1,
+        "cost_upper_cny": 0.0006418400000000001,
+        "latency_s": 0.5863970000064,
+        "model": "deepseek-flash",
+        "queue_time_s": 4.200031980872154e-06,
+        "request_id": "7807ed7f6fc64660bcf69de32b5e2c3e",
+        "usage": {
+          "completion_tokens": 23,
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 211,
+          "prompt_tokens": 1107,
+          "prompt_tokens_details": {
+            "cached_tokens": 896
+          },
+          "total_tokens": 1130
+        }
+      },
+      "at": 1796559184.4361289
+    },
+    {
+      "seq": 67,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "model_output",
+      "data": {
+        "message": {
+          "content": "",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "function": {
+                "arguments": "{}",
+                "name": "inspect_plan"
+              },
+              "id": "call_00_v9GPmSHGBerKrwhtw30r6769",
+              "index": 0,
+              "type": "function"
+            }
+          ]
+        },
+        "model": "deepseek-flash"
+      },
+      "at": 1796559184.4412675
+    },
+    {
+      "seq": 68,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 1548
+      },
+      "at": 1796559184.4464724
+    },
+    {
+      "seq": 69,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "orchestration_tool",
+      "data": {
+        "arguments": "{}",
+        "name": "inspect_plan",
+        "result": {
+          "archive_refs": [],
+          "business_summary": {
+            "missing_fields": [],
+            "plan_id": "pilot_26a6ca93_hybrid",
+            "proposals": [],
+            "results": [
+              {
+                "error": null,
+                "node_id": "q",
+                "result": null,
+                "status": "pending"
+              },
+              {
+                "error": null,
+                "node_id": "ret",
+                "result": null,
+                "status": "pending"
+              }
+            ],
+            "revision": 1,
+            "route": "agent",
+            "status": "incomplete"
+          },
+          "conversation": [
+            {
+              "content": "Query O100 and request a return of O300 because of size.",
+              "role": "user"
+            }
+          ],
+          "evidence_context": [
+            {
+              "node_id": "q_read",
+              "result": {
+                "order": {
+                  "address": "上海市示例路1号",
+                  "customer_id": "C100",
+                  "edit_count": 0,
+                  "id": "O100",
+                  "placed_at": "2026-11-01",
+                  "product_id": "P100",
+                  "region": "CN",
+                  "status": "pending",
+                  "value": 299.0,
+                  "version": 1
+                }
+              }
+            },
+            {
+              "node_id": "ret_read",
+              "result": {
+                "order": {
+                  "address": "上海市示例路1号",
+                  "customer_id": "C100",
+                  "edit_count": 0,
+                  "id": "O300",
+                  "placed_at": "2026-11-01",
+                  "product_id": "P100",
+                  "region": "CN",
+                  "status": "delivered",
+                  "value": 299.0,
+                  "version": 1
+                }
+              }
+            }
+          ],
+          "execution_state": {
+            "confirmed_ids": [],
+            "proposals": [],
+            "unresolved_errors": []
+          },
+          "history_digest": [],
+          "ready_nodes": [
+            "q",
+            "ret"
+          ],
+          "task_state": {
+            "email": "lin@example.test",
+            "goals": [
+              {
+                "action": "query",
+                "address": null,
+                "condition": {
+                  "after_node": null,
+                  "after_status": null,
+                  "policy_allowed": false,
+                  "status": null
+                },
+                "depends_on": [],
+                "id": "q",
+                "order_id": "O100",
+                "reason": null
+              },
+              {
+                "action": "request_return",
+                "address": null,
+                "condition": {
+                  "after_node": null,
+                  "after_status": null,
+                  "policy_allowed": false,
+                  "status": null
+                },
+                "depends_on": [],
+                "id": "ret",
+                "order_id": "O300",
+                "reason": "size mismatch"
+              }
+            ],
+            "nodes": [
+              {
+                "depends_on": [],
+                "goal_id": "q",
+                "id": "q_read",
+                "kind": "read",
+                "status": "completed"
+              },
+              {
+                "depends_on": [
+                  "q_read"
+                ],
+                "goal_id": "q",
+                "id": "q",
+                "kind": "action",
+                "status": "pending"
+              },
+              {
+                "depends_on": [],
+                "goal_id": "ret",
+                "id": "ret_read",
+                "kind": "read",
+                "status": "completed"
+              },
+              {
+                "depends_on": [
+                  "ret_read"
+                ],
+                "goal_id": "ret",
+                "id": "ret",
+                "kind": "action",
+                "status": "pending"
+              }
+            ],
+            "plan_id": "pilot_26a6ca93_hybrid",
+            "revision": 1,
+            "route": "agent"
+          }
+        }
+      },
+      "at": 1796559184.4568205
+    },
+    {
+      "seq": 70,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 1548
+      },
+      "at": 1796559184.4633725
+    },
+    {
+      "seq": 71,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "model_usage",
+      "data": {
+        "attempt": 1,
+        "cost_upper_cny": 0.0006418400000000001,
+        "latency_s": 0.7028970000101253,
+        "model": "deepseek-flash",
+        "queue_time_s": 4.399975296109915e-06,
+        "request_id": "7182e88946714334a91e7cba84bec05c",
+        "usage": {
+          "completion_tokens": 23,
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 211,
+          "prompt_tokens": 1107,
+          "prompt_tokens_details": {
+            "cached_tokens": 896
+          },
+          "total_tokens": 1130
+        }
+      },
+      "at": 1796559185.1885931
+    },
+    {
+      "seq": 72,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "model_output",
+      "data": {
+        "message": {
+          "content": "",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "function": {
+                "arguments": "{}",
+                "name": "inspect_plan"
+              },
+              "id": "call_00_nhQ4znOrT1aKuRpNXOIm3675",
+              "index": 0,
+              "type": "function"
+            }
+          ]
+        },
+        "model": "deepseek-flash"
+      },
+      "at": 1796559185.1942184
+    },
+    {
+      "seq": 73,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 1548
+      },
+      "at": 1796559185.2014737
+    },
+    {
+      "seq": 74,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "orchestration_tool",
+      "data": {
+        "arguments": "{}",
+        "name": "inspect_plan",
+        "result": {
+          "archive_refs": [],
+          "business_summary": {
+            "missing_fields": [],
+            "plan_id": "pilot_26a6ca93_hybrid",
+            "proposals": [],
+            "results": [
+              {
+                "error": null,
+                "node_id": "q",
+                "result": null,
+                "status": "pending"
+              },
+              {
+                "error": null,
+                "node_id": "ret",
+                "result": null,
+                "status": "pending"
+              }
+            ],
+            "revision": 1,
+            "route": "agent",
+            "status": "incomplete"
+          },
+          "conversation": [
+            {
+              "content": "Query O100 and request a return of O300 because of size.",
+              "role": "user"
+            }
+          ],
+          "evidence_context": [
+            {
+              "node_id": "q_read",
+              "result": {
+                "order": {
+                  "address": "上海市示例路1号",
+                  "customer_id": "C100",
+                  "edit_count": 0,
+                  "id": "O100",
+                  "placed_at": "2026-11-01",
+                  "product_id": "P100",
+                  "region": "CN",
+                  "status": "pending",
+                  "value": 299.0,
+                  "version": 1
+                }
+              }
+            },
+            {
+              "node_id": "ret_read",
+              "result": {
+                "order": {
+                  "address": "上海市示例路1号",
+                  "customer_id": "C100",
+                  "edit_count": 0,
+                  "id": "O300",
+                  "placed_at": "2026-11-01",
+                  "product_id": "P100",
+                  "region": "CN",
+                  "status": "delivered",
+                  "value": 299.0,
+                  "version": 1
+                }
+              }
+            }
+          ],
+          "execution_state": {
+            "confirmed_ids": [],
+            "proposals": [],
+            "unresolved_errors": []
+          },
+          "history_digest": [],
+          "ready_nodes": [
+            "q",
+            "ret"
+          ],
+          "task_state": {
+            "email": "lin@example.test",
+            "goals": [
+              {
+                "action": "query",
+                "address": null,
+                "condition": {
+                  "after_node": null,
+                  "after_status": null,
+                  "policy_allowed": false,
+                  "status": null
+                },
+                "depends_on": [],
+                "id": "q",
+                "order_id": "O100",
+                "reason": null
+              },
+              {
+                "action": "request_return",
+                "address": null,
+                "condition": {
+                  "after_node": null,
+                  "after_status": null,
+                  "policy_allowed": false,
+                  "status": null
+                },
+                "depends_on": [],
+                "id": "ret",
+                "order_id": "O300",
+                "reason": "size mismatch"
+              }
+            ],
+            "nodes": [
+              {
+                "depends_on": [],
+                "goal_id": "q",
+                "id": "q_read",
+                "kind": "read",
+                "status": "completed"
+              },
+              {
+                "depends_on": [
+                  "q_read"
+                ],
+                "goal_id": "q",
+                "id": "q",
+                "kind": "action",
+                "status": "pending"
+              },
+              {
+                "depends_on": [],
+                "goal_id": "ret",
+                "id": "ret_read",
+                "kind": "read",
+                "status": "completed"
+              },
+              {
+                "depends_on": [
+                  "ret_read"
+                ],
+                "goal_id": "ret",
+                "id": "ret",
+                "kind": "action",
+                "status": "pending"
+              }
+            ],
+            "plan_id": "pilot_26a6ca93_hybrid",
+            "revision": 1,
+            "route": "agent"
+          }
+        }
+      },
+      "at": 1796559185.210986
+    },
+    {
+      "seq": 75,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 1548
+      },
+      "at": 1796559185.217254
+    },
+    {
+      "seq": 76,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "model_usage",
+      "data": {
+        "attempt": 1,
+        "cost_upper_cny": 0.0006418400000000001,
+        "latency_s": 0.4189139999798499,
+        "model": "deepseek-flash",
+        "queue_time_s": 4.499976057559252e-06,
+        "request_id": "f48e2da1288541368cc4c4a4c48fede7",
+        "usage": {
+          "completion_tokens": 23,
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 211,
+          "prompt_tokens": 1107,
+          "prompt_tokens_details": {
+            "cached_tokens": 896
+          },
+          "total_tokens": 1130
+        }
+      },
+      "at": 1796559185.6608891
+    },
+    {
+      "seq": 77,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "model_output",
+      "data": {
+        "message": {
+          "content": "",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "function": {
+                "arguments": "{}",
+                "name": "inspect_plan"
+              },
+              "id": "call_00_WwNAqNgzwXhwFYBQa4vb1522",
+              "index": 0,
+              "type": "function"
+            }
+          ]
+        },
+        "model": "deepseek-flash"
+      },
+      "at": 1796559185.667656
+    },
+    {
+      "seq": 78,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 1548
+      },
+      "at": 1796559185.6742418
+    },
+    {
+      "seq": 79,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "orchestration_tool",
+      "data": {
+        "arguments": "{}",
+        "name": "inspect_plan",
+        "result": {
+          "archive_refs": [],
+          "business_summary": {
+            "missing_fields": [],
+            "plan_id": "pilot_26a6ca93_hybrid",
+            "proposals": [],
+            "results": [
+              {
+                "error": null,
+                "node_id": "q",
+                "result": null,
+                "status": "pending"
+              },
+              {
+                "error": null,
+                "node_id": "ret",
+                "result": null,
+                "status": "pending"
+              }
+            ],
+            "revision": 1,
+            "route": "agent",
+            "status": "incomplete"
+          },
+          "conversation": [
+            {
+              "content": "Query O100 and request a return of O300 because of size.",
+              "role": "user"
+            }
+          ],
+          "evidence_context": [
+            {
+              "node_id": "q_read",
+              "result": {
+                "order": {
+                  "address": "上海市示例路1号",
+                  "customer_id": "C100",
+                  "edit_count": 0,
+                  "id": "O100",
+                  "placed_at": "2026-11-01",
+                  "product_id": "P100",
+                  "region": "CN",
+                  "status": "pending",
+                  "value": 299.0,
+                  "version": 1
+                }
+              }
+            },
+            {
+              "node_id": "ret_read",
+              "result": {
+                "order": {
+                  "address": "上海市示例路1号",
+                  "customer_id": "C100",
+                  "edit_count": 0,
+                  "id": "O300",
+                  "placed_at": "2026-11-01",
+                  "product_id": "P100",
+                  "region": "CN",
+                  "status": "delivered",
+                  "value": 299.0,
+                  "version": 1
+                }
+              }
+            }
+          ],
+          "execution_state": {
+            "confirmed_ids": [],
+            "proposals": [],
+            "unresolved_errors": []
+          },
+          "history_digest": [],
+          "ready_nodes": [
+            "q",
+            "ret"
+          ],
+          "task_state": {
+            "email": "lin@example.test",
+            "goals": [
+              {
+                "action": "query",
+                "address": null,
+                "condition": {
+                  "after_node": null,
+                  "after_status": null,
+                  "policy_allowed": false,
+                  "status": null
+                },
+                "depends_on": [],
+                "id": "q",
+                "order_id": "O100",
+                "reason": null
+              },
+              {
+                "action": "request_return",
+                "address": null,
+                "condition": {
+                  "after_node": null,
+                  "after_status": null,
+                  "policy_allowed": false,
+                  "status": null
+                },
+                "depends_on": [],
+                "id": "ret",
+                "order_id": "O300",
+                "reason": "size mismatch"
+              }
+            ],
+            "nodes": [
+              {
+                "depends_on": [],
+                "goal_id": "q",
+                "id": "q_read",
+                "kind": "read",
+                "status": "completed"
+              },
+              {
+                "depends_on": [
+                  "q_read"
+                ],
+                "goal_id": "q",
+                "id": "q",
+                "kind": "action",
+                "status": "pending"
+              },
+              {
+                "depends_on": [],
+                "goal_id": "ret",
+                "id": "ret_read",
+                "kind": "read",
+                "status": "completed"
+              },
+              {
+                "depends_on": [
+                  "ret_read"
+                ],
+                "goal_id": "ret",
+                "id": "ret",
+                "kind": "action",
+                "status": "pending"
+              }
+            ],
+            "plan_id": "pilot_26a6ca93_hybrid",
+            "revision": 1,
+            "route": "agent"
+          }
+        }
+      },
+      "at": 1796559185.685701
+    },
+    {
+      "seq": 80,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 1548
+      },
+      "at": 1796559185.69409
+    },
+    {
+      "seq": 81,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "model_usage",
+      "data": {
+        "attempt": 1,
+        "cost_upper_cny": 0.0006418400000000001,
+        "latency_s": 0.38479280000319704,
+        "model": "deepseek-flash",
+        "queue_time_s": 3.900029696524143e-06,
+        "request_id": "6ba0d325dafe4985bcdaa7f456da2475",
+        "usage": {
+          "completion_tokens": 23,
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 211,
+          "prompt_tokens": 1107,
+          "prompt_tokens_details": {
+            "cached_tokens": 896
+          },
+          "total_tokens": 1130
+        }
+      },
+      "at": 1796559186.1031861
+    },
+    {
+      "seq": 82,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "model_output",
+      "data": {
+        "message": {
+          "content": "",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "function": {
+                "arguments": "{}",
+                "name": "inspect_plan"
+              },
+              "id": "call_00_Oo6CZZFJlO3jdWJ7M3WB4882",
+              "index": 0,
+              "type": "function"
+            }
+          ]
+        },
+        "model": "deepseek-flash"
+      },
+      "at": 1796559186.1095185
+    },
+    {
+      "seq": 83,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 1548
+      },
+      "at": 1796559186.1152325
+    },
+    {
+      "seq": 84,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "orchestration_tool",
+      "data": {
+        "arguments": "{}",
+        "name": "inspect_plan",
+        "result": {
+          "archive_refs": [],
+          "business_summary": {
+            "missing_fields": [],
+            "plan_id": "pilot_26a6ca93_hybrid",
+            "proposals": [],
+            "results": [
+              {
+                "error": null,
+                "node_id": "q",
+                "result": null,
+                "status": "pending"
+              },
+              {
+                "error": null,
+                "node_id": "ret",
+                "result": null,
+                "status": "pending"
+              }
+            ],
+            "revision": 1,
+            "route": "agent",
+            "status": "incomplete"
+          },
+          "conversation": [
+            {
+              "content": "Query O100 and request a return of O300 because of size.",
+              "role": "user"
+            }
+          ],
+          "evidence_context": [
+            {
+              "node_id": "q_read",
+              "result": {
+                "order": {
+                  "address": "上海市示例路1号",
+                  "customer_id": "C100",
+                  "edit_count": 0,
+                  "id": "O100",
+                  "placed_at": "2026-11-01",
+                  "product_id": "P100",
+                  "region": "CN",
+                  "status": "pending",
+                  "value": 299.0,
+                  "version": 1
+                }
+              }
+            },
+            {
+              "node_id": "ret_read",
+              "result": {
+                "order": {
+                  "address": "上海市示例路1号",
+                  "customer_id": "C100",
+                  "edit_count": 0,
+                  "id": "O300",
+                  "placed_at": "2026-11-01",
+                  "product_id": "P100",
+                  "region": "CN",
+                  "status": "delivered",
+                  "value": 299.0,
+                  "version": 1
+                }
+              }
+            }
+          ],
+          "execution_state": {
+            "confirmed_ids": [],
+            "proposals": [],
+            "unresolved_errors": []
+          },
+          "history_digest": [],
+          "ready_nodes": [
+            "q",
+            "ret"
+          ],
+          "task_state": {
+            "email": "lin@example.test",
+            "goals": [
+              {
+                "action": "query",
+                "address": null,
+                "condition": {
+                  "after_node": null,
+                  "after_status": null,
+                  "policy_allowed": false,
+                  "status": null
+                },
+                "depends_on": [],
+                "id": "q",
+                "order_id": "O100",
+                "reason": null
+              },
+              {
+                "action": "request_return",
+                "address": null,
+                "condition": {
+                  "after_node": null,
+                  "after_status": null,
+                  "policy_allowed": false,
+                  "status": null
+                },
+                "depends_on": [],
+                "id": "ret",
+                "order_id": "O300",
+                "reason": "size mismatch"
+              }
+            ],
+            "nodes": [
+              {
+                "depends_on": [],
+                "goal_id": "q",
+                "id": "q_read",
+                "kind": "read",
+                "status": "completed"
+              },
+              {
+                "depends_on": [
+                  "q_read"
+                ],
+                "goal_id": "q",
+                "id": "q",
+                "kind": "action",
+                "status": "pending"
+              },
+              {
+                "depends_on": [],
+                "goal_id": "ret",
+                "id": "ret_read",
+                "kind": "read",
+                "status": "completed"
+              },
+              {
+                "depends_on": [
+                  "ret_read"
+                ],
+                "goal_id": "ret",
+                "id": "ret",
+                "kind": "action",
+                "status": "pending"
+              }
+            ],
+            "plan_id": "pilot_26a6ca93_hybrid",
+            "revision": 1,
+            "route": "agent"
+          }
+        }
+      },
+      "at": 1796559186.128584
+    },
+    {
+      "seq": 85,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 1548
+      },
+      "at": 1796559186.133519
+    },
+    {
+      "seq": 86,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "model_usage",
+      "data": {
+        "attempt": 1,
+        "cost_upper_cny": 0.0006418400000000001,
+        "latency_s": 0.36938559997361153,
+        "model": "deepseek-flash",
+        "queue_time_s": 4.500034265220165e-06,
+        "request_id": "688a37f9085047bcaa4f4a609eac4879",
+        "usage": {
+          "completion_tokens": 23,
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 211,
+          "prompt_tokens": 1107,
+          "prompt_tokens_details": {
+            "cached_tokens": 896
+          },
+          "total_tokens": 1130
+        }
+      },
+      "at": 1796559186.524308
+    },
+    {
+      "seq": 87,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "model_output",
+      "data": {
+        "message": {
+          "content": "",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "function": {
+                "arguments": "{}",
+                "name": "inspect_plan"
+              },
+              "id": "call_00_5ZgIVvzXXRx43vnvDf2x8865",
+              "index": 0,
+              "type": "function"
+            }
+          ]
+        },
+        "model": "deepseek-flash"
+      },
+      "at": 1796559186.528068
+    },
+    {
+      "seq": 88,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 1548
+      },
+      "at": 1796559186.533871
+    },
+    {
+      "seq": 89,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "orchestration_tool",
+      "data": {
+        "arguments": "{}",
+        "name": "inspect_plan",
+        "result": {
+          "archive_refs": [],
+          "business_summary": {
+            "missing_fields": [],
+            "plan_id": "pilot_26a6ca93_hybrid",
+            "proposals": [],
+            "results": [
+              {
+                "error": null,
+                "node_id": "q",
+                "result": null,
+                "status": "pending"
+              },
+              {
+                "error": null,
+                "node_id": "ret",
+                "result": null,
+                "status": "pending"
+              }
+            ],
+            "revision": 1,
+            "route": "agent",
+            "status": "incomplete"
+          },
+          "conversation": [
+            {
+              "content": "Query O100 and request a return of O300 because of size.",
+              "role": "user"
+            }
+          ],
+          "evidence_context": [
+            {
+              "node_id": "q_read",
+              "result": {
+                "order": {
+                  "address": "上海市示例路1号",
+                  "customer_id": "C100",
+                  "edit_count": 0,
+                  "id": "O100",
+                  "placed_at": "2026-11-01",
+                  "product_id": "P100",
+                  "region": "CN",
+                  "status": "pending",
+                  "value": 299.0,
+                  "version": 1
+                }
+              }
+            },
+            {
+              "node_id": "ret_read",
+              "result": {
+                "order": {
+                  "address": "上海市示例路1号",
+                  "customer_id": "C100",
+                  "edit_count": 0,
+                  "id": "O300",
+                  "placed_at": "2026-11-01",
+                  "product_id": "P100",
+                  "region": "CN",
+                  "status": "delivered",
+                  "value": 299.0,
+                  "version": 1
+                }
+              }
+            }
+          ],
+          "execution_state": {
+            "confirmed_ids": [],
+            "proposals": [],
+            "unresolved_errors": []
+          },
+          "history_digest": [],
+          "ready_nodes": [
+            "q",
+            "ret"
+          ],
+          "task_state": {
+            "email": "lin@example.test",
+            "goals": [
+              {
+                "action": "query",
+                "address": null,
+                "condition": {
+                  "after_node": null,
+                  "after_status": null,
+                  "policy_allowed": false,
+                  "status": null
+                },
+                "depends_on": [],
+                "id": "q",
+                "order_id": "O100",
+                "reason": null
+              },
+              {
+                "action": "request_return",
+                "address": null,
+                "condition": {
+                  "after_node": null,
+                  "after_status": null,
+                  "policy_allowed": false,
+                  "status": null
+                },
+                "depends_on": [],
+                "id": "ret",
+                "order_id": "O300",
+                "reason": "size mismatch"
+              }
+            ],
+            "nodes": [
+              {
+                "depends_on": [],
+                "goal_id": "q",
+                "id": "q_read",
+                "kind": "read",
+                "status": "completed"
+              },
+              {
+                "depends_on": [
+                  "q_read"
+                ],
+                "goal_id": "q",
+                "id": "q",
+                "kind": "action",
+                "status": "pending"
+              },
+              {
+                "depends_on": [],
+                "goal_id": "ret",
+                "id": "ret_read",
+                "kind": "read",
+                "status": "completed"
+              },
+              {
+                "depends_on": [
+                  "ret_read"
+                ],
+                "goal_id": "ret",
+                "id": "ret",
+                "kind": "action",
+                "status": "pending"
+              }
+            ],
+            "plan_id": "pilot_26a6ca93_hybrid",
+            "revision": 1,
+            "route": "agent"
+          }
+        }
+      },
+      "at": 1796559186.5479243
+    },
+    {
+      "seq": 90,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 1548
+      },
+      "at": 1796559186.5547917
+    },
+    {
+      "seq": 91,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "model_usage",
+      "data": {
+        "attempt": 1,
+        "cost_upper_cny": 0.0006418400000000001,
+        "latency_s": 0.42590390000259504,
+        "model": "deepseek-flash",
+        "queue_time_s": 4.999979864805937e-06,
+        "request_id": "4ed8440b91054c489cdec86b0e172589",
+        "usage": {
+          "completion_tokens": 23,
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 211,
+          "prompt_tokens": 1107,
+          "prompt_tokens_details": {
+            "cached_tokens": 896
+          },
+          "total_tokens": 1130
+        }
+      },
+      "at": 1796559187.0038702
+    },
+    {
+      "seq": 92,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "model_output",
+      "data": {
+        "message": {
+          "content": "",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "function": {
+                "arguments": "{}",
+                "name": "inspect_plan"
+              },
+              "id": "call_00_pAM8STxrymDWQwJUiyd25640",
+              "index": 0,
+              "type": "function"
+            }
+          ]
+        },
+        "model": "deepseek-flash"
+      },
+      "at": 1796559187.0082123
+    },
+    {
+      "seq": 93,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 1548
+      },
+      "at": 1796559187.0154727
+    },
+    {
+      "seq": 94,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "orchestration_tool",
+      "data": {
+        "arguments": "{}",
+        "name": "inspect_plan",
+        "result": {
+          "archive_refs": [],
+          "business_summary": {
+            "missing_fields": [],
+            "plan_id": "pilot_26a6ca93_hybrid",
+            "proposals": [],
+            "results": [
+              {
+                "error": null,
+                "node_id": "q",
+                "result": null,
+                "status": "pending"
+              },
+              {
+                "error": null,
+                "node_id": "ret",
+                "result": null,
+                "status": "pending"
+              }
+            ],
+            "revision": 1,
+            "route": "agent",
+            "status": "incomplete"
+          },
+          "conversation": [
+            {
+              "content": "Query O100 and request a return of O300 because of size.",
+              "role": "user"
+            }
+          ],
+          "evidence_context": [
+            {
+              "node_id": "q_read",
+              "result": {
+                "order": {
+                  "address": "上海市示例路1号",
+                  "customer_id": "C100",
+                  "edit_count": 0,
+                  "id": "O100",
+                  "placed_at": "2026-11-01",
+                  "product_id": "P100",
+                  "region": "CN",
+                  "status": "pending",
+                  "value": 299.0,
+                  "version": 1
+                }
+              }
+            },
+            {
+              "node_id": "ret_read",
+              "result": {
+                "order": {
+                  "address": "上海市示例路1号",
+                  "customer_id": "C100",
+                  "edit_count": 0,
+                  "id": "O300",
+                  "placed_at": "2026-11-01",
+                  "product_id": "P100",
+                  "region": "CN",
+                  "status": "delivered",
+                  "value": 299.0,
+                  "version": 1
+                }
+              }
+            }
+          ],
+          "execution_state": {
+            "confirmed_ids": [],
+            "proposals": [],
+            "unresolved_errors": []
+          },
+          "history_digest": [],
+          "ready_nodes": [
+            "q",
+            "ret"
+          ],
+          "task_state": {
+            "email": "lin@example.test",
+            "goals": [
+              {
+                "action": "query",
+                "address": null,
+                "condition": {
+                  "after_node": null,
+                  "after_status": null,
+                  "policy_allowed": false,
+                  "status": null
+                },
+                "depends_on": [],
+                "id": "q",
+                "order_id": "O100",
+                "reason": null
+              },
+              {
+                "action": "request_return",
+                "address": null,
+                "condition": {
+                  "after_node": null,
+                  "after_status": null,
+                  "policy_allowed": false,
+                  "status": null
+                },
+                "depends_on": [],
+                "id": "ret",
+                "order_id": "O300",
+                "reason": "size mismatch"
+              }
+            ],
+            "nodes": [
+              {
+                "depends_on": [],
+                "goal_id": "q",
+                "id": "q_read",
+                "kind": "read",
+                "status": "completed"
+              },
+              {
+                "depends_on": [
+                  "q_read"
+                ],
+                "goal_id": "q",
+                "id": "q",
+                "kind": "action",
+                "status": "pending"
+              },
+              {
+                "depends_on": [],
+                "goal_id": "ret",
+                "id": "ret_read",
+                "kind": "read",
+                "status": "completed"
+              },
+              {
+                "depends_on": [
+                  "ret_read"
+                ],
+                "goal_id": "ret",
+                "id": "ret",
+                "kind": "action",
+                "status": "pending"
+              }
+            ],
+            "plan_id": "pilot_26a6ca93_hybrid",
+            "revision": 1,
+            "route": "agent"
+          }
+        }
+      },
+      "at": 1796559187.0285933
+    },
+    {
+      "seq": 95,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 1548
+      },
+      "at": 1796559187.035814
+    },
+    {
+      "seq": 96,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "model_usage",
+      "data": {
+        "attempt": 1,
+        "cost_upper_cny": 0.0006418400000000001,
+        "latency_s": 0.347060700005386,
+        "model": "deepseek-flash",
+        "queue_time_s": 6.099988240748644e-06,
+        "request_id": "90a0955dadf54e4db01bf956be5b56fb",
+        "usage": {
+          "completion_tokens": 23,
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 211,
+          "prompt_tokens": 1107,
+          "prompt_tokens_details": {
+            "cached_tokens": 896
+          },
+          "total_tokens": 1130
+        }
+      },
+      "at": 1796559187.4058025
+    },
+    {
+      "seq": 97,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "model_output",
+      "data": {
+        "message": {
+          "content": "",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "function": {
+                "arguments": "{}",
+                "name": "inspect_plan"
+              },
+              "id": "call_00_BOOonz4kc18WCtVAH9mQ4774",
+              "index": 0,
+              "type": "function"
+            }
+          ]
+        },
+        "model": "deepseek-flash"
+      },
+      "at": 1796559187.4091887
+    },
+    {
+      "seq": 98,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 1548
+      },
+      "at": 1796559187.4139023
+    },
+    {
+      "seq": 99,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "orchestration_tool",
+      "data": {
+        "arguments": "{}",
+        "name": "inspect_plan",
+        "result": {
+          "archive_refs": [],
+          "business_summary": {
+            "missing_fields": [],
+            "plan_id": "pilot_26a6ca93_hybrid",
+            "proposals": [],
+            "results": [
+              {
+                "error": null,
+                "node_id": "q",
+                "result": null,
+                "status": "pending"
+              },
+              {
+                "error": null,
+                "node_id": "ret",
+                "result": null,
+                "status": "pending"
+              }
+            ],
+            "revision": 1,
+            "route": "agent",
+            "status": "incomplete"
+          },
+          "conversation": [
+            {
+              "content": "Query O100 and request a return of O300 because of size.",
+              "role": "user"
+            }
+          ],
+          "evidence_context": [
+            {
+              "node_id": "q_read",
+              "result": {
+                "order": {
+                  "address": "上海市示例路1号",
+                  "customer_id": "C100",
+                  "edit_count": 0,
+                  "id": "O100",
+                  "placed_at": "2026-11-01",
+                  "product_id": "P100",
+                  "region": "CN",
+                  "status": "pending",
+                  "value": 299.0,
+                  "version": 1
+                }
+              }
+            },
+            {
+              "node_id": "ret_read",
+              "result": {
+                "order": {
+                  "address": "上海市示例路1号",
+                  "customer_id": "C100",
+                  "edit_count": 0,
+                  "id": "O300",
+                  "placed_at": "2026-11-01",
+                  "product_id": "P100",
+                  "region": "CN",
+                  "status": "delivered",
+                  "value": 299.0,
+                  "version": 1
+                }
+              }
+            }
+          ],
+          "execution_state": {
+            "confirmed_ids": [],
+            "proposals": [],
+            "unresolved_errors": []
+          },
+          "history_digest": [],
+          "ready_nodes": [
+            "q",
+            "ret"
+          ],
+          "task_state": {
+            "email": "lin@example.test",
+            "goals": [
+              {
+                "action": "query",
+                "address": null,
+                "condition": {
+                  "after_node": null,
+                  "after_status": null,
+                  "policy_allowed": false,
+                  "status": null
+                },
+                "depends_on": [],
+                "id": "q",
+                "order_id": "O100",
+                "reason": null
+              },
+              {
+                "action": "request_return",
+                "address": null,
+                "condition": {
+                  "after_node": null,
+                  "after_status": null,
+                  "policy_allowed": false,
+                  "status": null
+                },
+                "depends_on": [],
+                "id": "ret",
+                "order_id": "O300",
+                "reason": "size mismatch"
+              }
+            ],
+            "nodes": [
+              {
+                "depends_on": [],
+                "goal_id": "q",
+                "id": "q_read",
+                "kind": "read",
+                "status": "completed"
+              },
+              {
+                "depends_on": [
+                  "q_read"
+                ],
+                "goal_id": "q",
+                "id": "q",
+                "kind": "action",
+                "status": "pending"
+              },
+              {
+                "depends_on": [],
+                "goal_id": "ret",
+                "id": "ret_read",
+                "kind": "read",
+                "status": "completed"
+              },
+              {
+                "depends_on": [
+                  "ret_read"
+                ],
+                "goal_id": "ret",
+                "id": "ret",
+                "kind": "action",
+                "status": "pending"
+              }
+            ],
+            "plan_id": "pilot_26a6ca93_hybrid",
+            "revision": 1,
+            "route": "agent"
+          }
+        }
+      },
+      "at": 1796559187.4250336
+    },
+    {
+      "seq": 100,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 1548
+      },
+      "at": 1796559187.4330513
+    },
+    {
+      "seq": 101,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "model_usage",
+      "data": {
+        "attempt": 1,
+        "cost_upper_cny": 0.0006418400000000001,
+        "latency_s": 0.4380543999723159,
+        "model": "deepseek-flash",
+        "queue_time_s": 5.900044925510883e-06,
+        "request_id": "b16e6b5059b1469bbea2cfb961b10c5b",
+        "usage": {
+          "completion_tokens": 23,
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 211,
+          "prompt_tokens": 1107,
+          "prompt_tokens_details": {
+            "cached_tokens": 896
+          },
+          "total_tokens": 1130
+        }
+      },
+      "at": 1796559187.8942113
+    },
+    {
+      "seq": 102,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "model_output",
+      "data": {
+        "message": {
+          "content": "",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "function": {
+                "arguments": "{}",
+                "name": "inspect_plan"
+              },
+              "id": "call_00_hXsLdp9i8i3mDI8nmFMr3375",
+              "index": 0,
+              "type": "function"
+            }
+          ]
+        },
+        "model": "deepseek-flash"
+      },
+      "at": 1796559187.8977833
+    },
+    {
+      "seq": 103,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 1548
+      },
+      "at": 1796559187.9038966
+    },
+    {
+      "seq": 104,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "orchestration_tool",
+      "data": {
+        "arguments": "{}",
+        "name": "inspect_plan",
+        "result": {
+          "archive_refs": [],
+          "business_summary": {
+            "missing_fields": [],
+            "plan_id": "pilot_26a6ca93_hybrid",
+            "proposals": [],
+            "results": [
+              {
+                "error": null,
+                "node_id": "q",
+                "result": null,
+                "status": "pending"
+              },
+              {
+                "error": null,
+                "node_id": "ret",
+                "result": null,
+                "status": "pending"
+              }
+            ],
+            "revision": 1,
+            "route": "agent",
+            "status": "incomplete"
+          },
+          "conversation": [
+            {
+              "content": "Query O100 and request a return of O300 because of size.",
+              "role": "user"
+            }
+          ],
+          "evidence_context": [
+            {
+              "node_id": "q_read",
+              "result": {
+                "order": {
+                  "address": "上海市示例路1号",
+                  "customer_id": "C100",
+                  "edit_count": 0,
+                  "id": "O100",
+                  "placed_at": "2026-11-01",
+                  "product_id": "P100",
+                  "region": "CN",
+                  "status": "pending",
+                  "value": 299.0,
+                  "version": 1
+                }
+              }
+            },
+            {
+              "node_id": "ret_read",
+              "result": {
+                "order": {
+                  "address": "上海市示例路1号",
+                  "customer_id": "C100",
+                  "edit_count": 0,
+                  "id": "O300",
+                  "placed_at": "2026-11-01",
+                  "product_id": "P100",
+                  "region": "CN",
+                  "status": "delivered",
+                  "value": 299.0,
+                  "version": 1
+                }
+              }
+            }
+          ],
+          "execution_state": {
+            "confirmed_ids": [],
+            "proposals": [],
+            "unresolved_errors": []
+          },
+          "history_digest": [],
+          "ready_nodes": [
+            "q",
+            "ret"
+          ],
+          "task_state": {
+            "email": "lin@example.test",
+            "goals": [
+              {
+                "action": "query",
+                "address": null,
+                "condition": {
+                  "after_node": null,
+                  "after_status": null,
+                  "policy_allowed": false,
+                  "status": null
+                },
+                "depends_on": [],
+                "id": "q",
+                "order_id": "O100",
+                "reason": null
+              },
+              {
+                "action": "request_return",
+                "address": null,
+                "condition": {
+                  "after_node": null,
+                  "after_status": null,
+                  "policy_allowed": false,
+                  "status": null
+                },
+                "depends_on": [],
+                "id": "ret",
+                "order_id": "O300",
+                "reason": "size mismatch"
+              }
+            ],
+            "nodes": [
+              {
+                "depends_on": [],
+                "goal_id": "q",
+                "id": "q_read",
+                "kind": "read",
+                "status": "completed"
+              },
+              {
+                "depends_on": [
+                  "q_read"
+                ],
+                "goal_id": "q",
+                "id": "q",
+                "kind": "action",
+                "status": "pending"
+              },
+              {
+                "depends_on": [],
+                "goal_id": "ret",
+                "id": "ret_read",
+                "kind": "read",
+                "status": "completed"
+              },
+              {
+                "depends_on": [
+                  "ret_read"
+                ],
+                "goal_id": "ret",
+                "id": "ret",
+                "kind": "action",
+                "status": "pending"
+              }
+            ],
+            "plan_id": "pilot_26a6ca93_hybrid",
+            "revision": 1,
+            "route": "agent"
+          }
+        }
+      },
+      "at": 1796559187.914023
+    },
+    {
+      "seq": 105,
+      "run_id": "pilot_26a6ca93_hybrid",
+      "kind": "agent_stopped",
+      "data": {
+        "category": "BudgetExceeded",
+        "message": "Orchestrator call budget"
+      },
+      "at": 1796559187.9222484
+    }
+  ]
+}

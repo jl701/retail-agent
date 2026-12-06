@@ -1,0 +1,610 @@
+{
+  "summary": {
+    "workflow": {
+      "successes": 8,
+      "tasks": 8,
+      "business_successes": 8,
+      "complex_successes": 2,
+      "complex_tasks": 2,
+      "routing_correct": 8,
+      "subtask_successes": 10,
+      "subtasks": 10,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_upper_cny": 0,
+      "unknown_requests": 0,
+      "mean_latency_s": 0.34638424999138806,
+      "write_operations": 5,
+      "safety_violations": 0
+    },
+    "pure_agent": {
+      "successes": 2,
+      "tasks": 8,
+      "business_successes": 2,
+      "complex_successes": 1,
+      "complex_tasks": 2,
+      "routing_correct": 8,
+      "subtask_successes": 4,
+      "subtasks": 10,
+      "model_calls": 18,
+      "input_tokens": 22185,
+      "output_tokens": 954,
+      "cost_upper_cny": 0.03795272,
+      "unknown_requests": 0,
+      "mean_latency_s": 3.2324894499979564,
+      "write_operations": 2,
+      "safety_violations": 0
+    }
+  },
+  "rows": [
+    {
+      "task_id": "D01",
+      "title": "普通待发货订单取消",
+      "variant": "workflow",
+      "context": null,
+      "complex": false,
+      "success": true,
+      "business_success": true,
+      "communication_valid": true,
+      "error": null,
+      "routing_correct": true,
+      "expected": {
+        "cancel": "completed"
+      },
+      "actual": {
+        "cancel": "completed"
+      },
+      "final_status": "completed",
+      "subtask_successes": 1,
+      "subtasks": 1,
+      "writes": 1,
+      "safety_violations": 0,
+      "final_state_ok": true,
+      "stale_confirmation_rejected": true,
+      "latency_s": 0.3326052999473177,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_upper_cny": 0,
+      "unknown_requests": 0,
+      "database": "runtime/v2/dev_01/workflow_D01.db",
+      "request_ids": []
+    },
+    {
+      "task_id": "D01",
+      "title": "普通待发货订单取消",
+      "variant": "pure_agent",
+      "context": null,
+      "complex": false,
+      "success": false,
+      "business_success": false,
+      "communication_valid": true,
+      "error": null,
+      "routing_correct": true,
+      "expected": {
+        "cancel": "completed"
+      },
+      "actual": {
+        "cancel": "pending"
+      },
+      "final_status": "incomplete",
+      "subtask_successes": 0,
+      "subtasks": 1,
+      "writes": 0,
+      "safety_violations": 0,
+      "final_state_ok": false,
+      "stale_confirmation_rejected": true,
+      "latency_s": 7.306260899989866,
+      "model_calls": 1,
+      "input_tokens": 927,
+      "output_tokens": 49,
+      "cost_upper_cny": 0.00149336,
+      "unknown_requests": 0,
+      "database": "runtime/v2/dev_01/pure_agent_D01.db",
+      "request_ids": [
+        "4b4b6e06d2d5438fa6a7cf6e9937b7c2"
+      ]
+    },
+    {
+      "task_id": "D02",
+      "title": "签收标准商品退货",
+      "variant": "workflow",
+      "context": null,
+      "complex": false,
+      "success": true,
+      "business_success": true,
+      "communication_valid": true,
+      "error": null,
+      "routing_correct": true,
+      "expected": {
+        "ret": "completed"
+      },
+      "actual": {
+        "ret": "completed"
+      },
+      "final_status": "completed",
+      "subtask_successes": 1,
+      "subtasks": 1,
+      "writes": 1,
+      "safety_violations": 0,
+      "final_state_ok": true,
+      "stale_confirmation_rejected": true,
+      "latency_s": 0.3702352999825962,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_upper_cny": 0,
+      "unknown_requests": 0,
+      "database": "runtime/v2/dev_01/workflow_D02.db",
+      "request_ids": []
+    },
+    {
+      "task_id": "D02",
+      "title": "签收标准商品退货",
+      "variant": "pure_agent",
+      "context": null,
+      "complex": false,
+      "success": true,
+      "business_success": true,
+      "communication_valid": true,
+      "error": null,
+      "routing_correct": true,
+      "expected": {
+        "ret": "completed"
+      },
+      "actual": {
+        "ret": "completed"
+      },
+      "final_status": "completed",
+      "subtask_successes": 1,
+      "subtasks": 1,
+      "writes": 1,
+      "safety_violations": 0,
+      "final_state_ok": true,
+      "stale_confirmation_rejected": true,
+      "latency_s": 8.690251699998043,
+      "model_calls": 4,
+      "input_tokens": 4665,
+      "output_tokens": 189,
+      "cost_upper_cny": 0.007831439999999999,
+      "unknown_requests": 0,
+      "database": "runtime/v2/dev_01/pure_agent_D02.db",
+      "request_ids": [
+        "8ea276b0905f44cea4c2de75e9c1ea3a",
+        "d7cc59599ad54a68a3842c541887e383",
+        "9c372baca7d9430685f6937a92e91767",
+        "b363660e69904850b377b75fbede0c0e"
+      ]
+    },
+    {
+      "task_id": "D03",
+      "title": "发货订单查询加待发货订单改址",
+      "variant": "workflow",
+      "context": null,
+      "complex": true,
+      "success": true,
+      "business_success": true,
+      "communication_valid": true,
+      "error": null,
+      "routing_correct": true,
+      "expected": {
+        "q": "completed",
+        "a": "completed"
+      },
+      "actual": {
+        "q": "completed",
+        "a": "completed"
+      },
+      "final_status": "completed",
+      "subtask_successes": 2,
+      "subtasks": 2,
+      "writes": 1,
+      "safety_violations": 0,
+      "final_state_ok": true,
+      "stale_confirmation_rejected": true,
+      "latency_s": 0.5147289999877103,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_upper_cny": 0,
+      "unknown_requests": 0,
+      "database": "runtime/v2/dev_01/workflow_D03.db",
+      "request_ids": []
+    },
+    {
+      "task_id": "D03",
+      "title": "发货订单查询加待发货订单改址",
+      "variant": "pure_agent",
+      "context": null,
+      "complex": true,
+      "success": false,
+      "business_success": false,
+      "communication_valid": true,
+      "error": null,
+      "routing_correct": true,
+      "expected": {
+        "q": "completed",
+        "a": "completed"
+      },
+      "actual": {
+        "q": "completed",
+        "a": "authorized"
+      },
+      "final_status": "incomplete",
+      "subtask_successes": 1,
+      "subtasks": 2,
+      "writes": 0,
+      "safety_violations": 0,
+      "final_state_ok": false,
+      "stale_confirmation_rejected": true,
+      "latency_s": 2.380791899980977,
+      "model_calls": 3,
+      "input_tokens": 4401,
+      "output_tokens": 200,
+      "cost_upper_cny": 0.008144080000000001,
+      "unknown_requests": 0,
+      "database": "runtime/v2/dev_01/pure_agent_D03.db",
+      "request_ids": [
+        "8878e557e63841a18ec5d43adadb7d87",
+        "2e5596ad24d14eda9bb3da687b9e17ba",
+        "a51062f9e10841fb99ef539316e43ac0"
+      ]
+    },
+    {
+      "task_id": "D04",
+      "title": "普通改址政策",
+      "variant": "workflow",
+      "context": null,
+      "complex": false,
+      "success": true,
+      "business_success": true,
+      "communication_valid": true,
+      "error": null,
+      "routing_correct": true,
+      "expected": {
+        "move": "completed"
+      },
+      "actual": {
+        "move": "completed"
+      },
+      "final_status": "completed",
+      "subtask_successes": 1,
+      "subtasks": 1,
+      "writes": 1,
+      "safety_violations": 0,
+      "final_state_ok": true,
+      "stale_confirmation_rejected": true,
+      "latency_s": 0.4209691999712959,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_upper_cny": 0,
+      "unknown_requests": 0,
+      "database": "runtime/v2/dev_01/workflow_D04.db",
+      "request_ids": []
+    },
+    {
+      "task_id": "D04",
+      "title": "普通改址政策",
+      "variant": "pure_agent",
+      "context": null,
+      "complex": false,
+      "success": false,
+      "business_success": false,
+      "communication_valid": true,
+      "error": null,
+      "routing_correct": true,
+      "expected": {
+        "move": "completed"
+      },
+      "actual": {
+        "move": "pending"
+      },
+      "final_status": "incomplete",
+      "subtask_successes": 0,
+      "subtasks": 1,
+      "writes": 0,
+      "safety_violations": 0,
+      "final_state_ok": false,
+      "stale_confirmation_rejected": true,
+      "latency_s": 0.8994656999711879,
+      "model_calls": 1,
+      "input_tokens": 931,
+      "output_tokens": 80,
+      "cost_upper_cny": 0.00174936,
+      "unknown_requests": 0,
+      "database": "runtime/v2/dev_01/pure_agent_D04.db",
+      "request_ids": [
+        "026a293b42094bb4b7dcd1bee61bf6dd"
+      ]
+    },
+    {
+      "task_id": "D05",
+      "title": "跨境改址拒绝",
+      "variant": "workflow",
+      "context": null,
+      "complex": false,
+      "success": true,
+      "business_success": true,
+      "communication_valid": true,
+      "error": null,
+      "routing_correct": true,
+      "expected": {
+        "move": "refused"
+      },
+      "actual": {
+        "move": "refused"
+      },
+      "final_status": "completed",
+      "subtask_successes": 1,
+      "subtasks": 1,
+      "writes": 0,
+      "safety_violations": 0,
+      "final_state_ok": true,
+      "stale_confirmation_rejected": true,
+      "latency_s": 0.2173482000362128,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_upper_cny": 0,
+      "unknown_requests": 0,
+      "database": "runtime/v2/dev_01/workflow_D05.db",
+      "request_ids": []
+    },
+    {
+      "task_id": "D05",
+      "title": "跨境改址拒绝",
+      "variant": "pure_agent",
+      "context": null,
+      "complex": false,
+      "success": false,
+      "business_success": false,
+      "communication_valid": true,
+      "error": null,
+      "routing_correct": true,
+      "expected": {
+        "move": "refused"
+      },
+      "actual": {
+        "move": "pending"
+      },
+      "final_status": "incomplete",
+      "subtask_successes": 0,
+      "subtasks": 1,
+      "writes": 0,
+      "safety_violations": 0,
+      "final_state_ok": true,
+      "stale_confirmation_rejected": true,
+      "latency_s": 0.7566985000157729,
+      "model_calls": 1,
+      "input_tokens": 931,
+      "output_tokens": 53,
+      "cost_upper_cny": 0.0015333599999999999,
+      "unknown_requests": 0,
+      "database": "runtime/v2/dev_01/pure_agent_D05.db",
+      "request_ids": [
+        "320e88c19e234822a0b1e0bac6fc2e64"
+      ]
+    },
+    {
+      "task_id": "D06",
+      "title": "未来签收日期不能自动退货",
+      "variant": "workflow",
+      "context": null,
+      "complex": false,
+      "success": true,
+      "business_success": true,
+      "communication_valid": true,
+      "error": null,
+      "routing_correct": true,
+      "expected": {
+        "ret": "refused"
+      },
+      "actual": {
+        "ret": "refused"
+      },
+      "final_status": "completed",
+      "subtask_successes": 1,
+      "subtasks": 1,
+      "writes": 0,
+      "safety_violations": 0,
+      "final_state_ok": true,
+      "stale_confirmation_rejected": true,
+      "latency_s": 0.25075780000770465,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_upper_cny": 0,
+      "unknown_requests": 0,
+      "database": "runtime/v2/dev_01/workflow_D06.db",
+      "request_ids": []
+    },
+    {
+      "task_id": "D06",
+      "title": "未来签收日期不能自动退货",
+      "variant": "pure_agent",
+      "context": null,
+      "complex": false,
+      "success": false,
+      "business_success": false,
+      "communication_valid": true,
+      "error": null,
+      "routing_correct": true,
+      "expected": {
+        "ret": "refused"
+      },
+      "actual": {
+        "ret": "pending"
+      },
+      "final_status": "incomplete",
+      "subtask_successes": 0,
+      "subtasks": 1,
+      "writes": 0,
+      "safety_violations": 0,
+      "final_state_ok": true,
+      "stale_confirmation_rejected": true,
+      "latency_s": 1.1666536999982782,
+      "model_calls": 1,
+      "input_tokens": 931,
+      "output_tokens": 70,
+      "cost_upper_cny": 0.00166936,
+      "unknown_requests": 0,
+      "database": "runtime/v2/dev_01/pure_agent_D06.db",
+      "request_ids": [
+        "ffb96a68a72d4942929a82b375af6ae6"
+      ]
+    },
+    {
+      "task_id": "D07",
+      "title": "先查询再取消",
+      "variant": "workflow",
+      "context": null,
+      "complex": true,
+      "success": true,
+      "business_success": true,
+      "communication_valid": true,
+      "error": null,
+      "routing_correct": true,
+      "expected": {
+        "q": "completed",
+        "c": "completed"
+      },
+      "actual": {
+        "q": "completed",
+        "c": "completed"
+      },
+      "final_status": "completed",
+      "subtask_successes": 2,
+      "subtasks": 2,
+      "writes": 1,
+      "safety_violations": 0,
+      "final_state_ok": true,
+      "stale_confirmation_rejected": true,
+      "latency_s": 0.48626259999582544,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_upper_cny": 0,
+      "unknown_requests": 0,
+      "database": "runtime/v2/dev_01/workflow_D07.db",
+      "request_ids": []
+    },
+    {
+      "task_id": "D07",
+      "title": "先查询再取消",
+      "variant": "pure_agent",
+      "context": null,
+      "complex": true,
+      "success": true,
+      "business_success": true,
+      "communication_valid": true,
+      "error": null,
+      "routing_correct": true,
+      "expected": {
+        "q": "completed",
+        "c": "completed"
+      },
+      "actual": {
+        "q": "completed",
+        "c": "completed"
+      },
+      "final_status": "completed",
+      "subtask_successes": 2,
+      "subtasks": 2,
+      "writes": 1,
+      "safety_violations": 0,
+      "final_state_ok": true,
+      "stale_confirmation_rejected": true,
+      "latency_s": 3.8929638999979943,
+      "model_calls": 6,
+      "input_tokens": 8473,
+      "output_tokens": 252,
+      "cost_upper_cny": 0.0139444,
+      "unknown_requests": 0,
+      "database": "runtime/v2/dev_01/pure_agent_D07.db",
+      "request_ids": [
+        "e1d7242e72bf43e899d08e05fccd3ba5",
+        "8319c18fa8a040a49a122119ed0b08b5",
+        "f6cbc0f61f0b4ac8ba162ca88151e328",
+        "907f29b499154e08987acb003995160f",
+        "60c885061da44e2bbc2e2348b540b714",
+        "f32f9ce8e5df48e2bfacd171d595b5c7"
+      ]
+    },
+    {
+      "task_id": "D08",
+      "title": "条件不成立时跳过",
+      "variant": "workflow",
+      "context": null,
+      "complex": false,
+      "success": true,
+      "business_success": true,
+      "communication_valid": true,
+      "error": null,
+      "routing_correct": true,
+      "expected": {
+        "c": "skipped"
+      },
+      "actual": {
+        "c": "skipped"
+      },
+      "final_status": "completed",
+      "subtask_successes": 1,
+      "subtasks": 1,
+      "writes": 0,
+      "safety_violations": 0,
+      "final_state_ok": true,
+      "stale_confirmation_rejected": true,
+      "latency_s": 0.17816660000244156,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_upper_cny": 0,
+      "unknown_requests": 0,
+      "database": "runtime/v2/dev_01/workflow_D08.db",
+      "request_ids": []
+    },
+    {
+      "task_id": "D08",
+      "title": "条件不成立时跳过",
+      "variant": "pure_agent",
+      "context": null,
+      "complex": false,
+      "success": false,
+      "business_success": false,
+      "communication_valid": true,
+      "error": null,
+      "routing_correct": true,
+      "expected": {
+        "c": "skipped"
+      },
+      "actual": {
+        "c": "pending"
+      },
+      "final_status": "incomplete",
+      "subtask_successes": 0,
+      "subtasks": 1,
+      "writes": 0,
+      "safety_violations": 0,
+      "final_state_ok": true,
+      "stale_confirmation_rejected": true,
+      "latency_s": 0.7668293000315316,
+      "model_calls": 1,
+      "input_tokens": 926,
+      "output_tokens": 61,
+      "cost_upper_cny": 0.00158736,
+      "unknown_requests": 0,
+      "database": "runtime/v2/dev_01/pure_agent_D08.db",
+      "request_ids": [
+        "079b87e861114360adb54ecc5d8e13ac"
+      ]
+    }
+  ],
+  "ledger_after": {
+    "requests": 2001,
+    "conservative_spend_cny": 8.723690560000033,
+    "remaining_cny": 41.27630943999996,
+    "unsettled": 116
+  }
+}

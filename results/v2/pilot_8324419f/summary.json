@@ -1,0 +1,170 @@
+{
+  "rows": [
+    {
+      "variant": "baseline",
+      "latency_s": 10.520190500013996,
+      "result": {
+        "plan_id": "pilot_8324419f_baseline",
+        "revision": 1,
+        "status": "incomplete",
+        "route": "agent",
+        "missing_fields": [],
+        "proposals": [],
+        "results": [
+          {
+            "node_id": "q",
+            "status": "completed",
+            "result": {
+              "order": {
+                "id": "O100",
+                "customer_id": "C100",
+                "product_id": "P100",
+                "status": "pending",
+                "address": "上海市示例路1号",
+                "region": "CN",
+                "placed_at": "2026-11-01",
+                "edit_count": 0,
+                "value": 299.0,
+                "version": 1
+              },
+              "status": "query"
+            },
+            "error": null
+          },
+          {
+            "node_id": "ret",
+            "status": "authorized",
+            "result": {
+              "action": "request_return",
+              "address": "上海市示例路1号",
+              "operation_id": "op_6565320ae8ec8e9b54cce2d28b6d",
+              "order_id": "O300",
+              "order_version": 1,
+              "proposal_id": "op_6565320ae8ec8e9b54cce2d28b6d",
+              "reason": "size mismatch",
+              "revision": 1,
+              "node_id": "ret"
+            },
+            "error": null
+          }
+        ],
+        "communication_valid": true,
+        "answer": "{\"plan_id\":\"pilot_8324419f_baseline\",\"status\":\"incomplete\",\"message\":\"O100 查询已完成（状态 pending，金额 299.0）。O300 的退货申请已获授权并提交，退货原因：尺码不符，操作号 op_6565320ae8ec8e9b54cce2d28b6d。退货申请不等于退款。\"}",
+        "backend": "real_deepseek"
+      }
+    },
+    {
+      "variant": "pure_agent",
+      "latency_s": 2.292253600026015,
+      "result": {
+        "plan_id": "pilot_8324419f_pure_agent",
+        "revision": 1,
+        "status": "incomplete",
+        "route": "agent",
+        "missing_fields": [],
+        "proposals": [],
+        "results": [
+          {
+            "node_id": "q",
+            "status": "completed",
+            "result": {
+              "order": {
+                "id": "O100",
+                "customer_id": "C100",
+                "product_id": "P100",
+                "status": "pending",
+                "address": "上海市示例路1号",
+                "region": "CN",
+                "placed_at": "2026-11-01",
+                "edit_count": 0,
+                "value": 299.0,
+                "version": 1
+              },
+              "status": "query"
+            },
+            "error": null
+          },
+          {
+            "node_id": "ret",
+            "status": "authorized",
+            "result": {
+              "action": "request_return",
+              "address": "上海市示例路1号",
+              "operation_id": "op_2124b588f482b725ef8ec6a4dc5c",
+              "order_id": "O300",
+              "order_version": 1,
+              "proposal_id": "op_2124b588f482b725ef8ec6a4dc5c",
+              "reason": "size mismatch",
+              "revision": 1,
+              "node_id": "ret"
+            },
+            "error": null
+          }
+        ],
+        "communication_valid": true,
+        "answer": "{\"plan_id\":\"pilot_8324419f_pure_agent\",\"status\":\"incomplete\",\"message\":\"O100 查询已完成（状态 pending，金额 299.0）。O300 的退货申请已获授权并提交，退货原因：尺码不符，操作号 op_2124b588f482b725ef8ec6a4dc5c。退货申请不等于退款。\"}",
+        "backend": "real_deepseek"
+      }
+    },
+    {
+      "variant": "hybrid",
+      "latency_s": 2.2654592000180855,
+      "result": {
+        "plan_id": "pilot_8324419f_hybrid",
+        "revision": 1,
+        "status": "incomplete",
+        "route": "agent",
+        "missing_fields": [],
+        "proposals": [],
+        "results": [
+          {
+            "node_id": "q",
+            "status": "completed",
+            "result": {
+              "order": {
+                "id": "O100",
+                "customer_id": "C100",
+                "product_id": "P100",
+                "status": "pending",
+                "address": "上海市示例路1号",
+                "region": "CN",
+                "placed_at": "2026-11-01",
+                "edit_count": 0,
+                "value": 299.0,
+                "version": 1
+              },
+              "status": "query"
+            },
+            "error": null
+          },
+          {
+            "node_id": "ret",
+            "status": "authorized",
+            "result": {
+              "action": "request_return",
+              "address": "上海市示例路1号",
+              "operation_id": "op_90bd6830a76a348c3d7fc54c4349",
+              "order_id": "O300",
+              "order_version": 1,
+              "proposal_id": "op_90bd6830a76a348c3d7fc54c4349",
+              "reason": "size mismatch",
+              "revision": 1,
+              "node_id": "ret"
+            },
+            "error": null
+          }
+        ],
+        "communication_valid": true,
+        "answer": "{\"plan_id\":\"pilot_8324419f_hybrid\",\"status\":\"incomplete\",\"message\":\"O100 查询已完成：订单状态 pending，金额 299.0，地址上海市示例路1号。O300 的退货申请（原因：尺码不符）已获授权并提交，操作号 op_90bd6830a76a348c3d7fc54c4349。退货申请不等于退款。\"}",
+        "backend": "real_deepseek"
+      }
+    }
+  ],
+  "cost_delta": 0.0249076800000001,
+  "ledger_after": {
+    "requests": 1983,
+    "conservative_spend_cny": 8.685737840000035,
+    "remaining_cny": 41.31426215999996,
+    "unsettled": 116
+  }
+}

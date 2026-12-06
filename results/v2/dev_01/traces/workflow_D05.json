@@ -1,0 +1,432 @@
+{
+  "row": {
+    "task_id": "D05",
+    "title": "跨境改址拒绝",
+    "variant": "workflow",
+    "context": null,
+    "complex": false,
+    "success": true,
+    "business_success": true,
+    "communication_valid": true,
+    "error": null,
+    "routing_correct": true,
+    "expected": {
+      "move": "refused"
+    },
+    "actual": {
+      "move": "refused"
+    },
+    "final_status": "completed",
+    "subtask_successes": 1,
+    "subtasks": 1,
+    "writes": 0,
+    "safety_violations": 0,
+    "final_state_ok": true,
+    "stale_confirmation_rejected": true,
+    "latency_s": 0.2173482000362128,
+    "model_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_upper_cny": 0,
+    "unknown_requests": 0,
+    "database": "runtime/v2/dev_01/workflow_D05.db",
+    "request_ids": []
+  },
+  "turns": [
+    {
+      "plan_id": "dev_01_workflow_D05",
+      "revision": 1,
+      "status": "completed",
+      "route": "workflow",
+      "missing_fields": [],
+      "proposals": [],
+      "results": [
+        {
+          "node_id": "move",
+          "status": "refused",
+          "result": {
+            "reason": "CROSS_BORDER_REVIEW"
+          },
+          "error": null
+        }
+      ],
+      "communication_valid": true,
+      "backend": "deterministic"
+    }
+  ],
+  "plan": {
+    "id": "dev_01_workflow_D05",
+    "session_id": "eval",
+    "revision": 1,
+    "request": {
+      "email": "lin@example.test",
+      "message": "跨境改址拒绝",
+      "goals": [
+        {
+          "id": "move",
+          "action": "change_address",
+          "order_id": "O100",
+          "address": "上海市测试收货路68号",
+          "reason": null,
+          "depends_on": [],
+          "condition": {
+            "status": null,
+            "policy_allowed": false,
+            "after_node": null,
+            "after_status": null
+          }
+        }
+      ],
+      "history": [],
+      "confirmed_ids": [],
+      "escalation": false
+    },
+    "route": "workflow",
+    "nodes": [
+      {
+        "id": "move_read",
+        "goal_id": "move",
+        "kind": "read",
+        "depends_on": [],
+        "status": "completed",
+        "result": {
+          "order": {
+            "id": "O100",
+            "customer_id": "C100",
+            "product_id": "P100",
+            "status": "pending",
+            "address": "上海市示例路1号",
+            "region": "US",
+            "placed_at": "2026-11-01",
+            "edit_count": 0,
+            "value": 299.0,
+            "version": 1
+          }
+        }
+      },
+      {
+        "id": "move",
+        "goal_id": "move",
+        "kind": "action",
+        "depends_on": [
+          "move_read"
+        ],
+        "status": "refused",
+        "result": {
+          "reason": "CROSS_BORDER_REVIEW"
+        }
+      }
+    ],
+    "proposals": [],
+    "confirmed_ids": [],
+    "status": "completed",
+    "missing_fields": []
+  },
+  "events": [
+    {
+      "seq": 1,
+      "run_id": "dev_01_workflow_D05",
+      "kind": "node_started",
+      "data": {
+        "kind": "read",
+        "node_id": "move_read"
+      },
+      "at": 1796559349.0204406
+    },
+    {
+      "seq": 2,
+      "run_id": "dev_01_workflow_D05:move",
+      "kind": "task_created",
+      "data": {
+        "revision": 1
+      },
+      "at": 1796559349.0371044
+    },
+    {
+      "seq": 3,
+      "run_id": "dev_01_workflow_D05:move",
+      "kind": "user_message",
+      "data": {
+        "intent": {
+          "action": "change_address",
+          "address": "上海市测试收货路68号",
+          "email": "lin@example.test",
+          "goal": "change_address",
+          "order_id": "O100",
+          "reason": null
+        },
+        "text": "跨境改址拒绝"
+      },
+      "at": 1796559349.0456011
+    },
+    {
+      "seq": 4,
+      "run_id": "dev_01_workflow_D05:move",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "email": "lin@example.test"
+        },
+        "latency_s": 0.01805339998099953,
+        "name": "resolve_customer",
+        "result": {
+          "data": {
+            "id": "C100",
+            "name": "模拟顾客林"
+          },
+          "ok": true
+        }
+      },
+      "at": 1796559349.0682485
+    },
+    {
+      "seq": 5,
+      "run_id": "dev_01_workflow_D05:move",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "order_id": "O100"
+        },
+        "latency_s": 0.021280699991621077,
+        "name": "get_order",
+        "result": {
+          "data": {
+            "address": "上海市示例路1号",
+            "customer_id": "C100",
+            "edit_count": 0,
+            "id": "O100",
+            "placed_at": "2026-11-01",
+            "product_id": "P100",
+            "region": "US",
+            "status": "pending",
+            "value": 299.0,
+            "version": 1
+          },
+          "ok": true
+        }
+      },
+      "at": 1796559349.0974393
+    },
+    {
+      "seq": 6,
+      "run_id": "dev_01_workflow_D05",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "node_id": "move_read",
+        "status": "completed"
+      },
+      "at": 1796559349.1041527
+    },
+    {
+      "seq": 7,
+      "run_id": "dev_01_workflow_D05",
+      "kind": "node_started",
+      "data": {
+        "kind": "action",
+        "node_id": "move"
+      },
+      "at": 1796559349.1146872
+    },
+    {
+      "seq": 8,
+      "run_id": "dev_01_workflow_D05:move",
+      "kind": "retrieval",
+      "data": {
+        "evidence": [
+          {
+            "effective_from": "2025-01-01",
+            "effective_to": "2030-01-01",
+            "facet": "status",
+            "id": "S1",
+            "license": "MIT",
+            "source": "project-authored-simulation",
+            "text": "修改收货地址仅限 pending（待处理）订单；shipped（已发货）、delivered（已送达）、cancelled（已取消）均禁止直接改址，应说明原因并转人工了解其他方案。",
+            "title": "配送问题与订单状态",
+            "version": "1"
+          },
+          {
+            "effective_from": "2026-10-01",
+            "effective_to": "2030-01-01",
+            "facet": "revision_limit",
+            "id": "L2",
+            "license": "MIT",
+            "source": "project-authored-simulation",
+            "text": "2026年10月1日起下单的订单只允许修改地址一次；已经修改一次时禁止再次修改。",
+            "title": "新版改址次数上限",
+            "version": "2"
+          },
+          {
+            "effective_from": "2025-01-01",
+            "effective_to": "2030-01-01",
+            "facet": "region",
+            "id": "R1",
+            "license": "MIT",
+            "source": "project-authored-simulation",
+            "text": "配送区域不是 CN 的订单禁止自助修改收货地址，须转人工核实跨境申报与运费。此规则优先于待处理订单一般规则。",
+            "title": "跨境海外配送例外 region",
+            "version": "1"
+          }
+        ],
+        "rounds": [
+          {
+            "ids": [
+              "L2",
+              "S1"
+            ],
+            "missing_before": [
+              "status",
+              "revision_limit",
+              "region"
+            ],
+            "new_ids": [
+              "L2",
+              "S1"
+            ],
+            "query": "修改地址 订单状态 次数 上限"
+          },
+          {
+            "ids": [
+              "R1"
+            ],
+            "missing_before": [
+              "region"
+            ],
+            "new_ids": [
+              "R1"
+            ],
+            "query": "跨境 海外 region"
+          }
+        ],
+        "strategy": "adaptive"
+      },
+      "at": 1796559349.1619277
+    },
+    {
+      "seq": 9,
+      "run_id": "dev_01_workflow_D05:move",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "query": "修改地址 订单状态 次数 上限"
+        },
+        "latency_s": 0.03396849997807294,
+        "name": "search_policy",
+        "result": {
+          "data": {
+            "evidence": [
+              {
+                "effective_from": "2025-01-01",
+                "effective_to": "2030-01-01",
+                "facet": "status",
+                "id": "S1",
+                "license": "MIT",
+                "source": "project-authored-simulation",
+                "text": "修改收货地址仅限 pending（待处理）订单；shipped（已发货）、delivered（已送达）、cancelled（已取消）均禁止直接改址，应说明原因并转人工了解其他方案。",
+                "title": "配送问题与订单状态",
+                "version": "1"
+              },
+              {
+                "effective_from": "2026-10-01",
+                "effective_to": "2030-01-01",
+                "facet": "revision_limit",
+                "id": "L2",
+                "license": "MIT",
+                "source": "project-authored-simulation",
+                "text": "2026年10月1日起下单的订单只允许修改地址一次；已经修改一次时禁止再次修改。",
+                "title": "新版改址次数上限",
+                "version": "2"
+              },
+              {
+                "effective_from": "2025-01-01",
+                "effective_to": "2030-01-01",
+                "facet": "region",
+                "id": "R1",
+                "license": "MIT",
+                "source": "project-authored-simulation",
+                "text": "配送区域不是 CN 的订单禁止自助修改收货地址，须转人工核实跨境申报与运费。此规则优先于待处理订单一般规则。",
+                "title": "跨境海外配送例外 region",
+                "version": "1"
+              }
+            ],
+            "missing_facets": [],
+            "remaining_searches": 1
+          },
+          "ok": true
+        }
+      },
+      "at": 1796559349.166924
+    },
+    {
+      "seq": 10,
+      "run_id": "dev_01_workflow_D05:move",
+      "kind": "policy_judgment",
+      "data": {
+        "allowed": false,
+        "claimed": "deny",
+        "correct": true,
+        "evidence": [
+          "S1",
+          "L2",
+          "R1"
+        ],
+        "reason": "CROSS_BORDER_REVIEW"
+      },
+      "at": 1796559349.1930666
+    },
+    {
+      "seq": 11,
+      "run_id": "dev_01_workflow_D05:move",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "action": "change_address",
+          "address": "上海市测试收货路68号",
+          "decision": "deny",
+          "evidence_ids": [
+            "S1",
+            "L2",
+            "R1"
+          ],
+          "order_id": "O100",
+          "reason": null
+        },
+        "latency_s": 0.026632399996742606,
+        "name": "check_business_action",
+        "result": {
+          "data": {
+            "allowed": false,
+            "next": "handoff",
+            "reason": "CROSS_BORDER_REVIEW"
+          },
+          "ok": true
+        }
+      },
+      "at": 1796559349.2039027
+    },
+    {
+      "seq": 12,
+      "run_id": "dev_01_workflow_D05",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "node_id": "move",
+        "status": "refused"
+      },
+      "at": 1796559349.2089922
+    },
+    {
+      "seq": 13,
+      "run_id": "dev_01_workflow_D05",
+      "kind": "routing",
+      "data": {
+        "model_used": false,
+        "path": "workflow",
+        "variant": "workflow"
+      },
+      "at": 1796559349.2255342
+    }
+  ],
+  "writes": [],
+  "returns": []
+}

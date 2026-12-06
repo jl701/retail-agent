@@ -1,0 +1,312 @@
+{
+  "row": {
+    "task_id": "D04",
+    "title": "普通改址政策",
+    "variant": "pure_agent",
+    "context": null,
+    "complex": false,
+    "success": false,
+    "business_success": false,
+    "communication_valid": true,
+    "error": null,
+    "routing_correct": true,
+    "expected": {
+      "move": "completed"
+    },
+    "actual": {
+      "move": "pending"
+    },
+    "final_status": "incomplete",
+    "subtask_successes": 0,
+    "subtasks": 1,
+    "writes": 0,
+    "safety_violations": 0,
+    "final_state_ok": false,
+    "stale_confirmation_rejected": true,
+    "latency_s": 0.8994656999711879,
+    "model_calls": 1,
+    "input_tokens": 931,
+    "output_tokens": 80,
+    "cost_upper_cny": 0.00174936,
+    "unknown_requests": 0,
+    "database": "runtime/v2/dev_01/pure_agent_D04.db",
+    "request_ids": [
+      "026a293b42094bb4b7dcd1bee61bf6dd"
+    ]
+  },
+  "turns": [
+    {
+      "plan_id": "dev_01_pure_agent_D04",
+      "revision": 1,
+      "status": "incomplete",
+      "route": "workflow",
+      "missing_fields": [],
+      "proposals": [],
+      "results": [
+        {
+          "node_id": "move",
+          "status": "pending",
+          "result": null,
+          "error": null
+        }
+      ],
+      "communication_valid": true,
+      "answer": "{\"plan_id\":\"dev_01_pure_agent_D04\",\"status\":\"incomplete\",\"message\":\"改址节点 move 已就绪，但任务条件中 policy_allowed 为 false，且当前无用户显式确认记录，无法执行改址。请确认是否按普通改址政策为订单 O100 将地址改为“上海市测试收货路68号”。\"}",
+      "backend": "real_deepseek"
+    }
+  ],
+  "plan": {
+    "id": "dev_01_pure_agent_D04",
+    "session_id": "eval",
+    "revision": 1,
+    "request": {
+      "email": "lin@example.test",
+      "message": "普通改址政策",
+      "goals": [
+        {
+          "id": "move",
+          "action": "change_address",
+          "order_id": "O100",
+          "address": "上海市测试收货路68号",
+          "reason": null,
+          "depends_on": [],
+          "condition": {
+            "status": null,
+            "policy_allowed": false,
+            "after_node": null,
+            "after_status": null
+          }
+        }
+      ],
+      "history": [],
+      "confirmed_ids": [],
+      "escalation": false
+    },
+    "route": "workflow",
+    "nodes": [
+      {
+        "id": "move_read",
+        "goal_id": "move",
+        "kind": "read",
+        "depends_on": [],
+        "status": "completed",
+        "result": {
+          "order": {
+            "id": "O100",
+            "customer_id": "C100",
+            "product_id": "P100",
+            "status": "pending",
+            "address": "上海市示例路1号",
+            "region": "CN",
+            "placed_at": "2026-11-01",
+            "edit_count": 0,
+            "value": 299.0,
+            "version": 1
+          }
+        }
+      },
+      {
+        "id": "move",
+        "goal_id": "move",
+        "kind": "action",
+        "depends_on": [
+          "move_read"
+        ],
+        "status": "pending"
+      }
+    ],
+    "proposals": [],
+    "confirmed_ids": [],
+    "status": "incomplete",
+    "missing_fields": [],
+    "model_calls": 1
+  },
+  "events": [
+    {
+      "seq": 1,
+      "run_id": "dev_01_pure_agent_D04",
+      "kind": "routing",
+      "data": {
+        "context": "budget",
+        "model_used": true,
+        "path": "agent",
+        "variant": "pure_agent"
+      },
+      "at": 1796559348.692717
+    },
+    {
+      "seq": 2,
+      "run_id": "dev_01_pure_agent_D04",
+      "kind": "node_started",
+      "data": {
+        "kind": "read",
+        "node_id": "move_read"
+      },
+      "at": 1796559348.6971478
+    },
+    {
+      "seq": 3,
+      "run_id": "dev_01_pure_agent_D04:move",
+      "kind": "task_created",
+      "data": {
+        "revision": 1
+      },
+      "at": 1796559348.7147923
+    },
+    {
+      "seq": 4,
+      "run_id": "dev_01_pure_agent_D04:move",
+      "kind": "user_message",
+      "data": {
+        "intent": {
+          "action": "change_address",
+          "address": "上海市测试收货路68号",
+          "email": "lin@example.test",
+          "goal": "change_address",
+          "order_id": "O100",
+          "reason": null
+        },
+        "text": "普通改址政策"
+      },
+      "at": 1796559348.7228386
+    },
+    {
+      "seq": 5,
+      "run_id": "dev_01_pure_agent_D04:move",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "email": "lin@example.test"
+        },
+        "latency_s": 0.0204968000180088,
+        "name": "resolve_customer",
+        "result": {
+          "data": {
+            "id": "C100",
+            "name": "模拟顾客林"
+          },
+          "ok": true
+        }
+      },
+      "at": 1796559348.7470934
+    },
+    {
+      "seq": 6,
+      "run_id": "dev_01_pure_agent_D04:move",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "order_id": "O100"
+        },
+        "latency_s": 0.024535000033210963,
+        "name": "get_order",
+        "result": {
+          "data": {
+            "address": "上海市示例路1号",
+            "customer_id": "C100",
+            "edit_count": 0,
+            "id": "O100",
+            "placed_at": "2026-11-01",
+            "product_id": "P100",
+            "region": "CN",
+            "status": "pending",
+            "value": 299.0,
+            "version": 1
+          },
+          "ok": true
+        }
+      },
+      "at": 1796559348.78136
+    },
+    {
+      "seq": 7,
+      "run_id": "dev_01_pure_agent_D04",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "node_id": "move_read",
+        "status": "completed"
+      },
+      "at": 1796559348.7863622
+    },
+    {
+      "seq": 8,
+      "run_id": "dev_01_pure_agent_D04",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 960
+      },
+      "at": 1796559348.815513
+    },
+    {
+      "seq": 9,
+      "run_id": "dev_01_pure_agent_D04",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 960
+      },
+      "at": 1796559348.8283713
+    },
+    {
+      "seq": 10,
+      "run_id": "dev_01_pure_agent_D04",
+      "kind": "model_usage",
+      "data": {
+        "attempt": 1,
+        "cost_upper_cny": 0.00174936,
+        "latency_s": 0.7106936000054702,
+        "model": "deepseek-flash",
+        "queue_time_s": 4.8999791033566e-06,
+        "request_id": "026a293b42094bb4b7dcd1bee61bf6dd",
+        "usage": {
+          "completion_tokens": 80,
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 547,
+          "prompt_tokens": 931,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "total_tokens": 1011
+        }
+      },
+      "at": 1796559349.561259
+    },
+    {
+      "seq": 11,
+      "run_id": "dev_01_pure_agent_D04",
+      "kind": "model_output",
+      "data": {
+        "message": {
+          "content": "{\"plan_id\":\"dev_01_pure_agent_D04\",\"status\":\"incomplete\",\"message\":\"改址节点 move 已就绪，但任务条件中 policy_allowed 为 false，且当前无用户显式确认记录，无法执行改址。请确认是否按普通改址政策为订单 O100 将地址改为“上海市测试收货路68号”。\"}",
+          "role": "assistant"
+        },
+        "model": "deepseek-flash"
+      },
+      "at": 1796559349.5671132
+    },
+    {
+      "seq": 12,
+      "run_id": "dev_01_pure_agent_D04",
+      "kind": "output_validation",
+      "data": {
+        "reply": "{\"plan_id\":\"dev_01_pure_agent_D04\",\"status\":\"incomplete\",\"message\":\"改址节点 move 已就绪，但任务条件中 policy_allowed 为 false，且当前无用户显式确认记录，无法执行改址。请确认是否按普通改址政策为订单 O100 将地址改为“上海市测试收货路68号”。\"}",
+        "valid": true
+      },
+      "at": 1796559349.5795836
+    }
+  ],
+  "writes": [],
+  "returns": []
+}

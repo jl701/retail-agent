@@ -1,0 +1,122 @@
+{
+  "rows": [
+    {
+      "variant": "baseline",
+      "latency_s": 11.848043900041375,
+      "result": {
+        "plan_id": "pilot_26a6ca93_baseline",
+        "revision": 1,
+        "status": "incomplete",
+        "route": "agent",
+        "missing_fields": [],
+        "proposals": [],
+        "results": [
+          {
+            "node_id": "q",
+            "status": "completed",
+            "result": {
+              "order": {
+                "id": "O100",
+                "customer_id": "C100",
+                "product_id": "P100",
+                "status": "pending",
+                "address": "上海市示例路1号",
+                "region": "CN",
+                "placed_at": "2026-11-01",
+                "edit_count": 0,
+                "value": 299.0,
+                "version": 1
+              },
+              "status": "query"
+            },
+            "error": null
+          },
+          {
+            "node_id": "ret",
+            "status": "authorized",
+            "result": {
+              "action": "request_return",
+              "address": "上海市示例路1号",
+              "operation_id": "op_5639a60cb2de3e4aba4779347476",
+              "order_id": "O300",
+              "order_version": 1,
+              "proposal_id": "op_5639a60cb2de3e4aba4779347476",
+              "reason": "size mismatch",
+              "revision": 1,
+              "node_id": "ret"
+            },
+            "error": null
+          }
+        ],
+        "communication_valid": true,
+        "answer": "{\"plan_id\":\"pilot_26a6ca93_baseline\",\"status\":\"incomplete\",\"message\":\"O100 查询已完成（状态 pending，金额 299.0）。O300 的退货申请已生成并获授权（operation_id op_5639a60cb2de3e4aba4779347476，原因 size mismatch），但尚未提交执行，需用户确认后才会执行；退货申请不等于退款。\"}",
+        "backend": "real_deepseek"
+      }
+    },
+    {
+      "variant": "pure_agent",
+      "latency_s": 8.852608599991072,
+      "result": {
+        "plan_id": "pilot_26a6ca93_pure_agent",
+        "revision": 1,
+        "status": "incomplete",
+        "route": "agent",
+        "missing_fields": [],
+        "proposals": [],
+        "results": [
+          {
+            "node_id": "q",
+            "status": "pending",
+            "result": null,
+            "error": null
+          },
+          {
+            "node_id": "ret",
+            "status": "pending",
+            "result": null,
+            "error": null
+          }
+        ],
+        "communication_valid": false,
+        "backend": "real_deepseek",
+        "error": "BudgetExceeded"
+      }
+    },
+    {
+      "variant": "hybrid",
+      "latency_s": 9.402031200006604,
+      "result": {
+        "plan_id": "pilot_26a6ca93_hybrid",
+        "revision": 1,
+        "status": "incomplete",
+        "route": "agent",
+        "missing_fields": [],
+        "proposals": [],
+        "results": [
+          {
+            "node_id": "q",
+            "status": "pending",
+            "result": null,
+            "error": null
+          },
+          {
+            "node_id": "ret",
+            "status": "pending",
+            "result": null,
+            "error": null
+          }
+        ],
+        "communication_valid": false,
+        "backend": "real_deepseek",
+        "error": "BudgetExceeded"
+      }
+    }
+  ],
+  "cost_delta": 0.040404000000012985,
+  "ledger_after": {
+    "requests": 1973,
+    "conservative_spend_cny": 8.660830160000035,
+    "remaining_cny": 41.33916983999997,
+    "unsettled": 116
+  }
+}
