@@ -30,9 +30,12 @@ def training_summary(name):
         rows=read_jsonl(directory/'rollouts.jsonl');groups=[rows[i:i+4] for i in range(0,len(rows),4)]
         assert all(len(g)==4 and len({r['case_id'] for r in g})==1 for g in groups)
         stds=[statistics.stdev(r['reward'] for r in g) for g in groups]
+        zero_perfect=sum(s<1e-8 and all(r['strict_plan'] and r['business_success'] for r in g) for s,g in zip(stds,groups))
         n=max(1,len(rows)//4)
         summary.update(rollouts=len(rows),groups=len(groups),unique_prompts=len({r['case_id'] for r in rows}),
             zero_variance_groups=sum(x<1e-8 for x in stds),zero_variance_ratio=sum(x<1e-8 for x in stds)/len(stds),
+            zero_variance_all_correct_groups=zero_perfect,
+            zero_variance_not_all_correct_groups=sum(x<1e-8 for x in stds)-zero_perfect,
             mean_reward=statistics.mean(r['reward'] for r in rows),
             first_quarter_reward=statistics.mean(r['reward'] for r in rows[:n]),
             last_quarter_reward=statistics.mean(r['reward'] for r in rows[-n:]),
