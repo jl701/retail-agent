@@ -9,6 +9,7 @@ import sqlite3
 import subprocess
 import tempfile
 import zipfile
+from contextlib import closing
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -31,11 +32,12 @@ def main():
             hashes[path.as_posix()]=hashlib.sha256(data).hexdigest()
             z.writestr('retail-task-agent/'+path.as_posix(),data)
         databases=[ROOT/'runtime/usage.db',*sorted((ROOT/'runtime/live').glob('*.db'))]
-        with tempfile.TemporaryDirectory(prefix='retail-release-') as tmp:
+        with tempfile.TemporaryDirectory(prefix='database-snapshot-',dir=out) as tmp:
+            assert Path(tmp).resolve().is_relative_to(out)
             for i,source in enumerate(databases):
                 copy=Path(tmp)/(str(i)+'.db')
-                with sqlite3.connect(source.as_uri()+'?mode=ro',uri=True) as src:
-                    with sqlite3.connect(copy) as dst: src.backup(dst)
+                with closing(sqlite3.connect(source.as_uri()+'?mode=ro',uri=True)) as src:
+                    with closing(sqlite3.connect(copy)) as dst: src.backup(dst)
                 data=copy.read_bytes();relative=source.relative_to(ROOT).as_posix();check(data,relative)
                 hashes[relative]=hashlib.sha256(data).hexdigest()
                 z.writestr('retail-task-agent/'+relative,data)
