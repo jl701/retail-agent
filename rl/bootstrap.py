@@ -13,7 +13,7 @@ def main():
     from transformers import AutoTokenizer
     RUNTIME.mkdir(parents=True, exist_ok=True)
     repo = 'Qwen/Qwen3-0.6B'
-    info = HfApi().model_info(repo)
+    info = HfApi().model_info(repo,revision='c1899de289a04d12100db370d81485cdf75e47ca')
     revision = info.sha
     target = RUNTIME / 'base_model'
     snapshot_download(repo, revision=revision, local_dir=target,

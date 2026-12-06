@@ -49,14 +49,16 @@ def main(args):
                     'peak_allocated_bytes':torch.cuda.max_memory_allocated(),'peak_reserved_bytes':torch.cuda.max_memory_reserved()})
                 if time.monotonic()>budget['deadline']:control.should_training_stop=True
                 if main_args.time_match_seconds and time.perf_counter()-start>=main_args.time_match_seconds:control.should_training_stop=True
+                if (RUNTIME/'STOP_GPU').exists():control.should_training_stop=True
+                if control.should_training_stop:control.should_save=True
                 if torch.cuda.memory_reserved()>6*1024**3:torch.cuda.empty_cache()
             def on_log(self,args,state,control,logs=None,**kwargs):
                 with (out/'metrics.jsonl').open('a',encoding='utf-8') as f:
                     f.write(json_text({'step':state.global_step,**(logs or {})})+'\n')
         main_args=args
-        base=dict(output_dir=str(out/'checkpoints'),per_device_train_batch_size=1,
+        base=dict(output_dir=str(RUNTIME/'checkpoints'/args.name),per_device_train_batch_size=1,
                   gradient_accumulation_steps=args.accum,learning_rate=args.lr,seed=args.seed,data_seed=args.seed,
-                  num_train_epochs=args.epochs,max_steps=args.steps,logging_steps=1,save_strategy='no',
+                  num_train_epochs=args.epochs,max_steps=args.steps,logging_steps=1,save_strategy='steps',save_steps=64,
                   bf16=True,tf32=True,gradient_checkpointing=True,gradient_checkpointing_kwargs={'use_reentrant':args.mode=='grpo'},
                   optim='adamw_torch',report_to='none',push_to_hub=False,dataloader_num_workers=0,
                   dataloader_pin_memory=False,disable_tqdm=True,lr_scheduler_type='cosine',warmup_ratio=.05,

@@ -3,6 +3,7 @@ import time
 from .common import RUNTIME,messages
 
 def load(adapter=None,trainable=False,new_lora=False):
+    if (RUNTIME/'STOP_GPU').exists():raise RuntimeError('GPU tasks are paused by the user; explicit resume is required')
     import torch
     from transformers import AutoTokenizer,AutoModelForCausalLM
     from peft import LoraConfig,get_peft_model,PeftModel
