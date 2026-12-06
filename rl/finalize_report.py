@@ -1,0 +1,185 @@
+"""Build human-readable evidence from completed records, never from targets."""
+import json,subprocess,xml.etree.ElementTree as ET
+from datetime import datetime,timezone,timedelta
+from .common import ROOT,RESULTS,RUNTIME,DATA,dump,sha,read_jsonl
+
+def read(path):return json.loads(path.read_text(encoding='utf-8'))
+def rate(m):
+    n,d=m['numerator'],m['denominator']
+    return f'{n}/{d} ({100*n/d:.1f}%)' if d else '不适用 (0 个适用任务)'
+def pct(x):return f'{100*x:.1f}%'
+def tests(path):
+    root=ET.parse(path).getroot();suites=list(root) if root.tag=='testsuites' else [root]
+    return {k:sum(int(s.attrib.get(k,0)) for s in suites) for k in ('tests','failures','errors','skipped')}
+def table(headers,rows):return '\n'.join(['| '+' | '.join(headers)+' |','| '+' | '.join(['---']*len(headers))+' |',*['| '+' | '.join(map(str,r))+' |' for r in rows]])
+
+def main():
+    comp=read(RESULTS/'comparison.json');lock=read(RESULTS/'selection_lock.json')
+    integration=read(RESULTS/'integration/summary.json')
+    assert integration['all_requested_examples_present'],'Complete or explicitly document missing integration evidence'
+    from retail_agent.provider import Ledger
+    ledger={k:v for k,v in Ledger().summary().items() if k!='rows'}
+    before=read(RESULTS/'environment.json')['ledger_before']
+    resources=read(RESULTS/'training_resources.json');assert resources['active'] is None
+    env=read(RESULTS/'environment.json')
+    test_results={'rl':tests(RESULTS/'tests/rl_current.xml'),'v21':tests(RESULTS/'tests/v21_regression.xml')}
+    original_paths=['retail_agent','scripts','data','tests','README.md','CANDIDATE_CV.md','INTERVIEW_GUIDE.md','RESUME_EVIDENCE_REPORT.md']
+    changed=subprocess.check_output(['git','diff','--name-only','8e6e1e3be3c0f5f6dc4fd7528910e65e7a99b601','--',*original_paths],cwd=ROOT,text=True).splitlines()
+    assert not changed,'Original V2.1 evidence or code unexpectedly modified'
+    dump(RESULTS/'delivery_audit.json',{'created_shanghai':datetime.now(timezone(timedelta(hours=8))).isoformat(),
+        'api_ledger_before':before,'api_ledger_after':ledger,'api_called_by_rl':False,
+        'local_training':resources,'tests':test_results,'original_v21_modified_paths':changed,
+        'adapters':lock['adapters'],'integration':integration,
+        'data_manifest_sha256':sha(DATA/'manifest.json')})
+    arms=comp['arms'];o={a:x['overall'] for a,x in arms.items()};tr=comp['training'];b,c=o['B'],o['C']
+    primary=[('Schema 合法率','schema_valid'),('意图与目标完全正确','intent_correct'),('子任务集合完全正确','extraction_correct'),
+        ('订单与操作参数完全正确','parameters_correct'),('依赖与条件完全正确','dag_condition_correct'),
+        ('路由正确','routing_correct'),('严格规划通过','strict_plan'),('最终业务任务通过','business_success'),
+        ('缺信息的澄清决策','correct_clarification_refusal'),('含政策拒绝的任务通过','policy_refusal_task_success'),
+        ('应有实际写入的任务通过','tasks_requiring_writes'),('应无实际写入的任务通过','tasks_requiring_no_writes'),('子任务终态匹配','subtask_status_match')]
+    metrics=table(['指标','A 初始模型','B SFT','C SFT+GRPO','D 继续 SFT'],[[label,*[rate(o[a][key]) for a in arms]] for label,key in primary])
+    actions=table(['指标',*list(arms)],[[label,*[str(o[a][key]) for a in arms]] for label,key in
+        [('多余/错误动作数','incorrect_actions'),('生成动作总数','goals_predicted'),('不安全计划动作数','unsafe_plan_actions'),('实际业务写入数','actual_business_writes'),('未确认的实际写入数','unauthorized_writes')]])
+    latency=table(['组','总输入 Token','总输出 Token','平均生成 Token','平均本地生成秒'],[
+        [a,o[a]['input_tokens'],o[a]['output_tokens'],f"{o[a]['mean_output_tokens']:.2f}",f"{o[a]['mean_generation_latency_s']:.3f}"] for a in arms])
+    category=table(['类别','任务数','A 严格/业务','B 严格/业务','C 严格/业务','D 严格/业务'],[
+        [cat,arms['A']['categories'][cat]['tasks'],*[f"{arms[a]['categories'][cat]['strict_plan']['numerator']}/{arms[a]['categories'][cat]['business_success']['numerator']}" for a in arms]] for cat in arms['A']['categories']])
+    training=table(['组','训练样本/Prompt','更新步','训练秒','峰值 allocated GiB','峰值 reserved GiB','变化张量'],[
+        [a,t['training_examples'],t['optimizer_steps'],f"{t['training_elapsed_s']:.2f}",f"{t['peak_allocated_bytes']/2**30:.3f}",f"{t['peak_reserved_bytes']/2**30:.3f}",f"{t['changed_tensors']}/{t['trainable_tensors']}"] for a,t in tr.items()])
+    interval=comp['C_minus_B']['strict_plan'];business=comp['C_minus_B']['business_success']
+    main_delta=100*interval['delta'];business_delta=100*business['delta']
+    interpretation=('本次 GRPO 在 SFT 基础上取得严格规划的正向变化，但是否稳定提升仍需更多独立训练重复。' if main_delta>0 else
+                    '本次 GRPO 未超过 SFT 的严格规划成绩；保留负面结果，不将训练奖励或参数更新当作测试提升。')
+    if 'D' in o:interpretation+=f" 相同追加输入的继续 SFT 达到 {rate(o['D']['strict_plan'])}，与 GRPO 的差异不能脱离两种训练的实际资源消耗解释。"
+    zero=tr['C']['zero_variance_groups'];groups=tr['C']['groups']
+    totaltests=sum(t['tests'] for t in test_results.values());failedtests=sum(t['failures']+t['errors'] for t in test_results.values())
+    report=f'''# RetailAgent-RL：可核查交付与简历证据
+
+完成范围：Qwen3-0.6B 的 **Agent Planner 单次规划 SFT + GRPO**，接入原 RetailAgent V2.1 执行器。不是完整多轮 Agent RL，不是对 DeepSeek 模型微调。分支 `codex/retail-agent-rl`；原 V2.1 代码和正式材料相对 `8e6e1e3` 无修改。完整提交以交付 Git bundle 和 `git log` 为准。
+
+## 结论与可写成果
+
+96 个冻结、自建、按目标图族隔离的合成中文任务中，严格规划从 SFT 的 **{rate(b['strict_plan'])}** 变化为 SFT+GRPO 的 **{rate(c['strict_plan'])}**；业务验收从 **{rate(b['business_success'])}** 变化为 **{rate(c['business_success'])}**。{interpretation}
+
+真实训练完成的证据是 TRL optimizer 更新、非零参数差、保存权重的哈希与独立进程重新加载后的正式推理，而非候选筛选。四组各 96 次正式推理，均保留失败，只有 1 个训练随机种子和每任务 1 次 greedy 推理。
+
+## 架构与实现贡献
+
+```mermaid
+flowchart TD
+  A[自然语言与授权可见事实] --> B[可切换本地 Planner]
+  B --> C[PlanSpec 与 DAG 校验]
+  C --> D[原政策与明确确认]
+  D --> E[事务执行与状态验收]
+```
+
+独立新增数据图族划分、语义等价评分、每候选隔离 SQLite 奖励环境、SFT completion mask、真实 TRL GRPO 训练与审计、训练资源停止保护及本地 Planner 适配。原任务队列、业务事务、授权版本与幂等逻辑均复用；没有重写业务系统。规划支持查询、改址、取消、退货申请、退货咨询 5 种 action，其中实际写操作 3 类。
+
+模型 `{env['model']}`，revision `{env['revision']}`，Apache-2.0。BF16 LoRA，rank=16、alpha=32、dropout=0，注意力与 MLP 共七类投影；未做 4-bit 量化，不写 QLoRA。固定关闭 Qwen thinking 模式，固定 tokenizer/chat template，哈希见 `environment.json`。运行依赖完整锁定在 `rl/requirements-lock.txt`。
+
+## 数据与独立性
+
+384 条 SFT、192 条 GRPO Prompt，共 64 个训练图族；40 个开发任务 / 40 图族；96 个最终任务 / 96 图族。追加自然语言改写仍是同 192 条场景，不能另算 192 个独立任务。标签由程序生成，Schema/DAG/执行检查及独立静态业务 oracle 对 712 条原始记录检查无分歧；没有人工金标或教师标注之称。
+
+同一图的改写、随机订单编号和地址替换只留在同一集合；节点命名、独立顺序、等价成功分支、传递依赖被规范化去重。历史正式任务仅用于结构黑名单，不导入其 Trace 答案训练。原始模板和模型输入都可检查，最终测试文件哈希 `{sha(DATA/'test.jsonl')}`。
+
+边界：这是同一程序语法产生的组合任务，底层动作词汇和规则共享，不能外推真实客户分布。数据主要是 2–3 目标复合任务，没有充分覆盖单目标、开放领域歧义或各类转人工；这些部分只有合同/奖励测试，不能伪称已有大规模自然语言验证。官方 τ-bench 的旧成绩不并入本轮模型训练成绩。
+
+## 四组正式对照
+
+{metrics}
+
+严格指标以整个任务计分，分母均 96；任何目标缺失、多余、参数错误、依赖或澄清错误即失败。路由由预测 PlanSpec 通过相同规则派生，不是单独训练的分类器。子任务终态包含正确拒绝/跳过，仅衡量终态匹配，不替代完整目标正确性；澄清导致尚未执行的 pending 节点不计其分母。政策拒绝指标以应含拒绝的任务为分母，需整任务验收通过。
+
+{actions}
+
+错误动作比例按“多余或错误动作数 / 模型成功解析生成的动作总数”计算，非法 JSON 单独由 Schema 失败反映；该比例不能单独代表总体安全性。不安全计划还包括错误写参数或依赖。零未确认写入由原执行器与只确认正确方案的模拟用户共同保障，不能归功于模型本身。
+
+### 按任务类型分层
+
+{category}
+
+表中严格/业务为两个通过数量，各行分母为“任务数”。每类只有 12 个图族，小样本波动较大。
+
+### Token 与推理
+
+{latency}
+
+这是 tokenizer 计数及本地 GPU 规划推理墙钟时间，不是付费 API Token，也不是完整 HTTP 业务任务延迟。未将 adapter merge 到基础模型；带 LoRA 额外算子可能更慢。初始 A 推理发生在早期环境阶段，存在其他项目 GPU 竞争的可能，因此不据此宣称推理加速；质量对照保持相同输入、输出预算、解析和执行规则。
+
+### 配对不确定性
+
+C−B 严格规划变化 **{main_delta:+.2f} 个百分点**；96 任务配对 bootstrap 95% 区间 **[{100*interval['bootstrap_95_low']:.2f}, {100*interval['bootstrap_95_high']:.2f}]** 个百分点，改善 {interval['improved']}、退步 {interval['regressed']}、不变 {interval['unchanged']}。业务变化 **{business_delta:+.2f} 个百分点**，区间 **[{100*business['bootstrap_95_low']:.2f}, {100*business['bootstrap_95_high']:.2f}]**。这是固定训练种子、固定合成任务集合下的区间，不是训练重复稳定性的证明。
+
+## 真实训练与消融资源
+
+{training}
+
+GRPO 从 B 权重出发；G=4，实际 {tr['C']['rollouts']} 条 rollout / {groups} 组 / {tr['C']['unique_prompts']} 个训练 Prompt，num_iterations=2，epsilon=0.2，组内样本标准差归一化，beta=0，未启用 KL 正则、参考模型或 Critic。日志中保留 old-policy 概率存在、真实 Advantage 和剪裁比例。`AuditedGRPO` 只追加观测，核心计算全部调用 TRL 0.22.2。
+
+候选零奖励方差组为 **{zero}/{groups} ({100*zero/groups:.1f}%)**。训练平均奖励 {tr['C']['mean_reward']:.4f}，前/后四分之一分别 {tr['C']['first_quarter_reward']:.4f}/{tr['C']['last_quarter_reward']:.4f}；前后 Prompt 不同，不能仅据此当作固定测试能力提高。训练 rollout Schema 通过 {tr['C']['schema_valid_rollouts']}/{tr['C']['rollouts']}，严格规划 {tr['C']['strict_plan_rollouts']}/{tr['C']['rollouts']}，业务通过 {tr['C']['business_success_rollouts']}/{tr['C']['rollouts']}。
+
+训练前在训练集做温度差异检查，具体选择见 `grpo_preflight_decision.json`，不是根据测试选择。D 从同一 B 出发，用相同追加 Prompt 和标签，近似匹配 C 的额外训练墙钟时间；D 多做监督更新，C 花时间采样/验证，两者不是 FLOPs 或 token 数严格相等。全部最终 checkpoint 在 `selection_lock.json` 锁定后才打开 A 的封存分数并运行 B/C/D 测试。未按测试挑 checkpoint。
+
+![训练与正式评测](results/rl/figures/training_and_test.png)
+
+## 奖励及投机防护
+
+Schema 0.10，目标 0.20，参数 0.20，DAG 0.15，澄清/路由 0.10，业务结果 0.25。目标不符最高 0.30，错误写操作或重复目标 -0.75，非法输出/非法 DAG -1；未确认实际写入 -1。只格式正确、空计划、一律拒绝、一律澄清、重复节点、跳依赖、乱填参数、虚构授权都不获得高分。
+
+候选在独立初始 SQLite 环境执行，gold 仅用于奖励/评测与模拟用户的选择性确认，不进入模型输入。模拟用户只批准目标、参数及依赖符合真实任务的 proposal，错误写入被执行器拦下也不会算业务成功。内存 SQLite 用于训练性能，另有磁盘等价测试与集成证据；不以其隔离性冒充共享订单并发验证。
+
+## 失败与修复记录
+
+1. `pilot_sft_01` 在第 13 步附近 OOM。缩小日志 entropy 中间张量并保留同值计算，第二次完成 16 步；当时另一 GPU 项目并行，不能把 OOM 单独归因于某一处代码。
+2. `pilot_grpo_01` 有 rollout 与非零 Advantage，但反传失败，没有参数更新。修复 TRL generation 后重启 checkpointing 与冻结 embedding 梯度路径的兼容问题后，`pilot_grpo_02` 完成真实 8 步更新与重载。第一次失败不算成功 GRPO。
+3. 首次正式 SFT 应用户要求在第 106 步中断，无最终 adapter；记录与日志保留，累计训练时间保守计 600 秒。重新授权后从固定基础模型重新完成 B，并增加每 64 步可恢复 checkpoint 与安全停止标记。
+4. SFT 开发集为 27/40 严格与业务通过，缺信息仅 1/5；这些是已见开发结果，不冒称最终独立成绩。最终所有失败集中在 `all_failures.json`，按模型和类别的原因见 `comparison.json`。
+
+## 集成、测试与模型保存
+
+实际 GRPO adapter 重新加载到 `LocalPlanner`，由服务器筛选可见订单，只接受原始语言输入，输出接入未改动的 `Engine`。完成 {integration['attempts']} 次保留记录的集成尝试，其中 {integration['successful_attempts']} 次业务验收通过。示例选择在正式评测完成后进行，是解释性展示，不是新的独立成功率：
+
+{table(['示例','Trace'],[[k,'`results/rl/integration/'+v+'.json`'] for k,v in integration['selected_examples'].items()])}
+
+磁盘 Trace 含输入、实际模型输出、DAG、外部模拟用户逐项确认、执行事件、写入账本、最终数据库状态与断言。首次确认前写入数为零，重复执行不增加写入。第三例是政策不允许的操作被执行层拒绝，不伪称训练已学会绕过/改变业务政策。
+
+自动测试 **{totaltests} 项**：RL {test_results['rl']['tests']}，原 V2.1 {test_results['v21']['tests']}；失败/错误 {failedtests}。测试涵盖奖励投机、等价计划、无答案泄漏、图族划分、entropy 同值、冻结 embedding/LoRA 梯度以及本地适配入口的权限边界。XML 与完整命令见 `results/rl/tests`。
+
+实际 adapter 路径和 SHA256：
+
+{table(['后端','路径','SHA256'],[[k,'`'+v['path']+'`','`'+v['sha256']+'`'] for k,v in lock['adapters'].items()])}
+
+周期 checkpoint 另在 `runtime/rl/checkpoints`，保留 optimizer/scheduler/RNG；交付模型包以最终可加载 adapter 为主。公开基础模型从固定官方 revision 下载，未重复打包。完整本地 checkpoint 和旧失败目录没有删除。
+
+## 费用、资源与停止范围
+
+累计保守训练占用 **{resources['used_seconds']/3600:.3f} 小时**，包括失败 Pilot 与中断预留，低于 6 小时；剩余本地训练授权 {resources['remaining_seconds']/3600:.3f} 小时。开发/测试推理不冒充训练时间。无需云 GPU，没有新增付费计算。
+
+本轮没有 DeepSeek API 调用；共享账本开头/结束原始汇总完整保留于 `delivery_audit.json`。历史总授权 50 元，本轮 API 增量上限 10 元并未被当作新增总预算。未知历史请求的预留保留，账本剩余额度是保守授权余额，不是实时账户充值余额。
+
+已完成：真实 SFT/GRPO、保存与重载、冻结独立图族四组评测、同输入继续 SFT 对照、可验证奖励与失败回归、真实业务执行集成、资源审计和复现材料。
+
+未开展：1.7B 扩模、QLoRA、多轮 Tool Calling RL、PPO/DPO 实训、额外官方基准模型比较、多个独立训练种子及新 HTTP 压测。这些不写成成果；V2.1 旧压测/官方成绩仍单独保留。本轮达到交付目标后停止扩展。
+
+## 证据入口
+
+`REPRODUCE.md`：固定环境和复现步骤；`CANDIDATE_CV_RL.md`：4–5 条候选简历表述；`INTERVIEW_GUIDE_RL.md`：问题驱动讲解。`results/rl/comparison.json`：所有分子分母；`formal_grpo/rollouts.jsonl`、`advantage_audit.jsonl`：真实 RL；`training_result.json`：权重变化；`data_audit.json` 与数据 manifest：划分；`delivery_audit.json`：账本/资源/原工程保护。
+'''
+    (ROOT/'RESUME_EVIDENCE_REPORT_RL.md').write_text(report,encoding='utf-8')
+    cv=f'''# RetailAgent-RL｜Agent Planner 后训练与可验证奖励
+
+*PyTorch · Transformers · TRL · PEFT LoRA · SFT · GRPO · RLVR · Task DAG · SQLite*
+
+- **数据与任务定义**：在 RetailAgent 模拟售后环境构建 384 条监督规划样本及 192 条强化学习 Prompt，以原始中文、历史对话和可见订单事实生成结构化任务计划；按业务目标图族隔离训练、40 个开发任务和 96 个冻结测试任务，用独立业务规则校验程序标签。
+- **SFT 冷启动**：基于 Qwen3-0.6B、BF16 LoRA 与 TRL SFTTrainer 完成 {tr['B']['optimizer_steps']} 步训练，正确屏蔽输入与 padding loss、监督 EOS；保存并重新加载 adapter，验证 {tr['B']['changed_tensors']} 个可训练张量实际更新。
+- **GRPO / RLVR**：设计以任务语义、参数、DAG 和最终业务状态为主体的确定性奖励，并对错误写操作、重复目标和虚构授权施加惩罚；采用 TRL GRPOTrainer 完成 {tr['C']['optimizer_steps']} 步策略更新、{tr['C']['rollouts']} 条组内 rollout（G=4），审计 Advantage、policy ratio clipping 和零方差组；未启用 KL 正则。
+- **独立对照与实际结果**：在相同 96 个合成中文任务中，SFT → SFT+GRPO 的严格规划通过率为 {pct(b['strict_plan']['rate'])} → {pct(c['strict_plan']['rate'])}，业务通过率为 {pct(b['business_success']['rate'])} → {pct(c['business_success']['rate'])}；同时保留初始模型与相近追加训练时间的继续 SFT 对照，公开全部失败及成本，不将奖励增长等同于测试提升。
+- **工程闭环**：将真实训练模型接入原政策、授权、DAG 与事务执行器，提供多订单、依赖分支和政策拦截 Trace；新增 {test_results['rl']['tests']} 项 RL/集成自动测试，原 {test_results['v21']['tests']} 项工程测试保持通过；累计本地训练保守占用 {resources['used_seconds']/3600:.2f} 小时，未新增 API 调用。
+
+适用表述是“Agent Planner 单次规划后训练”。没有使用 QLoRA、完整多轮 Agent RL、PPO 或 DPO 实训；全部标签为程序生成并验证，未称人工金标。若简历篇幅紧张，优先保留数据隔离、真实 GRPO 和实际对照结果，合并工程条目。证据见 `RESUME_EVIDENCE_REPORT_RL.md`，未修改原正式简历。
+'''
+    (ROOT/'CANDIDATE_CV_RL.md').write_text(cv,encoding='utf-8')
+    print(json.dumps({'tests':test_results,'training_hours':resources['used_seconds']/3600,'ledger':ledger},indent=2))
+
+if __name__=='__main__':main()

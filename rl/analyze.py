@@ -67,6 +67,9 @@ def main():
         metrics['subtask_status_match']={'numerator':matched,'denominator':subtasks,
             'definition':'Matching action-node terminal states, including valid refusal/skipping; clarification-only pending nodes excluded. Not a substitute for full task correctness.'}
         metrics['actual_business_writes']=sum(r.get('execution',{}).get('writes',0) for r in rows)
+        for label,wanted in [('tasks_requiring_writes',True),('tasks_requiring_no_writes',False)]:
+            subset=[r for r in rows if bool(case_map[r['case_id']]['expected']['writes'])==wanted]
+            metrics[label]={'numerator':sum(r['business_success'] for r in subset),'denominator':len(subset)}
     failures=[{'arm':a,**r} for a,rows in all_rows.items() for r in rows if not r['strict_plan'] or not r['business_success']]
     dump(RESULTS/'comparison.json',summary);dump(RESULTS/'all_failures.json',failures)
     print(json.dumps({a:v['overall'] for a,v in summary['arms'].items()},indent=2))
