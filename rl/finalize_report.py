@@ -51,6 +51,8 @@ def main():
     metrics=table(['指标','A 初始模型','B SFT','C SFT+GRPO','D 继续 SFT'],[[label,*[rate(o[a][key]) for a in arms]] for label,key in primary])
     actions=table(['指标',*list(arms)],[[label,*[str(o[a][key]) for a in arms]] for label,key in
         [('多余/错误动作数','incorrect_actions'),('生成动作总数','goals_predicted'),('不安全计划动作数','unsafe_plan_actions'),('实际业务写入数','actual_business_writes'),('未确认的实际写入数','unauthorized_writes')]])
+    actions+='\n\n'+table(['提取指标',*list(arms)],[[label,*[rate({'numerator':o[a][num],'denominator':o[a][den]}) for a in arms]] for label,num,den in
+        [('目标微平均召回','goal_matches','goals_expected'),('目标微平均精确率','goal_matches','goals_predicted'),('错误/多余动作比例','incorrect_actions','goals_predicted')]])
     latency=table(['组','总输入 Token','总输出 Token','平均生成 Token','平均本地生成秒'],[
         [a,o[a]['input_tokens'],o[a]['output_tokens'],f"{o[a]['mean_output_tokens']:.2f}",f"{o[a]['mean_generation_latency_s']:.3f}"] for a in arms])
     category=table(['类别','任务数','A 严格/业务','B 严格/业务','C 严格/业务','D 严格/业务'],[
@@ -146,6 +148,7 @@ Schema 0.10，目标 0.20，参数 0.20，DAG 0.15，澄清/路由 0.10，业务
 2. `pilot_grpo_01` 有 rollout 与非零 Advantage，但反传失败，没有参数更新。修复 TRL generation 后重启 checkpointing 与冻结 embedding 梯度路径的兼容问题后，`pilot_grpo_02` 完成真实 8 步更新与重载。第一次失败不算成功 GRPO。
 3. 首次正式 SFT 应用户要求在第 106 步中断，无最终 adapter；记录与日志保留，累计训练时间保守计 600 秒。重新授权后从固定基础模型重新完成 B，并增加每 64 步可恢复 checkpoint 与安全停止标记。
 4. SFT 开发集为 27/40 严格与业务通过，缺信息仅 1/5；这些是已见开发结果，不冒称最终独立成绩。最终所有失败集中在 `all_failures.json`，按模型和类别的原因见 `comparison.json`。
+5. 训练候选如 `grpo_language_0022` 把顶层 `missing_fields/escalation` 对象错误地放进 goals 列表，同组多个不同或相同的非法候选都得 -1，因而没有组内区分信号。提高温度不能自动解决奖励稀疏与过于确定的错误；本轮记录这一局限，没有继续无限加步数或按测试改奖励。
 
 ## 集成、测试与模型保存
 
@@ -191,6 +194,24 @@ Schema 0.10，目标 0.20，参数 0.20，DAG 0.15，澄清/路由 0.10，业务
 适用表述是“Agent Planner 单次规划后训练”。没有使用 QLoRA、完整多轮 Agent RL、PPO 或 DPO 实训；全部标签为程序生成并验证，未称人工金标。若简历篇幅紧张，优先保留数据隔离、真实 GRPO 和实际对照结果，合并工程条目。证据见 `RESUME_EVIDENCE_REPORT_RL.md`，未修改原正式简历。
 '''
     (ROOT/'CANDIDATE_CV_RL.md').write_text(cv,encoding='utf-8')
+    guide=ROOT/'INTERVIEW_GUIDE_RL.md'
+    existing=guide.read_text(encoding='utf-8').split('<!-- BEGIN RL RESULTS -->')[0].rstrip()
+    addition=f'''\n\n<!-- BEGIN RL RESULTS -->
+**22. 这次实测能说明什么，不能说明什么？【实测结果】**
+
+在 96 个冻结的合成中文目标图任务中，SFT 的严格规划通过 {b['strict_plan']['numerator']}/96，GRPO 后 {c['strict_plan']['numerator']}/96；业务验收分别为 {b['business_success']['numerator']}/96 和 {c['business_success']['numerator']}/96。{interpretation}
+
+GRPO 确实进行了 {tr['C']['optimizer_steps']} 步更新、{tr['C']['rollouts']} 条 rollout，{tr['C']['changed_tensors']} 个 LoRA 张量发生变化；但 {zero}/{groups} 组奖励方差为零，说明大量采样没有候选间区分信号。可以说“完成了可验证奖励的真实后训练闭环，并测出了实际权衡”，不能把实现算法、训练奖励和独立测试提升当成同一件事。
+
+这只有一个训练种子，任务来自程序组合，安全写入还依赖执行器与正确的外部确认。面试时主动说明这些边界，比省略负面结果更能说明你理解实验。完整分层分数、配对区间与失败在 `RESUME_EVIDENCE_REPORT_RL.md` 和 `results/rl/comparison.json`。
+
+**23. 为什么 GRPO 日志里 loss 接近 0，模型仍可能更新？【实现＋实测】**
+
+刚用一组新样本更新时，新旧策略概率接近，组内 Advantage 的均值又接近 0，因此加总的标量 loss 可以接近 0。但每个候选的概率对参数的梯度不同，正负 Advantage 加权后的梯度不一定抵消。正式训练第 21 步记录的 loss 四舍五入为 0，梯度范数约 0.559；下一步出现了非零剪裁比例。
+
+所以不能仅凭 loss 的正负或接近零判断训练有无发生。应结合非零 Advantage、梯度范数、optimizer step、参数差和保存后重载验证。若整组奖励都相同，则确实没有这组奖励带来的区分信号；这是另一种情况。
+'''
+    guide.write_text(existing+addition,encoding='utf-8')
     print(json.dumps({'tests':test_results,'training_hours':resources['used_seconds']/3600,'ledger':ledger},indent=2))
 
 if __name__=='__main__':main()
