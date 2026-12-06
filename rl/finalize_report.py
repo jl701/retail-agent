@@ -142,6 +142,8 @@ GRPO 从 B 权重出发；G=4，实际 {tr['C']['rollouts']} 条 rollout / {grou
 
 GRPO 原始 Trainer 日志的 `total_flos=0.0` 是未提供有效 FLOPs 统计，不能解释为没有计算，也不能据此声称 FLOPs 匹配。实际参数变化、梯度、时间和生成数量均有独立记录。
 
+继续 SFT 按墙钟时间提前结束后，Transformers Trainer 的原始速度字段仍按计划 `max_steps` 计算。D 实际为 {tr['D']['optimizer_steps']} 步 / {tr['D']['training_elapsed_s']:.2f} 秒，即 {tr['D']['actual_steps_per_second']:.3f} 步/秒；不使用原日志中过高的计划吞吐量。停止边界和保存权重的少量开销均保留在实测时间内。
+
 ![训练与正式评测](results/rl/figures/training_and_test.png)
 
 ## 奖励及投机防护
