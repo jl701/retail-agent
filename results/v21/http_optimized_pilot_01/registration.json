@@ -1,0 +1,19 @@
+{
+  "code_commit": "fe6dbf965433a8b15c2baafe079c6009fe5a5b2d",
+  "model": "deepseek-flash",
+  "concurrency": [
+    1,
+    4,
+    8
+  ],
+  "tasks_per_level": 9,
+  "transport": "real loopback TCP HTTP via uvicorn, official DeepSeek",
+  "workload_mix": "equal direct query / conditional model / two-turn confirmed cancellation model",
+  "input": "structured goals, not a natural-language accuracy test",
+  "provider_slots": 2,
+  "workers": 4,
+  "queue_capacity": 32,
+  "poll_s": 0.2,
+  "sqlite": "one shared database across every session",
+  "database_timing": "BEGIN IMMEDIATE execution includes acquisition wait and statement overhead, not pure lock wait. Other SQL/transaction exit measured separately; tools/context include nested DB time. Do not sum overlapping stages."
+}

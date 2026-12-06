@@ -30,7 +30,7 @@ def summarize(rows):
     return result
 
 async def run_one(task,variant,transport,out,strategy=None):
-    rid=out.name+'_'+variant+'_'+task['id'];dbpath=ROOT/'runtime'/'v21'/out.name/(variant+'_'+task['id']+'.db')
+    rid='v21_'+out.name+'_'+variant+'_'+task['id'];dbpath=ROOT/'runtime'/'v21'/out.name/(variant+'_'+task['id']+'.db')
     if dbpath.exists():raise RuntimeError('Refusing to reuse experiment database')
     store=BusinessStore(dbpath);store.seed_orders(task['orders']);plan_ids=[];turns=[];started=time.perf_counter();error=None
     request=Request.model_validate(task['request']);engine=None;stale_rejected=True

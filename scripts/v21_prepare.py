@@ -2,6 +2,7 @@
 from pathlib import Path
 import json,hashlib
 ROOT=Path(__file__).resolve().parents[1]
+if (ROOT/'data/v21/manifest.json').exists():raise SystemExit('One-time registration already exists; do not rewrite harnesses or frozen data')
 
 source=(ROOT/'scripts/v2_evaluate.py').read_text(encoding='utf-8')
 source=source.replace("ROOT/'runtime'/'v2'", "ROOT/'runtime'/'v21'").replace("ROOT/'results'/'v2'", "ROOT/'results'/'v21'")

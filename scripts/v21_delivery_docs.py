@@ -33,6 +33,9 @@ def main():
     guide='# RetailAgent V2.1 面试指南\n\n以实际代码和原始证据为准。下文 paths 未写前缀的结果均位于 results/v21/，Python短文件名位于 retail_agent/v2/；V1/V2旧指南保留在 docs/v1/、docs/v2_release/。\n\n'
     for i,(q,a,p) in enumerate(entries,1):guide+=f'## {i}. {q}\n\n{a}\n\n代码与证据：`{p}`。\n\n'
     guide+='## 个人贡献的准确边界\n\n本项目在既有V1代码上增量完成任务Schema与DAG、混合路由、预算上下文、异步会话队列、服务及评测管线；集成Qwen-Agent和DeepSeek，未声称自研模型或框架。代码与文档由AI编程辅助完成，面试应以自己能够复现、解释和排查的具体模块为贡献依据。既有组件、官方环境和本轮修改分别列出，不把第三方实现写为个人原创。\n'
+    guide=guide.replace('http_main_01','http_optimized_01').replace('official_tau_01','official_tau_02').replace('results/v21/main_01/summary.json','results/v21/main_01_accounting_corrected/summary.json')
+    guide+='\n官方 official_tau_01 因24,000输入上限中止，official_tau_02才用96,000上限及同步费用预留完整重跑；仍是同两题。HTTP原批与鉴权I/O线程化后的批次分开报告，最终71项测试全部通过。不能把不同提交的结果拼成一个实验。\n'
+    guide+='\n主批次初始账本统计曾因跨版本同名run_id混入25个旧请求，最终按Trace的唯一request_id与注册账本区间交叉核对为385个新请求。最终调用数A/B/C/D为199/0/113/73，原文件和纠错派生文件并存。这是费用归因修正，不是重新跑模型或改任务评分。\n'
     (ROOT/'INTERVIEW_GUIDE.md').write_text(guide,encoding='utf-8')
     architecture='''# V2.1 架构与增量贡献
 
@@ -68,7 +71,7 @@ flowchart TD
 
 ## 运行
 
-Python 3.11，安装现有 requirements.txt。DeepSeek凭据通过DEEPSEEK_API_KEY（或已有INTERVIEW_API_KEY）环境变量提供，禁止写入源码或Trace。继续使用发布包里的 runtime/usage.db，不得为继续调用重置账本。累计授权50元，所有未知请求费用继续预留。
+Python 3.11，按 pyproject.toml 安装项目及 v2、dev 可选依赖（例如 python -m pip install -e ".[v2,dev]"）；requirements-live.lock 保存本地依赖快照。DeepSeek凭据通过DEEPSEEK_API_KEY（或已有INTERVIEW_API_KEY）环境变量提供，禁止写入源码或Trace。继续使用发布包里的 runtime/usage.db，不得为继续调用重置账本。累计授权50元，所有未知请求费用继续预留。
 
 ```powershell
 .venv/Scripts/python.exe -m pytest -q
@@ -103,6 +106,7 @@ Python 3.11，安装现有 requirements.txt。DeepSeek凭据通过DEEPSEEK_API_K
 
 本轮不新增Multi-Agent、MCP、训练或分布式基础设施。详细已完成、未完成及受阻清单见证据报告。
 '''
+    readme=readme.replace('official_tau_01','official_tau_02').replace('results/v21/tests/final.xml','results/v21/tests/service_optimization.xml')
     (ROOT/'README.md').write_text(readme,encoding='utf-8')
 
 if __name__=='__main__':main()

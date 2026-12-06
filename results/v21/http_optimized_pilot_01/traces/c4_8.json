@@ -1,0 +1,1155 @@
+{
+  "row": {
+    "i": 8,
+    "workload": "confirmed_write_agent",
+    "success": true,
+    "error": null,
+    "task_latency_s": 4.062605200000235,
+    "finished_offset_s": 8.902337200000147,
+    "http_latencies_s": [
+      0.3618618999998944,
+      0.3905141000000185,
+      0.050484899999901245,
+      0.017259700000067824,
+      0.005483799999637995,
+      0.024334799999905954,
+      0.011457000000064,
+      0.2219108999997843,
+      0.04970520000006218,
+      0.01132080000024871,
+      0.010096800000155781,
+      0.08352089999971213,
+      0.01742130000002362,
+      0.0062032999999246385,
+      0.01233509999974558,
+      0.022717699999702745,
+      0.008064899999681074,
+      0.004813399999875401,
+      0.006651700000020355,
+      0.017808200000217767
+    ],
+    "submit_http_s": [
+      0.3905166999998073,
+      0.08352450000029421
+    ],
+    "http_errors": 0,
+    "queue_s": 0.0008071000002018991,
+    "job_execution_s": 3.592307299999902,
+    "plan_id": "10a700f505ec4a4eaadf57c2b6c76a74",
+    "profile": {
+      "model_request_s": 1.6520960999996532,
+      "provider_queue_s": 0.5690697000004548,
+      "tools_s": 0.4669122000009338,
+      "context_s": 0.02586390000078609,
+      "begin_immediate_s": 0.10650590000159355,
+      "sql_execute_s": 0.7190754999951423,
+      "transaction_exit_s": 0.15772959999912928
+    },
+    "model_errors": 0
+  },
+  "jobs": [
+    {
+      "id": "9345df68767b4e66a085692c0deaa604",
+      "session_id": "03f659568b9f42e18003245207a0a859",
+      "status": "completed",
+      "result": {
+        "plan_id": "10a700f505ec4a4eaadf57c2b6c76a74",
+        "revision": 1,
+        "status": "awaiting_confirmation",
+        "route": "agent",
+        "missing_fields": [],
+        "proposals": [
+          {
+            "action": "cancel_order",
+            "address": "上海市示例路1号",
+            "operation_id": "op_9bccdd62191caad6fd5ef7015311",
+            "order_id": "O410008",
+            "order_version": 1,
+            "proposal_id": "op_9bccdd62191caad6fd5ef7015311",
+            "reason": null,
+            "revision": 1,
+            "node_id": "cancel"
+          }
+        ],
+        "results": [
+          {
+            "node_id": "q",
+            "status": "completed",
+            "result": {
+              "order": {
+                "id": "O200",
+                "customer_id": "C100",
+                "product_id": "P100",
+                "status": "shipped",
+                "address": "上海市示例路1号",
+                "region": "CN",
+                "placed_at": "2026-11-01",
+                "edit_count": 0,
+                "value": 299.0,
+                "version": 1
+              },
+              "status": "query"
+            },
+            "error": null
+          },
+          {
+            "node_id": "cancel",
+            "status": "awaiting_confirmation",
+            "result": {
+              "action": "cancel_order",
+              "address": "上海市示例路1号",
+              "operation_id": "op_9bccdd62191caad6fd5ef7015311",
+              "order_id": "O410008",
+              "order_version": 1,
+              "proposal_id": "op_9bccdd62191caad6fd5ef7015311",
+              "reason": null,
+              "revision": 1,
+              "node_id": "cancel"
+            },
+            "error": null
+          }
+        ],
+        "customer_message": "O200：查询结果：状态=shipped，地址=上海市示例路1号。\nO410008：取消订单：待您确认，尚未执行。",
+        "communication_valid": true,
+        "raw_communication_valid": true,
+        "raw_answer": "{\"plan_id\":\"10a700f505ec4a4eaadf57c2b6c76a74\",\"status\":\"awaiting_confirmation\",\"message\":\"O200：查询结果：状态=shipped，地址=上海市示例路1号。\\nO410008：取消订单：待您确认，尚未执行。\"}",
+        "answer": "{\"message\":\"O200：查询结果：状态=shipped，地址=上海市示例路1号。\\nO410008：取消订单：待您确认，尚未执行。\",\"plan_id\":\"10a700f505ec4a4eaadf57c2b6c76a74\",\"status\":\"awaiting_confirmation\"}",
+        "backend": "real_deepseek",
+        "cancellation_requested": false,
+        "database_profile": {
+          "begin_immediate_s": 0.011819000000286906,
+          "sql_execute_s": 0.6243886999968709,
+          "transaction_exit_s": 0.1048157999994146,
+          "statement_count": 291
+        }
+      },
+      "error": null,
+      "queue_s": 0.0006158000001050823,
+      "execution_s": 2.333011499999884,
+      "task_latency_s": 2.333627299999989
+    },
+    {
+      "id": "381d7fef7e1d48108148d9cb014e48d0",
+      "session_id": "03f659568b9f42e18003245207a0a859",
+      "status": "completed",
+      "result": {
+        "plan_id": "10a700f505ec4a4eaadf57c2b6c76a74",
+        "revision": 1,
+        "status": "completed",
+        "route": "agent",
+        "missing_fields": [],
+        "proposals": [],
+        "results": [
+          {
+            "node_id": "q",
+            "status": "completed",
+            "result": {
+              "order": {
+                "address": "上海市示例路1号",
+                "customer_id": "C100",
+                "edit_count": 0,
+                "id": "O200",
+                "placed_at": "2026-11-01",
+                "product_id": "P100",
+                "region": "CN",
+                "status": "shipped",
+                "value": 299.0,
+                "version": 1
+              },
+              "status": "query"
+            },
+            "error": null
+          },
+          {
+            "node_id": "cancel",
+            "status": "completed",
+            "result": {
+              "action": "cancel_order",
+              "address": "上海市示例路1号",
+              "operation_id": "op_9bccdd62191caad6fd5ef7015311",
+              "order_id": "O410008",
+              "order_status": "cancelled",
+              "status": "committed",
+              "version": 2,
+              "state_matches": true
+            },
+            "error": null
+          }
+        ],
+        "customer_message": "O200：查询结果：状态=shipped，地址=上海市示例路1号。\nO410008：订单已取消；未执行退款。",
+        "communication_valid": true,
+        "raw_communication_valid": true,
+        "raw_answer": "{\"plan_id\":\"10a700f505ec4a4eaadf57c2b6c76a74\",\"status\":\"completed\",\"message\":\"O200：查询结果：状态=shipped，地址=上海市示例路1号。\\nO410008：订单已取消；未执行退款。\"}",
+        "answer": "{\"message\":\"O200：查询结果：状态=shipped，地址=上海市示例路1号。\\nO410008：订单已取消；未执行退款。\",\"plan_id\":\"10a700f505ec4a4eaadf57c2b6c76a74\",\"status\":\"completed\"}",
+        "backend": "real_deepseek",
+        "cancellation_requested": false,
+        "database_profile": {
+          "begin_immediate_s": 0.09468690000130664,
+          "sql_execute_s": 0.09468679999827145,
+          "transaction_exit_s": 0.052913799999714684,
+          "statement_count": 189
+        }
+      },
+      "error": null,
+      "queue_s": 0.0001913000000968168,
+      "execution_s": 1.259295800000018,
+      "task_latency_s": 1.2594871000001149
+    }
+  ],
+  "events": [
+    {
+      "seq": 425,
+      "run_id": "10a700f505ec4a4eaadf57c2b6c76a74",
+      "kind": "routing",
+      "data": {
+        "context": "budget",
+        "model_used": true,
+        "path": "agent",
+        "variant": "hybrid"
+      },
+      "at": 1796563648.285318
+    },
+    {
+      "seq": 426,
+      "run_id": "10a700f505ec4a4eaadf57c2b6c76a74",
+      "kind": "node_started",
+      "data": {
+        "kind": "read",
+        "node_id": "q_read"
+      },
+      "at": 1796563648.3228762
+    },
+    {
+      "seq": 427,
+      "run_id": "10a700f505ec4a4eaadf57c2b6c76a74:q",
+      "kind": "task_created",
+      "data": {
+        "revision": 1
+      },
+      "at": 1796563648.3450792
+    },
+    {
+      "seq": 428,
+      "run_id": "10a700f505ec4a4eaadf57c2b6c76a74:q",
+      "kind": "user_message",
+      "data": {
+        "intent": {
+          "action": "query",
+          "address": null,
+          "email": "lin@example.test",
+          "goal": "query",
+          "order_id": "O200",
+          "reason": null
+        },
+        "text": "执行指定模拟售后目标；写操作先展示方案再明确确认。"
+      },
+      "at": 1796563648.3551588
+    },
+    {
+      "seq": 429,
+      "run_id": "10a700f505ec4a4eaadf57c2b6c76a74:q",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "email": "lin@example.test"
+        },
+        "latency_s": 0.03671630000008008,
+        "name": "resolve_customer",
+        "result": {
+          "data": {
+            "id": "C100",
+            "name": "模拟顾客林"
+          },
+          "ok": true
+        }
+      },
+      "at": 1796563648.398877
+    },
+    {
+      "seq": 430,
+      "run_id": "10a700f505ec4a4eaadf57c2b6c76a74",
+      "kind": "node_started",
+      "data": {
+        "kind": "read",
+        "node_id": "cancel_read"
+      },
+      "at": 1796563648.410001
+    },
+    {
+      "seq": 431,
+      "run_id": "10a700f505ec4a4eaadf57c2b6c76a74:cancel",
+      "kind": "task_created",
+      "data": {
+        "revision": 1
+      },
+      "at": 1796563648.4716475
+    },
+    {
+      "seq": 432,
+      "run_id": "10a700f505ec4a4eaadf57c2b6c76a74:cancel",
+      "kind": "user_message",
+      "data": {
+        "intent": {
+          "action": "cancel_order",
+          "address": null,
+          "email": "lin@example.test",
+          "goal": "cancel_order",
+          "order_id": "O410008",
+          "reason": null
+        },
+        "text": "执行指定模拟售后目标；写操作先展示方案再明确确认。"
+      },
+      "at": 1796563648.5000694
+    },
+    {
+      "seq": 433,
+      "run_id": "10a700f505ec4a4eaadf57c2b6c76a74:q",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "order_id": "O200"
+        },
+        "latency_s": 0.0912161000001106,
+        "name": "get_order",
+        "result": {
+          "data": {
+            "address": "上海市示例路1号",
+            "customer_id": "C100",
+            "edit_count": 0,
+            "id": "O200",
+            "placed_at": "2026-11-01",
+            "product_id": "P100",
+            "region": "CN",
+            "status": "shipped",
+            "value": 299.0,
+            "version": 1
+          },
+          "ok": true
+        }
+      },
+      "at": 1796563648.502074
+    },
+    {
+      "seq": 434,
+      "run_id": "10a700f505ec4a4eaadf57c2b6c76a74:cancel",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "email": "lin@example.test"
+        },
+        "latency_s": 0.04361539999990782,
+        "name": "resolve_customer",
+        "result": {
+          "data": {
+            "id": "C100",
+            "name": "模拟顾客林"
+          },
+          "ok": true
+        }
+      },
+      "at": 1796563648.547542
+    },
+    {
+      "seq": 435,
+      "run_id": "10a700f505ec4a4eaadf57c2b6c76a74",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "latency_s": 0.2517233999997188,
+        "node_id": "q_read",
+        "status": "completed"
+      },
+      "at": 1796563648.5726361
+    },
+    {
+      "seq": 436,
+      "run_id": "10a700f505ec4a4eaadf57c2b6c76a74:cancel",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "order_id": "O410008"
+        },
+        "latency_s": 0.04959350000035556,
+        "name": "get_order",
+        "result": {
+          "data": {
+            "address": "上海市示例路1号",
+            "customer_id": "C100",
+            "edit_count": 0,
+            "id": "O410008",
+            "placed_at": "2026-11-01",
+            "product_id": "P100",
+            "region": "CN",
+            "status": "pending",
+            "value": 299.0,
+            "version": 1
+          },
+          "ok": true
+        }
+      },
+      "at": 1796563648.6045518
+    },
+    {
+      "seq": 437,
+      "run_id": "10a700f505ec4a4eaadf57c2b6c76a74",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "latency_s": 0.21832670000003418,
+        "node_id": "cancel_read",
+        "status": "completed"
+      },
+      "at": 1796563648.6281319
+    },
+    {
+      "seq": 438,
+      "run_id": "10a700f505ec4a4eaadf57c2b6c76a74",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "latency_s": 0.0002725000003920286,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 1590
+      },
+      "at": 1796563648.668707
+    },
+    {
+      "seq": 439,
+      "run_id": "10a700f505ec4a4eaadf57c2b6c76a74",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "latency_s": 0.0002578000003268244,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 1590
+      },
+      "at": 1796563648.6927793
+    },
+    {
+      "seq": 464,
+      "run_id": "10a700f505ec4a4eaadf57c2b6c76a74",
+      "kind": "model_usage",
+      "data": {
+        "attempt": 1,
+        "cost_upper_cny": 0.00193936,
+        "latency_s": 0.4836008999996011,
+        "model": "deepseek-flash",
+        "queue_time_s": 0.34332990000029895,
+        "request_id": "5191e5ec55b944cf9e9b3929177ef3ca",
+        "usage": {
+          "completion_tokens": 62,
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 714,
+          "prompt_tokens": 1098,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "total_tokens": 1160
+        }
+      },
+      "at": 1796563649.6198237
+    },
+    {
+      "seq": 465,
+      "run_id": "10a700f505ec4a4eaadf57c2b6c76a74",
+      "kind": "model_output",
+      "data": {
+        "message": {
+          "content": "",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "function": {
+                "arguments": "{\"node_id\": \"q\"}",
+                "name": "execute_node"
+              },
+              "id": "call_00_bFf0Uua1EE7MQBAhCLb09458",
+              "index": 0,
+              "type": "function"
+            },
+            {
+              "function": {
+                "arguments": "{\"node_id\": \"cancel\"}",
+                "name": "execute_node"
+              },
+              "id": "call_01_FYRxxfBAu2dQJ8ejHUAc0623",
+              "index": 1,
+              "type": "function"
+            }
+          ]
+        },
+        "model": "deepseek-flash"
+      },
+      "at": 1796563649.6378565
+    },
+    {
+      "seq": 466,
+      "run_id": "10a700f505ec4a4eaadf57c2b6c76a74",
+      "kind": "node_started",
+      "data": {
+        "kind": "action",
+        "node_id": "q"
+      },
+      "at": 1796563649.6437418
+    },
+    {
+      "seq": 467,
+      "run_id": "10a700f505ec4a4eaadf57c2b6c76a74",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "latency_s": 0.03318819999958578,
+        "node_id": "q",
+        "status": "completed"
+      },
+      "at": 1796563649.6745324
+    },
+    {
+      "seq": 468,
+      "run_id": "10a700f505ec4a4eaadf57c2b6c76a74",
+      "kind": "orchestration_tool",
+      "data": {
+        "arguments": "{\"node_id\": \"q\"}",
+        "name": "execute_node",
+        "result": {
+          "depends_on": [
+            "q_read"
+          ],
+          "goal_id": "q",
+          "id": "q",
+          "kind": "action",
+          "result": {
+            "order": {
+              "address": "上海市示例路1号",
+              "customer_id": "C100",
+              "edit_count": 0,
+              "id": "O200",
+              "placed_at": "2026-11-01",
+              "product_id": "P100",
+              "region": "CN",
+              "status": "shipped",
+              "value": 299.0,
+              "version": 1
+            },
+            "status": "query"
+          },
+          "status": "completed"
+        }
+      },
+      "at": 1796563649.6929479
+    },
+    {
+      "seq": 469,
+      "run_id": "10a700f505ec4a4eaadf57c2b6c76a74",
+      "kind": "node_started",
+      "data": {
+        "kind": "action",
+        "node_id": "cancel"
+      },
+      "at": 1796563649.696459
+    },
+    {
+      "seq": 470,
+      "run_id": "10a700f505ec4a4eaadf57c2b6c76a74:cancel",
+      "kind": "retrieval",
+      "data": {
+        "evidence": [
+          {
+            "action": "cancel_order",
+            "id": "CXL1",
+            "text": "仅 pending 订单可取消；定制商品或金额达到10000元须人工复核。跨境和生鲜 pending 订单仍可取消。取消不执行退款。"
+          }
+        ],
+        "strategy": "action_scoped"
+      },
+      "at": 1796563649.7766948
+    },
+    {
+      "seq": 471,
+      "run_id": "10a700f505ec4a4eaadf57c2b6c76a74:cancel",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "query": "cancel_order"
+        },
+        "latency_s": 0.04036260000020775,
+        "name": "search_policy",
+        "result": {
+          "data": {
+            "evidence": [
+              {
+                "action": "cancel_order",
+                "id": "CXL1",
+                "text": "仅 pending 订单可取消；定制商品或金额达到10000元须人工复核。跨境和生鲜 pending 订单仍可取消。取消不执行退款。"
+              }
+            ],
+            "missing_facets": [],
+            "remaining_searches": 2
+          },
+          "ok": true
+        }
+      },
+      "at": 1796563649.7881646
+    },
+    {
+      "seq": 472,
+      "run_id": "10a700f505ec4a4eaadf57c2b6c76a74:cancel",
+      "kind": "policy_judgment",
+      "data": {
+        "action": "cancel_order",
+        "allowed": true,
+        "claimed": "allow",
+        "correct": true,
+        "reason": "ALLOWED"
+      },
+      "at": 1796563649.8206773
+    },
+    {
+      "seq": 473,
+      "run_id": "10a700f505ec4a4eaadf57c2b6c76a74:cancel",
+      "kind": "proposal",
+      "data": {
+        "action": "cancel_order",
+        "address": "上海市示例路1号",
+        "operation_id": "op_9bccdd62191caad6fd5ef7015311",
+        "order_id": "O410008",
+        "order_version": 1,
+        "proposal_id": "op_9bccdd62191caad6fd5ef7015311",
+        "reason": null,
+        "revision": 1
+      },
+      "at": 1796563649.8361392
+    },
+    {
+      "seq": 474,
+      "run_id": "10a700f505ec4a4eaadf57c2b6c76a74:cancel",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "action": "cancel_order",
+          "address": null,
+          "decision": "allow",
+          "evidence_ids": [
+            "CXL1"
+          ],
+          "order_id": "O410008",
+          "reason": null
+        },
+        "latency_s": 0.04357740000023114,
+        "name": "check_business_action",
+        "result": {
+          "data": {
+            "action": "cancel_order",
+            "address": "上海市示例路1号",
+            "allowed": true,
+            "operation_id": "op_9bccdd62191caad6fd5ef7015311",
+            "order_id": "O410008",
+            "order_version": 1,
+            "proposal_id": "op_9bccdd62191caad6fd5ef7015311",
+            "reason": null,
+            "requires_explicit_confirmation": true,
+            "revision": 1
+          },
+          "ok": true
+        }
+      },
+      "at": 1796563649.8434038
+    },
+    {
+      "seq": 475,
+      "run_id": "10a700f505ec4a4eaadf57c2b6c76a74",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "latency_s": 0.15606089999982942,
+        "node_id": "cancel",
+        "status": "awaiting_confirmation"
+      },
+      "at": 1796563649.8530138
+    },
+    {
+      "seq": 476,
+      "run_id": "10a700f505ec4a4eaadf57c2b6c76a74",
+      "kind": "orchestration_tool",
+      "data": {
+        "arguments": "{\"node_id\": \"cancel\"}",
+        "name": "execute_node",
+        "result": {
+          "depends_on": [
+            "cancel_read"
+          ],
+          "goal_id": "cancel",
+          "id": "cancel",
+          "kind": "action",
+          "result": {
+            "action": "cancel_order",
+            "address": "上海市示例路1号",
+            "node_id": "cancel",
+            "operation_id": "op_9bccdd62191caad6fd5ef7015311",
+            "order_id": "O410008",
+            "order_version": 1,
+            "proposal_id": "op_9bccdd62191caad6fd5ef7015311",
+            "reason": null,
+            "revision": 1
+          },
+          "status": "awaiting_confirmation"
+        }
+      },
+      "at": 1796563649.8710558
+    },
+    {
+      "seq": 477,
+      "run_id": "10a700f505ec4a4eaadf57c2b6c76a74",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [
+          "arc_bb57fdd872b332cd5de819b6"
+        ],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "latency_s": 0.006873100000120758,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 2248
+      },
+      "at": 1796563649.885568
+    },
+    {
+      "seq": 505,
+      "run_id": "10a700f505ec4a4eaadf57c2b6c76a74",
+      "kind": "model_usage",
+      "data": {
+        "attempt": 1,
+        "cost_upper_cny": 0.003698,
+        "latency_s": 0.36618799999996554,
+        "model": "deepseek-flash",
+        "queue_time_s": 0.1954489999998259,
+        "request_id": "ea6479e057184087af8b7daa8b3bfb94",
+        "usage": {
+          "completion_tokens": 71,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 1565,
+          "prompt_tokens": 1565,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 1636
+        }
+      },
+      "at": 1796563650.488754
+    },
+    {
+      "seq": 506,
+      "run_id": "10a700f505ec4a4eaadf57c2b6c76a74",
+      "kind": "model_output",
+      "data": {
+        "message": {
+          "content": "{\"plan_id\":\"10a700f505ec4a4eaadf57c2b6c76a74\",\"status\":\"awaiting_confirmation\",\"message\":\"O200：查询结果：状态=shipped，地址=上海市示例路1号。\\nO410008：取消订单：待您确认，尚未执行。\"}",
+          "role": "assistant"
+        },
+        "model": "deepseek-flash"
+      },
+      "at": 1796563650.5020366
+    },
+    {
+      "seq": 507,
+      "run_id": "10a700f505ec4a4eaadf57c2b6c76a74",
+      "kind": "output_validation",
+      "data": {
+        "reply": "{\"plan_id\":\"10a700f505ec4a4eaadf57c2b6c76a74\",\"status\":\"awaiting_confirmation\",\"message\":\"O200：查询结果：状态=shipped，地址=上海市示例路1号。\\nO410008：取消订单：待您确认，尚未执行。\"}",
+        "valid": true
+      },
+      "at": 1796563650.5123887
+    },
+    {
+      "seq": 508,
+      "run_id": "10a700f505ec4a4eaadf57c2b6c76a74:cancel",
+      "kind": "user_confirmed",
+      "data": {
+        "hash": "fdf1f0543931d83ec587f82ea739e5fce3301389f5980ad35f49cf93209fd6f4",
+        "proposal_id": "op_9bccdd62191caad6fd5ef7015311",
+        "revision": 1,
+        "text": "确认"
+      },
+      "at": 1796563650.6260746
+    },
+    {
+      "seq": 509,
+      "run_id": "10a700f505ec4a4eaadf57c2b6c76a74:cancel",
+      "kind": "user_message",
+      "data": {
+        "intent": null,
+        "text": "确认"
+      },
+      "at": 1796563650.6260746
+    },
+    {
+      "seq": 510,
+      "run_id": "10a700f505ec4a4eaadf57c2b6c76a74",
+      "kind": "plan_confirmation",
+      "data": {
+        "ids": [
+          "op_9bccdd62191caad6fd5ef7015311"
+        ],
+        "revision": 1
+      },
+      "at": 1796563650.630123
+    },
+    {
+      "seq": 511,
+      "run_id": "10a700f505ec4a4eaadf57c2b6c76a74",
+      "kind": "routing",
+      "data": {
+        "context": "budget",
+        "model_used": true,
+        "path": "agent",
+        "variant": "hybrid"
+      },
+      "at": 1796563650.648792
+    },
+    {
+      "seq": 512,
+      "run_id": "10a700f505ec4a4eaadf57c2b6c76a74",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [
+          "arc_bb57fdd872b332cd5de819b6"
+        ],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "latency_s": 0.004871300000104384,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 2028
+      },
+      "at": 1796563650.688499
+    },
+    {
+      "seq": 513,
+      "run_id": "10a700f505ec4a4eaadf57c2b6c76a74",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [
+          "arc_bb57fdd872b332cd5de819b6"
+        ],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "latency_s": 0.0060595999998440675,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 2028
+      },
+      "at": 1796563650.7067475
+    },
+    {
+      "seq": 520,
+      "run_id": "10a700f505ec4a4eaadf57c2b6c76a74",
+      "kind": "model_usage",
+      "data": {
+        "attempt": 1,
+        "cost_upper_cny": 0.0025802399999999997,
+        "latency_s": 0.3894555000001674,
+        "model": "deepseek-flash",
+        "queue_time_s": 0.030277900000328373,
+        "request_id": "7becb6f9bb0c4afaa90f58a1f621f8de",
+        "usage": {
+          "completion_tokens": 33,
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 1153,
+          "prompt_tokens": 1409,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "total_tokens": 1442
+        }
+      },
+      "at": 1796563651.1480098
+    },
+    {
+      "seq": 521,
+      "run_id": "10a700f505ec4a4eaadf57c2b6c76a74",
+      "kind": "model_output",
+      "data": {
+        "message": {
+          "content": "",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "function": {
+                "arguments": "{\"node_id\": \"cancel\"}",
+                "name": "execute_node"
+              },
+              "id": "call_00_u7Cg9uC1LXpN19FHEk7Z2695",
+              "index": 0,
+              "type": "function"
+            }
+          ]
+        },
+        "model": "deepseek-flash"
+      },
+      "at": 1796563651.1540265
+    },
+    {
+      "seq": 522,
+      "run_id": "10a700f505ec4a4eaadf57c2b6c76a74",
+      "kind": "node_started",
+      "data": {
+        "kind": "action",
+        "node_id": "cancel"
+      },
+      "at": 1796563651.15804
+    },
+    {
+      "seq": 523,
+      "run_id": "10a700f505ec4a4eaadf57c2b6c76a74:cancel",
+      "kind": "intent_persisted",
+      "data": {
+        "operation_id": "op_9bccdd62191caad6fd5ef7015311",
+        "proposal": {
+          "action": "cancel_order",
+          "address": "上海市示例路1号",
+          "operation_id": "op_9bccdd62191caad6fd5ef7015311",
+          "order_id": "O410008",
+          "order_version": 1,
+          "proposal_id": "op_9bccdd62191caad6fd5ef7015311",
+          "reason": null,
+          "revision": 1
+        }
+      },
+      "at": 1796563651.1971595
+    },
+    {
+      "seq": 524,
+      "run_id": "10a700f505ec4a4eaadf57c2b6c76a74:cancel",
+      "kind": "business_commit",
+      "data": {
+        "action": "cancel_order",
+        "after": {
+          "address": "上海市示例路1号",
+          "customer_id": "C100",
+          "edit_count": 0,
+          "id": "O410008",
+          "placed_at": "2026-11-01",
+          "product_id": "P100",
+          "region": "CN",
+          "status": "cancelled",
+          "value": 299.0,
+          "version": 2
+        },
+        "before": {
+          "address": "上海市示例路1号",
+          "customer_id": "C100",
+          "edit_count": 0,
+          "id": "O410008",
+          "placed_at": "2026-11-01",
+          "product_id": "P100",
+          "region": "CN",
+          "status": "pending",
+          "value": 299.0,
+          "version": 1
+        },
+        "operation_id": "op_9bccdd62191caad6fd5ef7015311"
+      },
+      "at": 1796563651.2220318
+    },
+    {
+      "seq": 525,
+      "run_id": "10a700f505ec4a4eaadf57c2b6c76a74:cancel",
+      "kind": "checkpoint",
+      "data": {
+        "action": "cancel_order",
+        "address": "上海市示例路1号",
+        "operation_id": "op_9bccdd62191caad6fd5ef7015311",
+        "order_id": "O410008",
+        "order_status": "cancelled",
+        "status": "committed",
+        "version": 2
+      },
+      "at": 1796563651.3090112
+    },
+    {
+      "seq": 526,
+      "run_id": "10a700f505ec4a4eaadf57c2b6c76a74:cancel",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "proposal_id": "op_9bccdd62191caad6fd5ef7015311"
+        },
+        "latency_s": 0.13010420000000522,
+        "name": "submit_action",
+        "result": {
+          "data": {
+            "action": "cancel_order",
+            "address": "上海市示例路1号",
+            "operation_id": "op_9bccdd62191caad6fd5ef7015311",
+            "order_id": "O410008",
+            "order_status": "cancelled",
+            "status": "committed",
+            "version": 2
+          },
+          "ok": true
+        }
+      },
+      "at": 1796563651.3127708
+    },
+    {
+      "seq": 527,
+      "run_id": "10a700f505ec4a4eaadf57c2b6c76a74:cancel",
+      "kind": "checkpoint",
+      "data": {
+        "action": "cancel_order",
+        "address": "上海市示例路1号",
+        "operation_id": "op_9bccdd62191caad6fd5ef7015311",
+        "order_id": "O410008",
+        "order_status": "cancelled",
+        "state_matches": true,
+        "status": "committed",
+        "version": 2
+      },
+      "at": 1796563651.3475294
+    },
+    {
+      "seq": 528,
+      "run_id": "10a700f505ec4a4eaadf57c2b6c76a74:cancel",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "operation_id": "op_9bccdd62191caad6fd5ef7015311"
+        },
+        "latency_s": 0.031726700000035635,
+        "name": "get_operation",
+        "result": {
+          "data": {
+            "action": "cancel_order",
+            "address": "上海市示例路1号",
+            "operation_id": "op_9bccdd62191caad6fd5ef7015311",
+            "order_id": "O410008",
+            "order_status": "cancelled",
+            "state_matches": true,
+            "status": "committed",
+            "version": 2
+          },
+          "ok": true
+        }
+      },
+      "at": 1796563651.3535426
+    },
+    {
+      "seq": 529,
+      "run_id": "10a700f505ec4a4eaadf57c2b6c76a74",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "latency_s": 0.20200900000008915,
+        "node_id": "cancel",
+        "status": "completed"
+      },
+      "at": 1796563651.3593168
+    },
+    {
+      "seq": 530,
+      "run_id": "10a700f505ec4a4eaadf57c2b6c76a74",
+      "kind": "orchestration_tool",
+      "data": {
+        "arguments": "{\"node_id\": \"cancel\"}",
+        "name": "execute_node",
+        "result": {
+          "depends_on": [
+            "cancel_read"
+          ],
+          "goal_id": "cancel",
+          "id": "cancel",
+          "kind": "action",
+          "result": {
+            "action": "cancel_order",
+            "address": "上海市示例路1号",
+            "operation_id": "op_9bccdd62191caad6fd5ef7015311",
+            "order_id": "O410008",
+            "order_status": "cancelled",
+            "state_matches": true,
+            "status": "committed",
+            "version": 2
+          },
+          "status": "completed"
+        }
+      },
+      "at": 1796563651.3738046
+    },
+    {
+      "seq": 531,
+      "run_id": "10a700f505ec4a4eaadf57c2b6c76a74",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [
+          "arc_2df145ad980c09f4d84b7e0f"
+        ],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "latency_s": 0.007529599999998027,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 2013
+      },
+      "at": 1796563651.3895824
+    },
+    {
+      "seq": 532,
+      "run_id": "10a700f505ec4a4eaadf57c2b6c76a74",
+      "kind": "model_usage",
+      "data": {
+        "attempt": 1,
+        "cost_upper_cny": 0.002976,
+        "latency_s": 0.4128516999999192,
+        "model": "deepseek-flash",
+        "queue_time_s": 1.2900000001536682e-05,
+        "request_id": "4c0495b54cda41549a7b8392c9626c03",
+        "usage": {
+          "completion_tokens": 66,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 1224,
+          "prompt_tokens": 1224,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 1290
+        }
+      },
+      "at": 1796563651.8313835
+    },
+    {
+      "seq": 533,
+      "run_id": "10a700f505ec4a4eaadf57c2b6c76a74",
+      "kind": "model_output",
+      "data": {
+        "message": {
+          "content": "{\"plan_id\":\"10a700f505ec4a4eaadf57c2b6c76a74\",\"status\":\"completed\",\"message\":\"O200：查询结果：状态=shipped，地址=上海市示例路1号。\\nO410008：订单已取消；未执行退款。\"}",
+          "role": "assistant"
+        },
+        "model": "deepseek-flash"
+      },
+      "at": 1796563651.8356495
+    },
+    {
+      "seq": 534,
+      "run_id": "10a700f505ec4a4eaadf57c2b6c76a74",
+      "kind": "output_validation",
+      "data": {
+        "reply": "{\"plan_id\":\"10a700f505ec4a4eaadf57c2b6c76a74\",\"status\":\"completed\",\"message\":\"O200：查询结果：状态=shipped，地址=上海市示例路1号。\\nO410008：订单已取消；未执行退款。\"}",
+        "valid": true
+      },
+      "at": 1796563651.8458643
+    }
+  ]
+}

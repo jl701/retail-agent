@@ -1,147 +1,131 @@
-# RetailAgent V2 面试指南
+# RetailAgent V2.1 面试指南
 
-只使用仓库中可核查的实现和结果。V1完整指南在docs/v1/INTERVIEW_GUIDE.md；所有数字以RESUME_EVIDENCE_REPORT.md为准。
+以实际代码和原始证据为准。下文 paths 未写前缀的结果均位于 results/v21/，Python短文件名位于 retail_agent/v2/；V1/V2旧指南保留在 docs/v1/、docs/v2_release/。
 
-## 1. 一分钟介绍
+## 1. 如何一分钟介绍项目？
 
-这个项目处理售后任务从请求到数据库结果的完整过程。第一阶段重点解决“说成功但没完成”和重复、越权写入。第二阶段增加取消与退货申请，将多订单目标变成持久化DAG，让独立查询并行、依赖操作顺序执行，并在用户确认之后提交。简单请求走固定路径，复合请求由Qwen-Agent调度就绪节点。还加入预算上下文、同会话队列、背压和费用保护。现有56项测试通过，32个新场景的固定流程全部通过；正式模型对照因环境遥测审批中断，没有完整优越性结论。
+面向模拟售后业务，把查询、改址、取消和退货申请组成可执行DAG；读任务有限并行，写入经逐项确认、版本校验和事务提交。简单请求走轻量流程，复杂请求由Qwen-Agent选择就绪节点。本轮完整回归四组均32/32，混合调用73次、动态113次；Workflow也全部通过，所以结论是资源权衡，不是混合质量更强。
 
-## 2. Task Planning是不是让模型写一份计划？
+代码与证据：`retail_agent/v2/agent.py::run_engine；results/v21/main_01_accounting_corrected/summary.json`。
 
-不是。Goal包含action、order_id、参数、depends_on和condition。build_plan生成真正用于执行的节点，读取节点和业务节点有依赖。每个节点状态持久化到plans表，ready()计算可执行集合。模型不能跳过依赖或把授权文本当作已完成。
+## 2. 自然语言规划是不是把金标计划给模型？
 
-- 代码：schema.py::Goal、planning.py::build_plan、engine.py::ready/execute_node。
-- 证据：offline_01/traces/workflow_V18.json，先改址再取消，第二方案绑定更新后的订单版本。
-- 边界：在预定义业务能力中构图，固定DAG内走条件分支；不是开放式自治规划。
+不是。正式输入只有用户消息、邮箱和历史。prepare_request先处理明确语法，复杂否定/指代/依赖走PlanSpec提取，随后验证目标唯一、分支完整和DAG无环。gold只在执行后评分。本轮12题混合路由12/12、参数12/12、依赖条件12/12。样本由开发者预先冻结但未盲化，不声称通用准确率。
 
-## 3. 为什么用DAG？
+代码与证据：`scripts/v21_language_evaluate.py::run_one/grade；data/v21/natural_frozen.json`。
 
-“查询后核验、确认后提交”有依赖；不同订单读取可以同时进行。DAG把可并行和必须串行的关系显式化，出现部分失败时也知道哪些节点受影响。实现会拒绝环和生成节点ID冲突，并将同订单写入自动串行。
+## 3. 为什么不全用Workflow？
 
-- 代码：planning.py::build_plan；tests/test_v2_engine.py、test_v2_contracts.py。
-- 证据：V17三个独立目标；V18同订单顺序；V23失败只影响依赖分支。
-- 追问：前置被拒绝怎么办？默认阻断；若用户明确“改址被拒后取消”，after_node/after_status允许该分支。
+当前有限业务域的强Workflow确实更便宜，结构化目标下不需要模型调用，而且32/32通过。动态循环提供节点选择和统一语言交互接口，但本轮未证明质量增益。四组自然语言都用相同规划器，不能通过给Workflow更差输入来制造优势。若业务长期固定，优先固定流程是合理选择。
 
-## 4. Task Router到底如何实现？
+代码与证据：`docs/V21_EVALUATION_PROTOCOL.md；results/v21/metrics.json`。
 
-规则路由分五路：缺信息澄清、要求人工转交、全只读直接查询、单个无条件写任务固定流程、其余复合/条件任务动态Agent。文本规则只处理明确表达，遇到否定或复杂表述交给模型结构化提取。模型规划也不能生成用户授权。
+## 4. DAG有哪些实际作用？
 
-- 代码：planning.py::route/parse_explicit_text；agent.py::prepare_request。
-- 证据：冻结任务的结构化路由32/32与人工预设一致；自由文本路由准确率没有完成正式评测。
-- 边界：不是训练得到的Router，不能把结构化规则匹配称为自然语言理解100%。
+Goal有动作、订单、参数、depends_on和condition。build_plan生成读取节点和业务节点；ready()只放行依赖终态节点；同订单写入顺序化。依赖失败只阻止相关分支，明确after_status=refused的备选方案仍能继续。计划、确认和状态写入SQLite plans表，不是Prompt里的一段计划文本。
 
-## 5. 纯动态和混合系统差在哪里？
+代码与证据：`planning.py::build_plan；engine.py::ready/execute_node；main_01/traces/hybrid_V18.json、hybrid_V22.json`。
 
-A是扩展业务后的Qwen适配基线，使用最近六条上下文；B是覆盖相同业务的确定性Workflow；C每个有效任务都用模型调度，并预取独立读取；D简单任务走B，复杂任务走C。A/C/D使用相同政策、授权、工具和就绪工作门控。
+## 5. 自然语言条件全对吗？
 
-- 代码：agent.py::run_engine；scripts/v2_evaluate.py。
-- 结果：开发8场景A/C均8/8；C模型调用39→28，但同时改变上下文和读取预取，不能只归因于压缩。
-- 限制：B完整32/32；四组正式只完成7场景×4，且混合组全走轻量路径。没有证明复杂任务中D胜过B/C。
+没有把所有维度都写成满分。A组N03多生成policy_allowed=true，严格条件合同为11/12；当前初始状态下最终业务结果仍正确。原始目标、实际计划与两个维度的分数均保留，不修改金标使其变成满分。
 
-## 6. 为什么模型不能直接宣布完成？
+代码与证据：`natural_main_01/rows/natural_main_01_N03_baseline_budget.json`。
 
-开发试跑曾在节点仍authorized时提前结束，甚至文字写“已提交”。现在有就绪工作时，宿主要求调用execute_node；无就绪工作才允许最终答复。最终分数仍检查数据库、节点状态、写入数量和输出合同。模型选节点，宿主控制权限与可执行性。
+## 6. 改口如何使旧授权失效？
 
-- 代码：agent.py::qwen_loop/valid_final；engine.py::summarize。
-- 证据：pilot_8324419f负面Trace；dev_01和dev_02；test_v2_contracts中的真实Qwen循环+Mock传输测试。
-- 限制：最终自由文本不具备完备语义证明，业务验收使用结构化宿主状态。
+方案绑定任务revision、订单version、动作及参数摘要。用户换目标时invalidate清除旧授权；confirm先核验整批方案再逐项授予。部分确认仅执行选中节点，旧地址授权不能沿用到新地址。
 
-## 7. 用户改口和部分确认怎么处理？
+代码与证据：`engine.py::confirm/invalidate；business.py::check_business_action；main_01/traces/hybrid_V29.json`。
 
-方案ID绑定动作、参数、任务修订号与订单版本。确认前先验证所有选中的ID；修改目标使旧方案失效。只确认一个方案时，其他方案仍待确认。新地址不得沿用旧地址的授权。
+## 7. 如何避免模型提前宣布完成？
 
-- 代码：engine.py::confirm/invalidate；V1 Harness.user_turn/_authorized。
-- 证据：V25、V26、V28、V29；test_user_revision_rejects_old_authorization。
-- 边界：模拟身份匹配和会话令牌不等于生产登录认证。
+存在ready节点时强制execute_node工具选择，但不信任供应商一定遵守。每次模型请求前比较节点状态签名，连续三次无进展停止；最终状态由宿主计算。没有ready可能是等待确认、拒绝、失败或未知，不能直接标成功。客户看到的关键业务文本来自已核验结果模板，原模型答复和修复事件保留。
 
-## 8. 三类写操作的政策为什么不同？
+代码与证据：`agent.py::ProgressGuard/valid_final/verified_answer；engine.py::summarize/customer_message；tests/test_v21_regressions.py`。
 
-改址复用原来的状态、次数、地区和类别限制；取消允许待发货生鲜和跨境，但定制或万元订单需人工；退货申请只限标准商品已签收14天内且未重复申请。每次提交在事务内重新检查，不只信任规划时的结果。退货只创建申请，不等于退款。
+## 8. 为什么还保存模型原答复？
 
-- 代码：business.py::action_policy/check_business_action/submit_action。
-- 证据：V07–V16；V19先取消再改址被拒。
-- 追问：工具数量？业务注册入口12个，含兼容入口；模型暴露3个编排工具；实际写能力3类。
+原模型可能格式错误或与真实状态不一致。保存raw_answer及output_validation可以区分模型原文、一次有限修复后的严格模板匹配，以及最终客户实际收到的可靠模板文本。不能把模板保护后的沟通正确率宣传为模型自由表达的语义准确率。
 
-## 9. Context Engineering和截取最近消息有何区别？
+代码与证据：`agent.py::run_engine；results/v21/failure_index.json`。
 
-最近六条可能丢失较早提供的地址、原因和撤回信息。预算上下文先保留结构化目标、授权、节点状态和未解决错误，再放近期消息、带来源轮次的历史摘录和选定业务事实；长返回归档并按所有者补读。最近完整工具交互也必须保留，否则模型会忘记刚查过计划。
+## 9. Context Engineering怎样保留协议？
 
-- 代码：context.py::ContextBuilder/select_planner_history；agent.py::raw_chat。
-- 证据：offline_01/context_mechanics.json；8组夹具全历史24/24、最近六条8/24、预算策略24/24关键事实。
-- 限制：这些是确定性检查，不是模型质量成绩；字节代理不是实际Token。
+预算上下文优先保留目标、授权、节点状态和未解决错误；历史用带来源轮次的提取摘要，冗长事实归档并校验归属。最新工具批次保留assistant tool_calls和每个对应tool_call_id。过大结果只裁剪content，保留ID和归档引用；结果未配齐则安全停止，不把工具调用伪装成普通文本。
 
-## 10. 如何分配Token预算，压缩是否牺牲质量？
+代码与证据：`context.py::latest_tool_batch/ContextBuilder；tests/test_v21_regressions.py`。
 
-采用可解释的优先级装载和保守UTF-8上界：强制状态不可丢弃，超预算就停止；可选历史/事实装不下时归档。模型请求还限制总体输入与输出，账本按上界预留。实际Token由DeepSeek usage记录，不能把压缩字节比例当Token节约率。
+## 10. 真实Token是否节省，质量怎样？
 
-- 代码：context.py、transport.py、provider.py::Ledger。
-- 证据：真实开发A/C输入Token为33265/27334，费用0.058875/0.056568元；不是单独上下文消融。
-- 未完成：full/recent6/budget的8种自由文本长会话、共24次真实模型实验脚本已就绪，但受阻未运行。不能只报成本下降而隐藏质量。
+只改变上下文策略，读取预取与C组执行相同。8个长会话中full输入58213、budget输入37380 Token，任务7/8与8/8；recent6为1/8。Token来自API usage，不是UTF-8字节。L08 full选错订单被政策拦截；recent6多因缺少早期事实澄清或提错目标。小样本单次不能证明普遍提升。
 
-## 11. Async I/O是不是所有代码都变成async？
+代码与证据：`context_main_01/summary.json；context_main_01/traces/context_main_01_L08_pure_agent_full.json`。
 
-不是。模型网络用HTTPX AsyncClient；Qwen原生同步循环在工作线程运行，通过SyncBridge调度回主事件循环。独立只读工具使用有限并行和to_thread；SQLite仍是同步事务。协程并发不等于CPU并行，也不自动解决数据库竞争。
+## 11. Async I/O是不是把所有函数加async？
 
-- 代码：transport.py::AsyncDeepSeek/SyncBridge；agent.py::run_engine；engine.py::execute_node。
-- 证据：模型并发上限测试、同会话FIFO测试和真实共享库冲突测试。
+模型网络使用HTTPX异步客户端；同步Qwen原生循环在工作线程，SyncBridge把请求交回主事件循环。只读工具有限并行；SQLite是同步事务，部分状态写入仍会阻塞事件循环。必须量测，不能把async关键字当性能结论。
 
-## 12. 同会话串行、不同会话并发怎么做？
+代码与证据：`transport.py::AsyncDeepSeek/SyncBridge；engine.py::execute_node；profiling.py`。
 
-每个会话有FIFO队列，同一时刻只允许一个worker处理该会话；处理完一条后重新入可运行队列，其他会话可由剩余worker运行。默认4 worker，总任务容量32，每会话4，超限返回429。模型还另有默认2并发Semaphore。
+## 12. 队列、并发与取消怎样工作？
 
-- 代码：scheduler.py::submit/worker；api.py::submit。
-- 证据：test_fifo_per_session_and_concurrent_sessions、test_backpressure_and_queued_cancel。
-- 局限：单进程内存队列，不是Redis/Kafka，也不承诺排队请求跨进程持久恢复。
+每会话FIFO及busy标记保证串行；不同会话由4个worker执行，供应商Semaphore默认2槽。容量32、每会话4，满时429。取消先设置Event，拒绝新写入；已经提交的事务不回滚伪装失败，完成后回查并返回真实结果。超时是协作式安全退出，不保证硬期限瞬间杀死线程。
 
-## 13. 为什么还需要共享订单冲突测试？
+代码与证据：`scheduler.py；tests/test_v2_scheduler.py；api.py::runner`。
 
-不同会话队列可以同时触碰同一个订单，光有会话锁不够。事务内比较方案的order_version与当前值，一方先提交后另一方必须停止；幂等键只解决相同操作重试，不能代替不同操作间的版本锁。
+## 13. 真实压测得到了什么？
 
-- 代码：business.py::submit_action与原Harness.submit_change。
-- 证据：offline_01/conflicts/0.json–7.json，同一个SQLite文件，两线程Barrier同时提交；4类场景各重复2次，均只有一个write且一方版本冲突。
-- 不夸大：这证明单进程/SQLite测试条件下有效，不代表分布式全局正确性。
+真实uvicorn TCP HTTP，每档30个完整任务，包含1/3直接查询、1/3条件动态、1/3两轮确认写操作。8并发通过30/30，完整任务P95 10.266s、吞吐1.325任务/s。不能把包含无模型轻量请求的混合负载说成纯模型吞吐，也不是生产SLA。
 
-## 14. 超时或取消时，已提交的业务怎么办？
+代码与证据：`scripts/v21_http_evaluate.py；http_optimized_01/summary.json`。
 
-不能对已提交事务“假装取消”。调度器发出协作式取消标记，阻止下一次写入，等待在途事务返回并查询操作结果。即使job为timed_out，result仍能明确显示某个动作已完成。
+## 14. 如何定位并发瓶颈？
 
-- 代码：scheduler.py::worker、BusinessHarness.execute、Engine.execute_node。
-- 证据：test_timeout_after_real_commit_drains_and_reports_completed_write，真实提交后等待取消，最终一条写入仍正确报告。
-- 限制：这是软截止，安全排空可能超过设定时限。
+分别记录HTTP提交/轮询、完整任务、会话队列、供应商请求及槽等待、工具、上下文、SQL和事件循环lag。BEGIN IMMEDIATE时长包含锁获取及语句执行，无法纯分离锁等待；嵌套耗时不能相加。客户端8并发不等于8个供应商并发。当前没有证据需要Redis或多进程；原ASGI确定性负载与当前模型负载不同，不能直接推因果。
 
-## 15. API重试和业务重试为什么分开？
+代码与证据：`http_optimized_01/c1.json、c4.json、c8.json；profiling.py::TimedConnection`。
 
-模型HTTP429、5xx、连接和超时允许有限重试；认证和本地权限错误不重试。每个模型尝试独立预留费用。业务提交结果未知时先get_operation，只有确认未提交、授权仍有效才用同一操作ID重试，不能因模型请求失败再次提交业务。
+## 15. 共享数据库如何防止双写？
 
-- 代码：transport.py::classify/complete；Harness.recover。
-- 证据：HTTP429/401/本地拒绝/请求取消测试；三类业务写后超时回查测试。
+不是给两个会话分开数据库。4类竞争场景各两轮，两个真实线程在同一SQLite文件用Barrier同时提交；BEGIN IMMEDIATE内重查订单version和授权，只有一个成功，另一个ORDER_VERSION_CONFLICT。幂等键另外保证同一个operation不会重复写。
 
-## 16. 没有响应的模型请求怎么计费？
+代码与证据：`offline_02/shared_conflicts.json；offline_02/conflicts/0.json；tests/test_v2_engine.py`。
 
-可能已经被供应商处理。没有usage就保留完整预留，不凭猜测退款。并发预留使用共享账本事务，所有阶段累计硬上限50元。此次8.93733元是已知usage的峰值估算加未知预留，剩余授权41.06267元；不是官方账户余额。
+## 16. 模型重试和业务重试为何分开？
 
-- 代码：provider.py::Ledger；transport.py::complete。
-- 证据：results/v2/cost_ledger.json；初始8.620426元不重复扣两次；117个未知请求全部保留。
+模型请求429/5xx/网络错误有限指数退避，每次独立费用预留；本地拒绝与认证错误不重试。业务结果未知先查operation和持久化intent，确认未提交且可恢复才重试原幂等操作。取消请求也保留未知模型费用。
 
-## 17. RAG和故障恢复旧成果是否仍成立？
+代码与证据：`transport.py::classify/complete；provider.py::Ledger；harness.py::recover`。
 
-旧20场景×3次模型政策实验仍是固定多查询51/60、自适应60/60，必要证据完整57/60；平均检索轮数3→2.45。V2重跑的是检索机制，不是再做60次模型政策判断。旧14故障场景恢复消融仍1/8→7/8，安全停止6/6。
+## 17. 原有检索与恢复结果还有效吗？
 
-- 代码：policy.py、Harness.recover。
-- 证据：V1原结果及offline_01/v1_*_regression.json。
-- 负面结果：原整体完整Agent和基线均75.8%，强Workflow95%；不删除失败，不宣称所有任务都提升。
+V1政策20场景×3次固定多查51/60、自适应60/60，证据充分57/60；检索轮数3→2.45。本轮重跑检索机制而非重新跑政策模型准确率。14个旧故障夹具仍是恢复1/8→7/8、安全停止6/6；V1整体Agent75.8%、Workflow95%的负面对比也保留。
 
-## 18. 官方Benchmark和压测完成了吗？
+代码与证据：`offline_02/v1_fault_regression.json；offline_02/v1_retrieval_regression.json；docs/v1/`。
 
-官方原版tau-bench固定commit 59a200c6d575d595120f1cb70fea53cef0632f6b的环境、16原工具、115个test任务已加载，工具和评分器未修改；官方计分任务0。真实HTTP服务负载仍因未知Visual Studio遥测自动审批阻塞。现有c=1/4/8是ASGI进程内确定性试跑，每档8任务，不能用于真实服务P95宣传。
+## 18. 官方τ-bench跑了多少？
 
-- 证据：official_preflight.json、asgi_load_01/summary.json、docs/V2_ENVIRONMENT_BLOCKER.md。
-- 复现入口：scripts/v2_official_tau.py、v2_load.py；需先解决执行环境阻塞，不是新增API预算授权。
+固定原版提交59a200c6，test 0和1各尝试一次，原工具、用户模拟和评分未改。当前已结束并计分2/2、成功2；未结束不能虚构官方0分或换成自建题。DeepSeek同时作为Agent和用户模拟，与论文模型对不同；也不是本地DAG成绩。
 
-## 19. 个人贡献是什么？
+代码与证据：`scripts/v21_official_tau.py；official_tau_02/registration.json、summary.json`。
 
-业务和政策建模、严格工具治理、DAG与路由、上下文选取和归档、异步调度、费用保护、评测集及验收器、故障和共享冲突测试、API界面与证据整理。Qwen-Agent循环、DeepSeek模型和其他基础库是第三方成果。没有训练模型，没有企业生产落地指标。
+## 19. 环境阻塞彻底定位了吗？
 
-## 20. 下一步优先做什么？
+没有。当前启动环境已存在官方PowerShell退出遥测变量，CanSendTelemetry=False，同一入口请求通过；历史摘要缺少PID/目的域名，进程和审批数据库取证受限。只报告当前恢复可运行，不把推测当历史根因；没有改入口或绕过安全审批。
 
-先解决已记录的执行环境遥测阻塞，保留中断结果并以新注册批次完成剩余对照、自由文本规划与长上下文消融；然后做小规模真实HTTP与官方任务pilot。根据失败类型再修复，而不是扩大技术栈或追求预设漂亮数字。正式简历始终未修改。
+代码与证据：`docs/V21_ENVIRONMENT_DIAGNOSIS.md；environment_probe_01.json`。
+
+## 20. 预算与简历边界是什么？
+
+累计授权50元，保守占用11.951408，剩余38.048592；未知请求仍预留。不是官方账户余额。32题是已暴露回归，12题自然语言预先冻结但作者未盲化，8题上下文仅一次。最终结果更适合说明工程执行可靠性与开销权衡，不证明开放场景最优。
+
+代码与证据：`results/v21/cost_ledger_snapshot.json；RESUME_EVIDENCE_REPORT.md`。
+
+## 个人贡献的准确边界
+
+本项目在既有V1代码上增量完成任务Schema与DAG、混合路由、预算上下文、异步会话队列、服务及评测管线；集成Qwen-Agent和DeepSeek，未声称自研模型或框架。代码与文档由AI编程辅助完成，面试应以自己能够复现、解释和排查的具体模块为贡献依据。既有组件、官方环境和本轮修改分别列出，不把第三方实现写为个人原创。
+
+官方 official_tau_01 因24,000输入上限中止，official_tau_02才用96,000上限及同步费用预留完整重跑；仍是同两题。HTTP原批与鉴权I/O线程化后的批次分开报告，最终71项测试全部通过。不能把不同提交的结果拼成一个实验。
+
+主批次初始账本统计曾因跨版本同名run_id混入25个旧请求，最终按Trace的唯一request_id与注册账本区间交叉核对为385个新请求。最终调用数A/B/C/D为199/0/113/73，原文件和纠错派生文件并存。这是费用归因修正，不是重新跑模型或改任务评分。

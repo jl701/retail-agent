@@ -16,8 +16,9 @@ def summed(rs,key):return sum(r.get(key,0) for r in rs)
 def norm(d):return {k:d[k] for k in d if k not in ('rows','run_id')}
 
 def main():
-    main=read('results/v21/main_01/summary.json');natural=read('results/v21/natural_main_01/summary.json')['rows'];context=read('results/v21/context_main_01/summary.json')['rows'];http=read('results/v21/http_main_01/summary.json')['runs'];tau=read('results/v21/official_tau_02/summary.json')
+    main=read('results/v21/main_01_accounting_corrected/summary.json');natural=read('results/v21/natural_main_01/summary.json')['rows'];context=read('results/v21/context_main_01/summary.json')['rows'];http=read('results/v21/http_main_01/summary.json')['runs'];tau=read('results/v21/official_tau_02/summary.json')
     rows=main['rows'];groups=['baseline','workflow','pure_agent','hybrid'];names=dict(zip(groups,['A 基线','B Workflow','C 动态','D 混合']))
+    original_http=http;http=read('results/v21/http_optimized_01/summary.json')['runs']
     assert len(rows)==128 and len(natural)==48 and len(context)==24 and sum(r['tasks'] for r in http)==90
     reg=read('results/v21/main_01/registration.json');commit=reg['code_commit']
     for folder in ('natural_main_01','context_main_01','http_main_01','official_tau_01'):
@@ -32,7 +33,7 @@ def main():
     assert not changed,changed
     save('results/v21/preservation_audit.json',{'checked_result_files':len(hashes),'changed':changed,'formal_code_commit':commit,'previous_release':'b7e7c68fbb52acec4ebb969663ee675f3818be83'})
     settled=sum(r['charge'] or 0 for r in ledger['rows']);reserved=sum(r['reserved'] for r in ledger['rows'] if r['charge'] is None)
-    metrics={'commit':commit,'main':main['summary'],'natural':{},'context':{},'http':[norm(r) for r in http],'tau':tau,'ledger':norm(ledger)}
+    metrics={'commit':commit,'official_commit':read('results/v21/official_tau_02/registration.json')['code_commit'],'http_commit':read('results/v21/http_optimized_01/registration.json')['code_commit'],'main':main['summary'],'natural':{},'context':{},'http':[norm(r) for r in http],'http_original':[norm(r) for r in original_http],'tau':tau,'ledger':norm(ledger)}
     main_table=[];breakdown=[];nl_table=[];ctx_table=[]
     for g in groups:
         rs=[r for r in rows if r['variant']==g];s=main['summary'][g]
@@ -61,7 +62,7 @@ def main():
     failures += [{'batch':'context','id':r['case'],'strategy':r['strategy'],'error':r['error'],'actual_goals':r['actual_goals'],'final_status':r['final_status']} for r in context if not r['task_success']]
     save('results/v21/failure_index.json',{'records':failures,'raw_model_final_contract_failures':sum(not r.get('raw_communication_valid',True) for r in rows),'all_failures_preserved':True})
     save('results/v21/metrics.json',metrics)
-    test=ET.parse(OUT/'tests/official_extension.xml').getroot();suites=list(test) if test.tag=='testsuites' else [test];test_count=sum(int(s.get('tests',0)) for s in suites);test_fail=sum(int(s.get('failures',0))+int(s.get('errors',0)) for s in suites)
+    test=ET.parse(OUT/'tests/service_optimization.xml').getroot();suites=list(test) if test.tag=='testsuites' else [test];test_count=sum(int(s.get('tests',0)) for s in suites);test_fail=sum(int(s.get('failures',0))+int(s.get('errors',0)) for s in suites)
     htable=table(['并发','实际峰值','通过/任务','任务P50/s','任务P95/s','HTTP P95/s','任务吞吐/s','平均排队/s','HTTP错误/请求','模型错误/请求','输入Token','费用/元'],[[r['concurrency'],r['observed_peak_clients'],f'{r["successes"]}/{r["tasks"]}',f'{r["task_p50_s"]:.3f}',f'{r["task_p95_s"]:.3f}',f'{r["http_p95_s"]:.3f}',f'{r["throughput_tasks_s"]:.3f}',f'{r["mean_queue_s"]:.3f}',f'{r["http_errors"]}/{r["http_requests"]}',f'{r["model_errors"]}/{r["model_calls"]}',r['input_tokens'],f'{r["cost_upper_cny"]:.6f}'] for r in http])
     ptable=table(['并发','模型请求累计均值/s','模型槽等待/s','工具/s','上下文/s','BEGIN IMMEDIATE/s','其他SQL执行/s','事务退出/s','事件循环lag P95/s'],[[r['concurrency'],*[f'{r["profiles_mean_s"][k]:.4f}' for k in ('model_request_s','provider_queue_s','tools_s','context_s','begin_immediate_s','sql_execute_s','transaction_exit_s')],f'{r["event_loop_lag_p95_s"]:.4f}'] for r in http])
     full=metrics['context']['full'];budget=metrics['context']['budget'];reduction=100*(1-budget['input_tokens']/full['input_tokens'])
@@ -137,6 +138,25 @@ V1 原始整体 A/full 均 91/120=75.8%，Workflow 38/40=95%；政策固定多�
 
 仍有边界：历史遥测发起进程/目的域名未获审计记录；模型别名不可保证未来不变；小样本一次实验不代表生产 SLA；业务身份认证和订单均为模拟；自然语言正确性仅在这12题测量；未覆盖分布式/多进程调度；官方计分状态以上表为准。本轮不新增技术栈、不继续扩大测试或根据正式失败反复调参。
 '''
+    report=report.replace('固定代码 `'+commit+'`','主对照/自然语言/上下文固定代码 `'+commit+'`')
+    report=report.replace('`tests/final.xml` 保存结果','`results/v21/tests/service_optimization.xml` 保存最终71项结果；主批次前的70项在 final.xml')
+    report=report.replace('70项测试','71项测试')
+    report+='\n## 版本分离的补充验证与负面记录\n\n'
+    report+='账本归因纠错：复制的主评测脚本使V2与V2.1使用同名run_id，初始统计混入25个历史请求。原rows/summary/Trace全部保留；最终统计使用 main_01_accounting_corrected，以各条新Trace的唯一request_id核对注册时的账本区间，精确恢复本轮385个请求。业务结果、输入、延迟与评分均未更改，没有重新跑模型或选择性重评。全局累计账本始终只计每个request_id一次，未超预算。后续脚本增加v21前缀，防止跨版本同名。\n\n'
+    report+='原先错误归入主批次的一个未知请求属于V2旧记录。主批次本轮385个请求全部结算；本轮新增唯一未知请求发生在 natural_main_01_N04_baseline_budget，connection错误，预留0.0576元，有限重试后任务完成。该预留仍计入累计118个未知请求。\n\n'
+    report+=f'官方第二批单独固定 `{metrics["official_commit"]}`，在原24,000上限中止后，将官方输入上限和费用预留同步调到96,000，另设3元批次增量保护，重跑同两题。第一批不计官方分数，第二批2题各一次，已部分暴露且不能算两道新独立题。原任务、工具、用户和评分无修改。最终HTTP优化批次单独固定 `{metrics["http_commit"]}`，不与旧批混合。\n\n'
+    report+='A组N03在目标上多加了 policy_allowed 条件，严格合同11/12，当前初始状态下最终业务仍12/12。full-L08提错订单，实际被政策拒绝；recent6的7次任务失败均保存，不以低Token掩盖质量。该冻结输出没有用于后续规划调参。关键事实匹配是预设目标/参数的代理，偶然猜对也可能得分，不能证明任意记忆完整性。\n\n'
+    comparison=[]
+    for old,new in zip(original_http,http):
+        comparison.append([old['concurrency'],f'{old["throughput_tasks_s"]:.3f}',f'{new["throughput_tasks_s"]:.3f}',f'{old["task_p95_s"]:.3f}',f'{new["task_p95_s"]:.3f}',f'{old["event_loop_lag_p95_s"]:.4f}',f'{new["event_loop_lag_p95_s"]:.4f}',f'{new["successes"]}/30'])
+    report+=table(['并发','原吞吐/s','优化后吞吐/s','原任务P95/s','优化后任务P95/s','原lag P95/s','优化后lag P95/s','优化后通过'],comparison)+'\n\n'
+    report+='原批与优化后各90任务，另有Pilot。只把异步接口的会话鉴权读取移入线程；写入授权、事务、幂等和取消不变。同期模型时延和缓存仍可能变化，不能把所有差异归因于这一改动。保留同步I/O离开事件循环的改动，不继续搜索更好数字。模型槽与会话队列仍约束并发。\n\n'
+    subgroup=[]
+    for run in http:
+        for group in ('direct_query','conditional_agent','confirmed_write_agent'):
+            rs=[r for r in run['rows'] if r['workload']==group]
+            subgroup.append([run['concurrency'],group,fraction(rs,'success'),f'{pct([r["task_latency_s"] for r in rs],.5):.3f}',f'{pct([r["task_latency_s"] for r in rs],.95):.3f}'])
+    report+=table(['最终并发','负载类型','通过','任务P50/s','任务P95/s'],subgroup)+'\n'
     (ROOT/'RESUME_EVIDENCE_REPORT.md').write_text(report,encoding='utf-8')
     dnl=metrics['natural']['hybrid'];h8=http[-1]
     cv=f'''# RetailAgent V2.1 候选简历条目

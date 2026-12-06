@@ -1,0 +1,218 @@
+{
+  "row": {
+    "i": 18,
+    "workload": "direct_query",
+    "success": true,
+    "error": null,
+    "task_latency_s": 0.29127379999999903,
+    "finished_offset_s": 35.36502610000025,
+    "http_latencies_s": [
+      0.007598099999995611,
+      0.061601299999892944,
+      0.033516799999688374,
+      0.004911399999855348,
+      0.0145463000003474
+    ],
+    "submit_http_s": [
+      0.06160330000011527
+    ],
+    "http_errors": 0,
+    "queue_s": 0.0002472999999554304,
+    "job_execution_s": 0.15724079999972673,
+    "plan_id": "a7fb8720e0df46da8072c29220255806",
+    "profile": {
+      "model_request_s": 0,
+      "provider_queue_s": 0,
+      "tools_s": 0.07014769999977943,
+      "context_s": 0,
+      "begin_immediate_s": 0.0008972000000539992,
+      "sql_execute_s": 0.07045240000161357,
+      "transaction_exit_s": 0.023568099999920378
+    },
+    "model_errors": 0
+  },
+  "jobs": [
+    {
+      "id": "d924a1f6b5a64156980ae99a90ead56a",
+      "session_id": "9ede4f81792440e8948e73e8681825b5",
+      "status": "completed",
+      "result": {
+        "plan_id": "a7fb8720e0df46da8072c29220255806",
+        "revision": 1,
+        "status": "completed",
+        "route": "direct_query",
+        "missing_fields": [],
+        "proposals": [],
+        "results": [
+          {
+            "node_id": "q",
+            "status": "completed",
+            "result": {
+              "order": {
+                "id": "O100",
+                "customer_id": "C100",
+                "product_id": "P100",
+                "status": "pending",
+                "address": "上海市示例路1号",
+                "region": "CN",
+                "placed_at": "2026-11-01",
+                "edit_count": 0,
+                "value": 299.0,
+                "version": 1
+              },
+              "status": "query"
+            },
+            "error": null
+          }
+        ],
+        "customer_message": "O100：查询结果：状态=pending，地址=上海市示例路1号。",
+        "answer": "{\"message\":\"O100：查询结果：状态=pending，地址=上海市示例路1号。\",\"plan_id\":\"a7fb8720e0df46da8072c29220255806\",\"status\":\"completed\"}",
+        "communication_valid": true,
+        "raw_communication_valid": null,
+        "backend": "deterministic",
+        "cancellation_requested": false,
+        "database_profile": {
+          "begin_immediate_s": 0.0008972000000539992,
+          "sql_execute_s": 0.07045240000161357,
+          "transaction_exit_s": 0.023568099999920378,
+          "statement_count": 102
+        }
+      },
+      "error": null,
+      "queue_s": 0.0002472999999554304,
+      "execution_s": 0.15724079999972673,
+      "task_latency_s": 0.15748809999968216
+    }
+  ],
+  "events": [
+    {
+      "seq": 535,
+      "run_id": "a7fb8720e0df46da8072c29220255806",
+      "kind": "node_started",
+      "data": {
+        "kind": "read",
+        "node_id": "q_read"
+      },
+      "at": 1796563743.514425
+    },
+    {
+      "seq": 536,
+      "run_id": "a7fb8720e0df46da8072c29220255806:q",
+      "kind": "task_created",
+      "data": {
+        "revision": 1
+      },
+      "at": 1796563743.5296078
+    },
+    {
+      "seq": 537,
+      "run_id": "a7fb8720e0df46da8072c29220255806:q",
+      "kind": "user_message",
+      "data": {
+        "intent": {
+          "action": "query",
+          "address": null,
+          "email": "lin@example.test",
+          "goal": "query",
+          "order_id": "O100",
+          "reason": null
+        },
+        "text": "执行指定模拟售后目标；写操作先展示方案再明确确认。"
+      },
+      "at": 1796563743.5352914
+    },
+    {
+      "seq": 538,
+      "run_id": "a7fb8720e0df46da8072c29220255806:q",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "email": "lin@example.test"
+        },
+        "latency_s": 0.016257100000075297,
+        "name": "resolve_customer",
+        "result": {
+          "data": {
+            "id": "C100",
+            "name": "模拟顾客林"
+          },
+          "ok": true
+        }
+      },
+      "at": 1796563743.5549512
+    },
+    {
+      "seq": 539,
+      "run_id": "a7fb8720e0df46da8072c29220255806:q",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "order_id": "O100"
+        },
+        "latency_s": 0.053890599999704136,
+        "name": "get_order",
+        "result": {
+          "data": {
+            "address": "上海市示例路1号",
+            "customer_id": "C100",
+            "edit_count": 0,
+            "id": "O100",
+            "placed_at": "2026-11-01",
+            "product_id": "P100",
+            "region": "CN",
+            "status": "pending",
+            "value": 299.0,
+            "version": 1
+          },
+          "ok": true
+        }
+      },
+      "at": 1796563743.6134036
+    },
+    {
+      "seq": 540,
+      "run_id": "a7fb8720e0df46da8072c29220255806",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "latency_s": 0.1025286000003689,
+        "node_id": "q_read",
+        "status": "completed"
+      },
+      "at": 1796563743.6174026
+    },
+    {
+      "seq": 541,
+      "run_id": "a7fb8720e0df46da8072c29220255806",
+      "kind": "node_started",
+      "data": {
+        "kind": "action",
+        "node_id": "q"
+      },
+      "at": 1796563743.6256316
+    },
+    {
+      "seq": 542,
+      "run_id": "a7fb8720e0df46da8072c29220255806",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "latency_s": 0.015190000000075088,
+        "node_id": "q",
+        "status": "completed"
+      },
+      "at": 1796563743.641538
+    },
+    {
+      "seq": 543,
+      "run_id": "a7fb8720e0df46da8072c29220255806",
+      "kind": "routing",
+      "data": {
+        "model_used": false,
+        "path": "direct_query",
+        "variant": "hybrid"
+      },
+      "at": 1796563743.6555712
+    }
+  ]
+}
