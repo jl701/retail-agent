@@ -140,6 +140,8 @@ GRPO 从 B 权重出发；G=4，实际 {tr['C']['rollouts']} 条 rollout / {grou
 
 训练前在训练集做温度差异检查，具体选择见 `grpo_preflight_decision.json`，不是根据测试选择。D 从同一 B 出发，用相同追加 Prompt 和标签，近似匹配 C 的额外训练墙钟时间；D 多做监督更新，C 花时间采样/验证，两者不是 FLOPs 或 token 数严格相等。全部最终 checkpoint 在 `selection_lock.json` 锁定后才打开 A 的封存分数并运行 B/C/D 测试。未按测试挑 checkpoint。
 
+GRPO 原始 Trainer 日志的 `total_flos=0.0` 是未提供有效 FLOPs 统计，不能解释为没有计算，也不能据此声称 FLOPs 匹配。实际参数变化、梯度、时间和生成数量均有独立记录。
+
 ![训练与正式评测](results/rl/figures/training_and_test.png)
 
 ## 奖励及投机防护

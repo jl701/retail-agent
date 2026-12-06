@@ -1,6 +1,7 @@
 """Standalone publication/export figures. Run in .venv-rl-report, CPU only."""
-import json
+import json,os
 from pathlib import Path
+os.environ.setdefault('MPLCONFIGDIR',str(Path(__file__).resolve().parents[1]/'runtime/rl/mpl_config'))
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt

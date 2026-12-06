@@ -61,7 +61,8 @@ async def main(args):
     assert (RESULTS/'comparison.json').exists(),'Do not select cases before final evaluation'
     destination=RESULTS/'integration';destination.mkdir(exist_ok=False)
     cases={c['id']:c for c in read_jsonl(DATA/'test.jsonl')}
-    predictions=read_jsonl(RESULTS/'formal_grpo_test/predictions.jsonl')
+    prediction_runs={'sft_grpo':'formal_grpo_test','sft':'formal_sft_test','continued_sft':'continued_sft_test','base':'formal_base_test'}
+    predictions=read_jsonl(RESULTS/prediction_runs[args.backend]/'predictions.jsonl')
     good=[cases[r['case_id']] for r in predictions if r['strict_plan'] and r['business_success']]
     candidates={
         'multi_order_writes':[c for c in good if c['expected']['writes']>=2],
