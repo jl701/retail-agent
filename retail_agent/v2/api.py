@@ -1,6 +1,7 @@
 """V2 asynchronous local demo API. Simulation identity is not production authentication."""
 from __future__ import annotations
 import json
+import asyncio
 import secrets
 import uuid
 from contextlib import asynccontextmanager
@@ -96,17 +97,17 @@ def create_app(db_path=None,variant='hybrid',transport=None,workers=4,timeout=12
         return {'session_id':sid,'token':token,'simulation':True}
     @app.post('/sessions/{sid}/jobs',status_code=202)
     async def submit(sid:str,turn:Turn,x_session_token:str|None=Header(default=None)):
-        session(sid,x_session_token)
+        await asyncio.to_thread(session,sid,x_session_token)
         try:return scheduler.submit(sid,turn.model_dump()).public()
         except DomainError as e:raise HTTPException(429 if e.code=='QUEUE_FULL' else 409,e.code)
     @app.get('/sessions/{sid}/jobs/{jid}')
     async def job_status(sid:str,jid:str,x_session_token:str|None=Header(default=None)):
-        session(sid,x_session_token);j=scheduler.jobs.get(jid)
+        await asyncio.to_thread(session,sid,x_session_token);j=scheduler.jobs.get(jid)
         if not j or j.session_id!=sid:raise HTTPException(404,'JOB_NOT_FOUND')
         return j.public()
     @app.post('/sessions/{sid}/jobs/{jid}/cancel')
     async def cancel(sid:str,jid:str,x_session_token:str|None=Header(default=None)):
-        session(sid,x_session_token);j=scheduler.jobs.get(jid)
+        await asyncio.to_thread(session,sid,x_session_token);j=scheduler.jobs.get(jid)
         if not j or j.session_id!=sid:raise HTTPException(404,'JOB_NOT_FOUND')
         return scheduler.cancel_job(jid)
     @app.get('/sessions/{sid}/state')

@@ -11,3 +11,5 @@ V2 原始拒绝摘要保留在 `docs/V2_ENVIRONMENT_BLOCKER.md`，没有覆盖�
 Python 审计仅覆盖该 Python 进程，记录了本地代理 socket 和导入期间 cmd.exe 子进程，未记录命令参数和任何请求载荷；它不是全机器抓包，不能替代历史进程链取证。当前 DeepSeek 请求获准执行与历史发起组件已定位是两个不同结论。历史归因仍列为未解决证据缺口；当前阻塞在本次受控探测中未复现。
 
 后续真实评测继续相同入口，并检查预先存在的遥测退出状态。若重新出现自动审批拒绝则停止受影响通信，不改入口重试。当前无需用户手动操作。
+
+补充导入审计：`results/v21/qwen_import_audit.json` 的只读调用栈将本次 cmd.exe 子进程定位到 helpers.py 导入时调用 Python 标准库 platform.system → uname → win32_ver → _syscmd_ver → subprocess.check_output，即 Windows 版本探测。该结果解释当前 Python 导入产生的子进程，不能用来解释或否认历史 Visual Studio 遥测。没有改用 cmd 作为评测执行入口。
