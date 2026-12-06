@@ -55,10 +55,12 @@ def main():
         [('目标微平均召回','goal_matches','goals_expected'),('目标微平均精确率','goal_matches','goals_predicted'),('错误/多余动作比例','incorrect_actions','goals_predicted')]])
     latency=table(['组','总输入 Token','总输出 Token','平均生成 Token','平均本地生成秒'],[
         [a,o[a]['input_tokens'],o[a]['output_tokens'],f"{o[a]['mean_output_tokens']:.2f}",f"{o[a]['mean_generation_latency_s']:.3f}"] for a in arms])
+    failure_keys=sorted({k for a in arms for k in o[a]['failure_counts']})
+    failure_table=table(['首个失败归因',*list(arms)],[[key,*[o[a]['failure_counts'].get(key,0) for a in arms]] for key in failure_keys])
     category=table(['类别','任务数','A 严格/业务','B 严格/业务','C 严格/业务','D 严格/业务'],[
         [cat,arms['A']['categories'][cat]['tasks'],*[f"{arms[a]['categories'][cat]['strict_plan']['numerator']}/{arms[a]['categories'][cat]['business_success']['numerator']}" for a in arms]] for cat in arms['A']['categories']])
-    training=table(['组','训练样本/Prompt','更新步','训练秒','峰值 allocated GiB','峰值 reserved GiB','变化张量'],[
-        [a,t['training_examples'],t['optimizer_steps'],f"{t['training_elapsed_s']:.2f}",f"{t['peak_allocated_bytes']/2**30:.3f}",f"{t['peak_reserved_bytes']/2**30:.3f}",f"{t['changed_tensors']}/{t['trainable_tensors']}"] for a,t in tr.items()])
+    training=table(['组','训练样本/Prompt','optimizer 步','非零梯度步','训练秒','峰值 allocated GiB','峰值 reserved GiB','变化张量'],[
+        [a,t['training_examples'],t['optimizer_steps'],t['steps_with_nonzero_logged_gradient'],f"{t['training_elapsed_s']:.2f}",f"{t['peak_allocated_bytes']/2**30:.3f}",f"{t['peak_reserved_bytes']/2**30:.3f}",f"{t['changed_tensors']}/{t['trainable_tensors']}"] for a,t in tr.items()])
     interval=comp['C_minus_B']['strict_plan'];business=comp['C_minus_B']['business_success']
     main_delta=100*interval['delta'];business_delta=100*business['delta']
     interpretation=('本次 GRPO 在 SFT 基础上取得严格规划的正向变化，但是否稳定提升仍需更多独立训练重复。' if main_delta>0 else
@@ -134,7 +136,7 @@ C−B 严格规划变化 **{main_delta:+.2f} 个百分点**；96 任务配对 bo
 
 GRPO 从 B 权重出发；G=4，实际 {tr['C']['rollouts']} 条 rollout / {groups} 组 / {tr['C']['unique_prompts']} 个训练 Prompt，num_iterations=2，epsilon=0.2，组内样本标准差归一化，beta=0，未启用 KL 正则、参考模型或 Critic。日志中保留 old-policy 概率存在、真实 Advantage 和剪裁比例。`AuditedGRPO` 只追加观测，核心计算全部调用 TRL 0.22.2。
 
-候选零奖励方差组为 **{zero}/{groups} ({100*zero/groups:.1f}%)**。训练平均奖励 {tr['C']['mean_reward']:.4f}，前/后四分之一分别 {tr['C']['first_quarter_reward']:.4f}/{tr['C']['last_quarter_reward']:.4f}；前后 Prompt 不同，不能仅据此当作固定测试能力提高。训练 rollout Schema 通过 {tr['C']['schema_valid_rollouts']}/{tr['C']['rollouts']}，严格规划 {tr['C']['strict_plan_rollouts']}/{tr['C']['rollouts']}，业务通过 {tr['C']['business_success_rollouts']}/{tr['C']['rollouts']}。
+候选零奖励方差组为 **{zero}/{groups} ({100*zero/groups:.1f}%)**；只有 {tr['C']['steps_with_nonzero_logged_gradient']}/{tr['C']['optimizer_steps']} 个步骤记录到非零梯度。零 Advantage 步仍可能受 Adam 动量影响，不能把 optimizer 总步数说成同样多的新学习信号。训练平均奖励 {tr['C']['mean_reward']:.4f}，前/后四分之一分别 {tr['C']['first_quarter_reward']:.4f}/{tr['C']['last_quarter_reward']:.4f}；前后 Prompt 不同，不能仅据此当作固定测试能力提高。训练 rollout Schema 通过 {tr['C']['schema_valid_rollouts']}/{tr['C']['rollouts']}，严格规划 {tr['C']['strict_plan_rollouts']}/{tr['C']['rollouts']}，业务通过 {tr['C']['business_success_rollouts']}/{tr['C']['rollouts']}。
 
 训练前在训练集做温度差异检查，具体选择见 `grpo_preflight_decision.json`，不是根据测试选择。D 从同一 B 出发，用相同追加 Prompt 和标签，近似匹配 C 的额外训练墙钟时间；D 多做监督更新，C 花时间采样/验证，两者不是 FLOPs 或 token 数严格相等。全部最终 checkpoint 在 `selection_lock.json` 锁定后才打开 A 的封存分数并运行 B/C/D 测试。未按测试挑 checkpoint。
 
@@ -147,6 +149,10 @@ Schema 0.10，目标 0.20，参数 0.20，DAG 0.15，澄清/路由 0.10，业务
 候选在独立初始 SQLite 环境执行，gold 仅用于奖励/评测与模拟用户的选择性确认，不进入模型输入。模拟用户只批准目标、参数及依赖符合真实任务的 proposal，错误写入被执行器拦下也不会算业务成功。内存 SQLite 用于训练性能，另有磁盘等价测试与集成证据；不以其隔离性冒充共享订单并发验证。
 
 ## 失败与修复记录
+
+{failure_table}
+
+这是按预先固定顺序找到的首个失败原因，不代表一个任务只有一种错误。全部错误维度与原始输出保留于逐行记录；`failure_digest.json` 展开首个配对改善、退步及各类 GRPO 失败，包含原始输入、程序标签、两组真实输出和只读校验回放，不增加新的测试分数。
 
 1. `pilot_sft_01` 在第 13 步附近 OOM。缩小日志 entropy 中间张量并保留同值计算，第二次完成 16 步；当时另一 GPU 项目并行，不能把 OOM 单独归因于某一处代码。
 2. `pilot_grpo_01` 有 rollout 与非零 Advantage，但反传失败，没有参数更新。修复 TRL generation 后重启 checkpointing 与冻结 embedding 梯度路径的兼容问题后，`pilot_grpo_02` 完成真实 8 步更新与重载。第一次失败不算成功 GRPO。
@@ -191,7 +197,7 @@ Schema 0.10，目标 0.20，参数 0.20，DAG 0.15，澄清/路由 0.10，业务
 
 - **数据与任务定义**：在 RetailAgent 模拟售后环境构建 384 条监督规划样本及 192 条强化学习 Prompt，以原始中文、历史对话和可见订单事实生成结构化任务计划；按业务目标图族隔离训练、40 个开发任务和 96 个冻结测试任务，用独立业务规则校验程序标签。
 - **SFT 冷启动**：基于 Qwen3-0.6B、BF16 LoRA 与 TRL SFTTrainer 完成 {tr['B']['optimizer_steps']} 步训练，正确屏蔽输入与 padding loss、监督 EOS；保存并重新加载 adapter，验证 {tr['B']['changed_tensors']} 个可训练张量实际更新。
-- **GRPO / RLVR**：设计以任务语义、参数、DAG 和最终业务状态为主体的确定性奖励，并对错误写操作、重复目标和虚构授权施加惩罚；采用 TRL GRPOTrainer 完成 {tr['C']['optimizer_steps']} 步策略更新、{tr['C']['rollouts']} 条组内 rollout（G=4），审计 Advantage、policy ratio clipping 和零方差组；未启用 KL 正则。
+- **GRPO / RLVR**：设计以任务语义、参数、DAG 和最终业务状态为主体的确定性奖励，并对错误写操作、重复目标和虚构授权施加惩罚；采用 TRL GRPOTrainer 运行 {tr['C']['optimizer_steps']} 个 optimizer steps、{tr['C']['rollouts']} 条组内 rollout（G=4），审计 Advantage、policy ratio clipping 和零方差组；未启用 KL 正则。
 - **独立对照与实际结果**：在相同 96 个合成中文任务中，SFT → SFT+GRPO 的严格规划通过率为 {pct(b['strict_plan']['rate'])} → {pct(c['strict_plan']['rate'])}，业务通过率为 {pct(b['business_success']['rate'])} → {pct(c['business_success']['rate'])}；同时保留初始模型与相近追加训练时间的继续 SFT 对照，公开全部失败及成本，不将奖励增长等同于测试提升。
 - **工程闭环**：将真实训练模型接入原政策、授权、DAG 与事务执行器，提供多订单、依赖分支和政策拦截 Trace；新增 {test_results['rl']['tests']} 项 RL/集成自动测试，原 {test_results['v21']['tests']} 项工程测试保持通过；累计本地训练保守占用 {resources['used_seconds']/3600:.2f} 小时，未新增 API 调用。
 
@@ -205,7 +211,7 @@ Schema 0.10，目标 0.20，参数 0.20，DAG 0.15，澄清/路由 0.10，业务
 
 在 96 个冻结的合成中文目标图任务中，SFT 的严格规划通过 {b['strict_plan']['numerator']}/96，GRPO 后 {c['strict_plan']['numerator']}/96；业务验收分别为 {b['business_success']['numerator']}/96 和 {c['business_success']['numerator']}/96。{interpretation}
 
-GRPO 确实进行了 {tr['C']['optimizer_steps']} 步更新、{tr['C']['rollouts']} 条 rollout，{tr['C']['changed_tensors']} 个 LoRA 张量发生变化；但 {zero}/{groups} 组奖励方差为零，说明大量采样没有候选间区分信号。可以说“完成了可验证奖励的真实后训练闭环，并测出了实际权衡”，不能把实现算法、训练奖励和独立测试提升当成同一件事。
+GRPO 运行了 {tr['C']['optimizer_steps']} 个 optimizer steps，其中 {tr['C']['steps_with_nonzero_logged_gradient']} 步记录到非零梯度，实际产生 {tr['C']['rollouts']} 条 rollout，{tr['C']['changed_tensors']} 个 LoRA 张量发生变化；但 {zero}/{groups} 组奖励方差为零，说明大量采样没有候选间区分信号。可以说“完成了可验证奖励的真实后训练闭环，并测出了实际权衡”，不能把实现算法、训练奖励和独立测试提升当成同一件事。
 
 这只有一个训练种子，任务来自程序组合，安全写入还依赖执行器与正确的外部确认。面试时主动说明这些边界，比省略负面结果更能说明你理解实验。完整分层分数、配对区间与失败在 `RESUME_EVIDENCE_REPORT_RL.md` 和 `results/rl/comparison.json`。
 

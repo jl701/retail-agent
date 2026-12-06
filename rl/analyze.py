@@ -23,6 +23,9 @@ def training_summary(name):
     summary={k:v for k,v in result.items() if k not in ('tensor_updates','adapter_files')}
     summary.update(trainable_parameters=registration['trainable_parameters'],training_examples=len(registration['training_ids']),
                    optimizer=result['optimizer_steps'],initialization=registration['adapter_initialization'])
+    metrics=read_jsonl(directory/'metrics.jsonl')
+    summary['steps_with_nonzero_logged_gradient']=sum(float(r.get('grad_norm',0))>0 for r in metrics)
+    summary['trainer_reported_num_tokens']=max((r.get('num_tokens',0) for r in metrics),default=0)
     if (directory/'rollouts.jsonl').exists():
         rows=read_jsonl(directory/'rollouts.jsonl');groups=[rows[i:i+4] for i in range(0,len(rows),4)]
         assert all(len(g)==4 and len({r['case_id'] for r in g})==1 for g in groups)
