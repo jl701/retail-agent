@@ -7,10 +7,10 @@ ROOT=Path(__file__).resolve().parents[1]
 def main(destination):
     dest=Path(destination).resolve()
     allowed=Path(os.environ['TEMP']).resolve()
-    if not dest.is_relative_to(allowed):raise SystemExit('Release destination must be an explicitly named temp subdirectory')
+    if not (dest.is_relative_to(allowed) or dest.is_relative_to(ROOT/'runtime/releases')):raise SystemExit('Release destination must stay in temp or project runtime/releases')
     if dest.exists():raise SystemExit('Refusing overwrite')
     if subprocess.check_output(['git','status','--porcelain'],cwd=ROOT,text=True).strip():raise SystemExit('Commit reviewed changes first')
-    dest.mkdir();stage=dest/'stage';stage.mkdir();commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
+    dest.mkdir(parents=True);stage=dest/'stage';stage.mkdir();commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
     for rel in filter(None,subprocess.check_output(['git','ls-files','-z'],cwd=ROOT).decode('utf-8').split('\0')):
         src=ROOT/rel
         if not src.is_file() or src.name.startswith('.env'):continue
