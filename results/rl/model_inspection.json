@@ -1,0 +1,101 @@
+{
+  "lengths": {
+    "sft": {
+      "max_prompt": 843,
+      "max_completion": 141,
+      "max_total": 970,
+      "mean_prompt": 623.8203125
+    },
+    "grpo": {
+      "max_prompt": 841,
+      "max_completion": 141,
+      "max_total": 967,
+      "mean_prompt": 623.796875
+    },
+    "dev": {
+      "max_prompt": 844,
+      "max_completion": 136,
+      "max_total": 968,
+      "mean_prompt": 635.225
+    }
+  },
+  "eos_token": "<|im_end|>",
+  "eos_id": 151645,
+  "pad_token": "<|endoftext|>",
+  "template_disabled_thinking": true,
+  "peak_allocated_bytes": 1380088320,
+  "peak_reserved_bytes": 1512046592,
+  "base_samples": [
+    {
+      "input": {
+        "email": "lin@example.test",
+        "message": "我有几笔售后需求，请核对：1）仅当O6997545尚未发货时，订单O6997545我不要了，办理取消；2）核实订单O2895640目前的情况；只在第1项因条件不符被跳过的情况下才做这项。",
+        "history": [],
+        "visible_orders": [
+          {
+            "id": "O6997545",
+            "status": "shipped",
+            "address": "宁波市模拟原址578号"
+          },
+          {
+            "id": "O2895640",
+            "status": "pending",
+            "address": "宁波市模拟原址579号"
+          },
+          {
+            "id": "O5947881",
+            "status": "pending",
+            "address": "杭州市模拟保留路88号"
+          }
+        ]
+      },
+      "text": "```json\n{\n  \"goals\": [\n    {\n      \"id\": \"g1\",\n      \"action\": \"query\",\n      \"order_id\": \"O6997545\"\n    },\n    {\n      \"id\": \"g2\",\n      \"action\": \"query\",\n      \"order_id\": \"O2895640\"\n    }\n  ],\n  \"missing_fields\": [],\n  \"escalation\": false\n}\n```",
+      "input_tokens": 527,
+      "output_tokens": 95,
+      "latency_s": 2.5484019999998964,
+      "batch_latency_s": 5.096803999999793,
+      "batch_size": 2,
+      "finished_eos": true
+    },
+    {
+      "input": {
+        "email": "lin@example.test",
+        "message": "我有几笔售后需求，请核对：1）仅当O8175717尚未发货时，订单O8175717请换成这个配送地点：“苏州市星港街70号5栋150室”；2）介绍订单O5640820能如何退货，仅答疑；3）介绍订单O7898060能如何退货，仅答疑；只在第1项因条件不符被跳过的情况下才做这项。",
+        "history": [],
+        "visible_orders": [
+          {
+            "id": "O8175717",
+            "status": "shipped",
+            "address": "宁波市模拟原址583号"
+          },
+          {
+            "id": "O5640820",
+            "status": "delivered",
+            "address": "宁波市模拟原址584号",
+            "delivered_at": "2026-12-01"
+          },
+          {
+            "id": "O7898060",
+            "status": "delivered",
+            "address": "宁波市模拟原址585号",
+            "delivered_at": "2026-12-01"
+          },
+          {
+            "id": "O7356345",
+            "status": "pending",
+            "address": "杭州市模拟保留路88号"
+          }
+        ]
+      },
+      "text": "{\"goals\":[{\"id\":\"g1\",\"action\":\"query\",\"order_id\":\"O8175717\"},{\"id\":\"g2\",\"action\":\"query\",\"order_id\":\"O5640820\"},{\"id\":\"g3\",\"action\":\"query\",\"order_id\":\"O7898060\"},{\"id\":\"g4\",\"action\":\"query\",\"order_id\":\"O7356345\"}],\"missing_fields\":[],\"escalation\":false}",
+      "input_tokens": 622,
+      "output_tokens": 98,
+      "latency_s": 2.5484019999998964,
+      "batch_latency_s": 5.096803999999793,
+      "batch_size": 2,
+      "finished_eos": true
+    }
+  ],
+  "trl_grpo_source_sha256": "87c08587d7395a3ad15ed5bf42b571715dc8f0a4540455d6d29efd830dbf4654",
+  "trl_sft_source_sha256": "8df4a7f671a6b838c26b3e8870bdc83c20d78fe5811dfa38e08bc536d538c8e3"
+}
