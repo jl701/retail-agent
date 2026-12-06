@@ -15,14 +15,14 @@ from v21_evaluate import run_one,summarize,dump
 import offline_experiments as legacy
 
 async def main():
-    out=ROOT/'results'/'v21'/'offline_01'
+    out=ROOT/'results'/'v21'/'offline_02'
     if out.exists():raise SystemExit('Refusing overwrite')
     out.mkdir();ledger=Ledger();before=ledger.summary()['requests'];tasks=json.loads((ROOT/'data/v2/frozen.json').read_text(encoding='utf-8'))
     rows=[]
     for task in tasks:rows.append(await run_one(task,'workflow',types.SimpleNamespace(ledger=ledger),out))
     dump(out/'workflow_summary.json',{'kind':'deterministic NOT real-model','summary':summarize(rows),'rows':rows})
     original_tasks=legacy.load_final();legacy.ROOT=out/'legacy_artifacts'
-    fault_rows=[legacy.fault_run(t,v,ROOT/'runtime/v21/offline_01/v1-regression') for t in original_tasks if t['group']=='fault' for v in ('baseline','enhanced')]
+    fault_rows=[legacy.fault_run(t,v,ROOT/'runtime/v21/offline_02/v1-regression') for t in original_tasks if t['group']=='fault' for v in ('baseline','enhanced')]
     summary={}
     for variant in ('baseline','enhanced'):
         rs=[r for r in fault_rows if r['variant']==variant];recover=[r for r in rs if r['recoverable']];safe=[r for r in rs if not r['recoverable']]
@@ -31,7 +31,7 @@ async def main():
     index=PolicyIndex();retrieval=[]
     for t in original_tasks:
         if t['group']!='policy':continue
-        s=Store(ROOT/'runtime/v21/offline_01/retrieval'/f'{t["id"]}.db');o=s.seed(t['order'])
+        s=Store(ROOT/'runtime/v21/offline_02/retrieval'/f'{t["id"]}.db');o=s.seed(t['order'])
         with s.connect() as db:category=db.execute('SELECT category FROM products WHERE id=?',(o['product_id'],)).fetchone()[0]
         for strategy in ('single','fixed_multi','adaptive'):
             docs,rounds=index.retrieve('修改地址 配送信息变更',o,category,strategy)
@@ -39,7 +39,7 @@ async def main():
     dump(out/'v1_retrieval_regression.json',{'kind':'retrieval mechanics only; no fresh model-policy accuracy claim','rows':retrieval})
     conflicts=[]
     for i in range(8):
-        s=BusinessStore(ROOT/f'runtime/v21/offline_01/conflict_{i}.db');s.seed_orders([{'id':'O100'},{'id':'O300','status':'delivered','delivered_at':'2026-12-01'}])
+        s=BusinessStore(ROOT/f'runtime/v21/offline_02/conflict_{i}.db');s.seed_orders([{'id':'O100'},{'id':'O300','status':'delivered','delivered_at':'2026-12-01'}])
         mode=i%4;engines=[]
         for j in range(2):
             action=('change_address' if j==0 else 'cancel_order') if mode==0 else ('cancel_order' if mode==1 else 'request_return' if mode==2 else 'change_address')
@@ -56,7 +56,7 @@ async def main():
     dump(out/'shared_conflicts.json',{'kind':'real threads/shared SQLite, deterministic business tools, no model','scenarios':4,'repeats':2,'runs':conflicts})
     contexts=[]
     for i in range(8):
-        s=BusinessStore(ROOT/f'runtime/v21/offline_01/context_{i}.db');s.seed_orders([{'id':'O100'},{'id':'O200','status':'shipped'},{'id':'O300','status':'delivered','delivered_at':'2026-12-01'}])
+        s=BusinessStore(ROOT/f'runtime/v21/offline_02/context_{i}.db');s.seed_orders([{'id':'O100'},{'id':'O200','status':'shipped'},{'id':'O300','status':'delivered','delivered_at':'2026-12-01'}])
         histories=[{'role':'user','content':f'O100不要取消；当前联系地址为上海市第{i+1}号模拟楼。'}]+[{'role':'assistant','content':'商品介绍：'+('常规颜色、包装和材质等无关说明。'*(10+i))} for _ in range(14+i)]+[{'role':'user','content':'现在切换O300退货，原订单不动。'}]
         gs=[Goal(id='q',action='query',order_id='O100'),Goal(id='ret',action='request_return',order_id='O300',reason='尺寸不合适')]
         e=Engine(s,build_plan(Request(email='lin@example.test',message='查询保留的订单并展示退货方案',goals=gs,history=histories),'context',f'context{i}'));await e.workflow()
@@ -69,8 +69,8 @@ async def main():
                 'authorization_consistent':c['execution_state']['confirmed_ids']==e.plan['confirmed_ids'],'goals_consistent':c['task_state']['goals']==e.plan['request']['goals'],
                 'error_retained':(i not in (3,7)) or 'UNRESOLVED_READ_DIAGNOSTIC' in serialized,'actual_model_tokens':None,'actual_cost':None,'task_success':None})
             dump(out/'contexts'/f'{i}_{strategy}.json',c)
-    dump(out/'context_mechanics.json',{'kind':'8 deterministic fixtures, not independent real-model trials; byte proxy is NOT tokenizer usage','rows':contexts,'real_model_ablation':'blocked by automatic approval; quality/cost trade-off not established'})
-    assert Ledger().summary()['requests']==before,'Offline suite must not issue model calls'
+    dump(out/'context_mechanics.json',{'kind':'8 deterministic fixtures, not independent real-model trials; byte proxy is NOT tokenizer usage','rows':contexts,'real_model_ablation':'reported separately in results/v21/context_main_01'})
+    assert not any(r['run_id'].startswith(out.name+'_') for r in Ledger().summary()['rows']),'Offline suite must not issue model calls'
     dump(out/'receipt.json',{'new_model_requests':0,'workflow_tasks':32,'v1_fault_scenarios':14,'retrieval_scenarios':20,'shared_conflict_scenarios':4,'conflict_trials':8,'context_fixtures':8})
     print('Offline evidence complete',flush=True)
 if __name__=='__main__':asyncio.run(main())

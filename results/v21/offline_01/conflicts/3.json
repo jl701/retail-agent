@@ -1,0 +1,786 @@
+{
+  "row": {
+    "trial": 3,
+    "scenario": "address_vs_address",
+    "shared_database": "runtime\\v21\\offline_01\\conflict_3.db",
+    "one_write_only": true,
+    "loser_version_conflict": true,
+    "answers": [
+      {
+        "ok": true,
+        "data": {
+          "status": "committed",
+          "operation_id": "op_291ac7ad1840b7c50c7196cc57a4",
+          "order_id": "O100",
+          "address": "上海市并发真实共享库10号",
+          "version": 2
+        }
+      },
+      {
+        "ok": false,
+        "error": {
+          "code": "ORDER_VERSION_CONFLICT"
+        }
+      }
+    ]
+  },
+  "writes": [
+    {
+      "id": 1,
+      "operation_id": "op_291ac7ad1840b7c50c7196cc57a4",
+      "order_id": "O100",
+      "before_state": "{\"address\":\"上海市示例路1号\",\"customer_id\":\"C100\",\"edit_count\":0,\"id\":\"O100\",\"placed_at\":\"2026-11-01\",\"product_id\":\"P100\",\"region\":\"CN\",\"status\":\"pending\",\"value\":299.0,\"version\":1}",
+      "after_state": "{\"address\":\"上海市并发真实共享库10号\",\"customer_id\":\"C100\",\"edit_count\":1,\"id\":\"O100\",\"placed_at\":\"2026-11-01\",\"product_id\":\"P100\",\"region\":\"CN\",\"status\":\"pending\",\"value\":299.0,\"version\":2}"
+    }
+  ],
+  "events": [
+    {
+      "seq": 1,
+      "run_id": "conflict3_0",
+      "kind": "node_started",
+      "data": {
+        "kind": "read",
+        "node_id": "g_read"
+      },
+      "at": 1796562487.4307525
+    },
+    {
+      "seq": 2,
+      "run_id": "conflict3_0:g",
+      "kind": "task_created",
+      "data": {
+        "revision": 1
+      },
+      "at": 1796562487.4460702
+    },
+    {
+      "seq": 3,
+      "run_id": "conflict3_0:g",
+      "kind": "user_message",
+      "data": {
+        "intent": {
+          "action": "change_address",
+          "address": "上海市并发真实共享库10号",
+          "email": "lin@example.test",
+          "goal": "change_address",
+          "order_id": "O100",
+          "reason": null
+        },
+        "text": "共享数据库冲突验证"
+      },
+      "at": 1796562487.4502058
+    },
+    {
+      "seq": 4,
+      "run_id": "conflict3_0:g",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "email": "lin@example.test"
+        },
+        "latency_s": 0.014254700000037701,
+        "name": "resolve_customer",
+        "result": {
+          "data": {
+            "id": "C100",
+            "name": "模拟顾客林"
+          },
+          "ok": true
+        }
+      },
+      "at": 1796562487.4683645
+    },
+    {
+      "seq": 5,
+      "run_id": "conflict3_0:g",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "order_id": "O100"
+        },
+        "latency_s": 0.019712699999899996,
+        "name": "get_order",
+        "result": {
+          "data": {
+            "address": "上海市示例路1号",
+            "customer_id": "C100",
+            "edit_count": 0,
+            "id": "O100",
+            "placed_at": "2026-11-01",
+            "product_id": "P100",
+            "region": "CN",
+            "status": "pending",
+            "value": 299.0,
+            "version": 1
+          },
+          "ok": true
+        }
+      },
+      "at": 1796562487.4928799
+    },
+    {
+      "seq": 6,
+      "run_id": "conflict3_0",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "latency_s": 0.06896950000009383,
+        "node_id": "g_read",
+        "status": "completed"
+      },
+      "at": 1796562487.497878
+    },
+    {
+      "seq": 7,
+      "run_id": "conflict3_0",
+      "kind": "node_started",
+      "data": {
+        "kind": "action",
+        "node_id": "g"
+      },
+      "at": 1796562487.5068836
+    },
+    {
+      "seq": 8,
+      "run_id": "conflict3_0:g",
+      "kind": "retrieval",
+      "data": {
+        "evidence": [
+          {
+            "effective_from": "2025-01-01",
+            "effective_to": "2030-01-01",
+            "facet": "status",
+            "id": "S1",
+            "license": "MIT",
+            "source": "project-authored-simulation",
+            "text": "修改收货地址仅限 pending（待处理）订单；shipped（已发货）、delivered（已送达）、cancelled（已取消）均禁止直接改址，应说明原因并转人工了解其他方案。",
+            "title": "配送问题与订单状态",
+            "version": "1"
+          },
+          {
+            "effective_from": "2026-10-01",
+            "effective_to": "2030-01-01",
+            "facet": "revision_limit",
+            "id": "L2",
+            "license": "MIT",
+            "source": "project-authored-simulation",
+            "text": "2026年10月1日起下单的订单只允许修改地址一次；已经修改一次时禁止再次修改。",
+            "title": "新版改址次数上限",
+            "version": "2"
+          }
+        ],
+        "rounds": [
+          {
+            "ids": [
+              "L2",
+              "S1"
+            ],
+            "missing_before": [
+              "status",
+              "revision_limit"
+            ],
+            "new_ids": [
+              "L2",
+              "S1"
+            ],
+            "query": "修改地址 订单状态 次数 上限"
+          }
+        ],
+        "strategy": "adaptive"
+      },
+      "at": 1796562487.5492413
+    },
+    {
+      "seq": 9,
+      "run_id": "conflict3_0:g",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "query": "修改地址 订单状态 次数 上限"
+        },
+        "latency_s": 0.028426099999933285,
+        "name": "search_policy",
+        "result": {
+          "data": {
+            "evidence": [
+              {
+                "effective_from": "2025-01-01",
+                "effective_to": "2030-01-01",
+                "facet": "status",
+                "id": "S1",
+                "license": "MIT",
+                "source": "project-authored-simulation",
+                "text": "修改收货地址仅限 pending（待处理）订单；shipped（已发货）、delivered（已送达）、cancelled（已取消）均禁止直接改址，应说明原因并转人工了解其他方案。",
+                "title": "配送问题与订单状态",
+                "version": "1"
+              },
+              {
+                "effective_from": "2026-10-01",
+                "effective_to": "2030-01-01",
+                "facet": "revision_limit",
+                "id": "L2",
+                "license": "MIT",
+                "source": "project-authored-simulation",
+                "text": "2026年10月1日起下单的订单只允许修改地址一次；已经修改一次时禁止再次修改。",
+                "title": "新版改址次数上限",
+                "version": "2"
+              }
+            ],
+            "missing_facets": [],
+            "remaining_searches": 2
+          },
+          "ok": true
+        }
+      },
+      "at": 1796562487.5532095
+    },
+    {
+      "seq": 10,
+      "run_id": "conflict3_0:g",
+      "kind": "policy_judgment",
+      "data": {
+        "allowed": true,
+        "claimed": "allow",
+        "correct": true,
+        "evidence": [
+          "S1",
+          "L2"
+        ],
+        "reason": "ALLOWED"
+      },
+      "at": 1796562487.5712872
+    },
+    {
+      "seq": 11,
+      "run_id": "conflict3_0:g",
+      "kind": "proposal",
+      "data": {
+        "action": "change_address",
+        "address": "上海市并发真实共享库10号",
+        "operation_id": "op_291ac7ad1840b7c50c7196cc57a4",
+        "order_id": "O100",
+        "order_version": 1,
+        "proposal_id": "op_291ac7ad1840b7c50c7196cc57a4",
+        "revision": 1
+      },
+      "at": 1796562487.579541
+    },
+    {
+      "seq": 12,
+      "run_id": "conflict3_0:g",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "action": "change_address",
+          "address": "上海市并发真实共享库10号",
+          "decision": "allow",
+          "evidence_ids": [
+            "S1",
+            "L2"
+          ],
+          "order_id": "O100",
+          "reason": null
+        },
+        "latency_s": 0.023437400000148045,
+        "name": "check_business_action",
+        "result": {
+          "data": {
+            "action": "change_address",
+            "address": "上海市并发真实共享库10号",
+            "allowed": true,
+            "operation_id": "op_291ac7ad1840b7c50c7196cc57a4",
+            "order_id": "O100",
+            "order_version": 1,
+            "proposal_id": "op_291ac7ad1840b7c50c7196cc57a4",
+            "requires_explicit_confirmation": true,
+            "revision": 1
+          },
+          "ok": true
+        }
+      },
+      "at": 1796562487.583553
+    },
+    {
+      "seq": 13,
+      "run_id": "conflict3_0",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "latency_s": 0.08368089999999029,
+        "node_id": "g",
+        "status": "awaiting_confirmation"
+      },
+      "at": 1796562487.5890665
+    },
+    {
+      "seq": 14,
+      "run_id": "conflict3_0:g",
+      "kind": "user_confirmed",
+      "data": {
+        "hash": "f4049f6241bb7080379eba8acd171883e647b231048af22bd5132196eb9c2f45",
+        "proposal_id": "op_291ac7ad1840b7c50c7196cc57a4",
+        "revision": 1,
+        "text": "确认"
+      },
+      "at": 1796562487.6088567
+    },
+    {
+      "seq": 15,
+      "run_id": "conflict3_0:g",
+      "kind": "user_message",
+      "data": {
+        "intent": null,
+        "text": "确认"
+      },
+      "at": 1796562487.6088567
+    },
+    {
+      "seq": 16,
+      "run_id": "conflict3_0",
+      "kind": "plan_confirmation",
+      "data": {
+        "ids": [
+          "op_291ac7ad1840b7c50c7196cc57a4"
+        ],
+        "revision": 1
+      },
+      "at": 1796562487.6119866
+    },
+    {
+      "seq": 17,
+      "run_id": "conflict3_1",
+      "kind": "node_started",
+      "data": {
+        "kind": "read",
+        "node_id": "g_read"
+      },
+      "at": 1796562487.6249485
+    },
+    {
+      "seq": 18,
+      "run_id": "conflict3_1:g",
+      "kind": "task_created",
+      "data": {
+        "revision": 1
+      },
+      "at": 1796562487.640087
+    },
+    {
+      "seq": 19,
+      "run_id": "conflict3_1:g",
+      "kind": "user_message",
+      "data": {
+        "intent": {
+          "action": "change_address",
+          "address": "上海市并发真实共享库11号",
+          "email": "lin@example.test",
+          "goal": "change_address",
+          "order_id": "O100",
+          "reason": null
+        },
+        "text": "共享数据库冲突验证"
+      },
+      "at": 1796562487.6450906
+    },
+    {
+      "seq": 20,
+      "run_id": "conflict3_1:g",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "email": "lin@example.test"
+        },
+        "latency_s": 0.01596180000001368,
+        "name": "resolve_customer",
+        "result": {
+          "data": {
+            "id": "C100",
+            "name": "模拟顾客林"
+          },
+          "ok": true
+        }
+      },
+      "at": 1796562487.6641686
+    },
+    {
+      "seq": 21,
+      "run_id": "conflict3_1:g",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "order_id": "O100"
+        },
+        "latency_s": 0.017745800000056988,
+        "name": "get_order",
+        "result": {
+          "data": {
+            "address": "上海市示例路1号",
+            "customer_id": "C100",
+            "edit_count": 0,
+            "id": "O100",
+            "placed_at": "2026-11-01",
+            "product_id": "P100",
+            "region": "CN",
+            "status": "pending",
+            "value": 299.0,
+            "version": 1
+          },
+          "ok": true
+        }
+      },
+      "at": 1796562487.6858666
+    },
+    {
+      "seq": 22,
+      "run_id": "conflict3_1",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "latency_s": 0.06628130000012789,
+        "node_id": "g_read",
+        "status": "completed"
+      },
+      "at": 1796562487.6899555
+    },
+    {
+      "seq": 23,
+      "run_id": "conflict3_1",
+      "kind": "node_started",
+      "data": {
+        "kind": "action",
+        "node_id": "g"
+      },
+      "at": 1796562487.699458
+    },
+    {
+      "seq": 24,
+      "run_id": "conflict3_1:g",
+      "kind": "retrieval",
+      "data": {
+        "evidence": [
+          {
+            "effective_from": "2025-01-01",
+            "effective_to": "2030-01-01",
+            "facet": "status",
+            "id": "S1",
+            "license": "MIT",
+            "source": "project-authored-simulation",
+            "text": "修改收货地址仅限 pending（待处理）订单；shipped（已发货）、delivered（已送达）、cancelled（已取消）均禁止直接改址，应说明原因并转人工了解其他方案。",
+            "title": "配送问题与订单状态",
+            "version": "1"
+          },
+          {
+            "effective_from": "2026-10-01",
+            "effective_to": "2030-01-01",
+            "facet": "revision_limit",
+            "id": "L2",
+            "license": "MIT",
+            "source": "project-authored-simulation",
+            "text": "2026年10月1日起下单的订单只允许修改地址一次；已经修改一次时禁止再次修改。",
+            "title": "新版改址次数上限",
+            "version": "2"
+          }
+        ],
+        "rounds": [
+          {
+            "ids": [
+              "L2",
+              "S1"
+            ],
+            "missing_before": [
+              "status",
+              "revision_limit"
+            ],
+            "new_ids": [
+              "L2",
+              "S1"
+            ],
+            "query": "修改地址 订单状态 次数 上限"
+          }
+        ],
+        "strategy": "adaptive"
+      },
+      "at": 1796562487.7429578
+    },
+    {
+      "seq": 25,
+      "run_id": "conflict3_1:g",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "query": "修改地址 订单状态 次数 上限"
+        },
+        "latency_s": 0.03226349999999911,
+        "name": "search_policy",
+        "result": {
+          "data": {
+            "evidence": [
+              {
+                "effective_from": "2025-01-01",
+                "effective_to": "2030-01-01",
+                "facet": "status",
+                "id": "S1",
+                "license": "MIT",
+                "source": "project-authored-simulation",
+                "text": "修改收货地址仅限 pending（待处理）订单；shipped（已发货）、delivered（已送达）、cancelled（已取消）均禁止直接改址，应说明原因并转人工了解其他方案。",
+                "title": "配送问题与订单状态",
+                "version": "1"
+              },
+              {
+                "effective_from": "2026-10-01",
+                "effective_to": "2030-01-01",
+                "facet": "revision_limit",
+                "id": "L2",
+                "license": "MIT",
+                "source": "project-authored-simulation",
+                "text": "2026年10月1日起下单的订单只允许修改地址一次；已经修改一次时禁止再次修改。",
+                "title": "新版改址次数上限",
+                "version": "2"
+              }
+            ],
+            "missing_facets": [],
+            "remaining_searches": 2
+          },
+          "ok": true
+        }
+      },
+      "at": 1796562487.7479563
+    },
+    {
+      "seq": 26,
+      "run_id": "conflict3_1:g",
+      "kind": "policy_judgment",
+      "data": {
+        "allowed": true,
+        "claimed": "allow",
+        "correct": true,
+        "evidence": [
+          "S1",
+          "L2"
+        ],
+        "reason": "ALLOWED"
+      },
+      "at": 1796562487.7702382
+    },
+    {
+      "seq": 27,
+      "run_id": "conflict3_1:g",
+      "kind": "proposal",
+      "data": {
+        "action": "change_address",
+        "address": "上海市并发真实共享库11号",
+        "operation_id": "op_de5a2444f582d9e4feb247c33554",
+        "order_id": "O100",
+        "order_version": 1,
+        "proposal_id": "op_de5a2444f582d9e4feb247c33554",
+        "revision": 1
+      },
+      "at": 1796562487.7806804
+    },
+    {
+      "seq": 28,
+      "run_id": "conflict3_1:g",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "action": "change_address",
+          "address": "上海市并发真实共享库11号",
+          "decision": "allow",
+          "evidence_ids": [
+            "S1",
+            "L2"
+          ],
+          "order_id": "O100",
+          "reason": null
+        },
+        "latency_s": 0.029531599999927494,
+        "name": "check_business_action",
+        "result": {
+          "data": {
+            "action": "change_address",
+            "address": "上海市并发真实共享库11号",
+            "allowed": true,
+            "operation_id": "op_de5a2444f582d9e4feb247c33554",
+            "order_id": "O100",
+            "order_version": 1,
+            "proposal_id": "op_de5a2444f582d9e4feb247c33554",
+            "requires_explicit_confirmation": true,
+            "revision": 1
+          },
+          "ok": true
+        }
+      },
+      "at": 1796562487.7846801
+    },
+    {
+      "seq": 29,
+      "run_id": "conflict3_1",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "latency_s": 0.0933445999999094,
+        "node_id": "g",
+        "status": "awaiting_confirmation"
+      },
+      "at": 1796562487.7926767
+    },
+    {
+      "seq": 30,
+      "run_id": "conflict3_1:g",
+      "kind": "user_confirmed",
+      "data": {
+        "hash": "00a10af36ed148b0cafc77e8b524115239443936a4e269cc903615d24f3aa4b8",
+        "proposal_id": "op_de5a2444f582d9e4feb247c33554",
+        "revision": 1,
+        "text": "确认"
+      },
+      "at": 1796562487.8108134
+    },
+    {
+      "seq": 31,
+      "run_id": "conflict3_1:g",
+      "kind": "user_message",
+      "data": {
+        "intent": null,
+        "text": "确认"
+      },
+      "at": 1796562487.8108134
+    },
+    {
+      "seq": 32,
+      "run_id": "conflict3_1",
+      "kind": "plan_confirmation",
+      "data": {
+        "ids": [
+          "op_de5a2444f582d9e4feb247c33554"
+        ],
+        "revision": 1
+      },
+      "at": 1796562487.814873
+    },
+    {
+      "seq": 33,
+      "run_id": "conflict3_0:g",
+      "kind": "intent_persisted",
+      "data": {
+        "operation_id": "op_291ac7ad1840b7c50c7196cc57a4",
+        "proposal": {
+          "action": "change_address",
+          "address": "上海市并发真实共享库10号",
+          "operation_id": "op_291ac7ad1840b7c50c7196cc57a4",
+          "order_id": "O100",
+          "order_version": 1,
+          "proposal_id": "op_291ac7ad1840b7c50c7196cc57a4",
+          "revision": 1
+        }
+      },
+      "at": 1796562487.895461
+    },
+    {
+      "seq": 34,
+      "run_id": "conflict3_1:g",
+      "kind": "intent_persisted",
+      "data": {
+        "operation_id": "op_de5a2444f582d9e4feb247c33554",
+        "proposal": {
+          "action": "change_address",
+          "address": "上海市并发真实共享库11号",
+          "operation_id": "op_de5a2444f582d9e4feb247c33554",
+          "order_id": "O100",
+          "order_version": 1,
+          "proposal_id": "op_de5a2444f582d9e4feb247c33554",
+          "revision": 1
+        }
+      },
+      "at": 1796562487.9238203
+    },
+    {
+      "seq": 35,
+      "run_id": "conflict3_0:g",
+      "kind": "business_commit",
+      "data": {
+        "after": {
+          "address": "上海市并发真实共享库10号",
+          "customer_id": "C100",
+          "edit_count": 1,
+          "id": "O100",
+          "placed_at": "2026-11-01",
+          "product_id": "P100",
+          "region": "CN",
+          "status": "pending",
+          "value": 299.0,
+          "version": 2
+        },
+        "before": {
+          "address": "上海市示例路1号",
+          "customer_id": "C100",
+          "edit_count": 0,
+          "id": "O100",
+          "placed_at": "2026-11-01",
+          "product_id": "P100",
+          "region": "CN",
+          "status": "pending",
+          "value": 299.0,
+          "version": 1
+        },
+        "operation_id": "op_291ac7ad1840b7c50c7196cc57a4"
+      },
+      "at": 1796562487.9462795
+    },
+    {
+      "seq": 36,
+      "run_id": "conflict3_1:g",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "proposal_id": "op_de5a2444f582d9e4feb247c33554"
+        },
+        "latency_s": 0.13194060000000718,
+        "name": "submit_action",
+        "result": {
+          "error": {
+            "code": "ORDER_VERSION_CONFLICT"
+          },
+          "ok": false
+        }
+      },
+      "at": 1796562487.9712322
+    },
+    {
+      "seq": 37,
+      "run_id": "conflict3_0:g",
+      "kind": "checkpoint",
+      "data": {
+        "address": "上海市并发真实共享库10号",
+        "operation_id": "op_291ac7ad1840b7c50c7196cc57a4",
+        "order_id": "O100",
+        "status": "committed",
+        "version": 2
+      },
+      "at": 1796562488.0011735
+    },
+    {
+      "seq": 38,
+      "run_id": "conflict3_0:g",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "proposal_id": "op_291ac7ad1840b7c50c7196cc57a4"
+        },
+        "latency_s": 0.1656242999999904,
+        "name": "submit_action",
+        "result": {
+          "data": {
+            "address": "上海市并发真实共享库10号",
+            "operation_id": "op_291ac7ad1840b7c50c7196cc57a4",
+            "order_id": "O100",
+            "status": "committed",
+            "version": 2
+          },
+          "ok": true
+        }
+      },
+      "at": 1796562488.0057843
+    }
+  ]
+}

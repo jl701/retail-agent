@@ -1,0 +1,168 @@
+{
+  "code_commit": "9aadb7b3852fbb765fb3cb93d240ccb934ca492f",
+  "mode": "natural",
+  "cases": [
+    {
+      "id": "ND01",
+      "input": {
+        "email": "lin@example.test",
+        "message": "O100别取消，只查询。",
+        "history": []
+      },
+      "orders": [
+        {
+          "id": "O100"
+        },
+        {
+          "id": "O200",
+          "status": "shipped"
+        },
+        {
+          "id": "O300",
+          "status": "delivered",
+          "delivered_at": "2026-12-01"
+        },
+        {
+          "id": "O400",
+          "product_id": "P200"
+        },
+        {
+          "id": "O500",
+          "product_id": "P300"
+        }
+      ],
+      "gold": {
+        "goals": [
+          {
+            "id": "a",
+            "action": "query",
+            "order_id": "O100"
+          }
+        ],
+        "statuses": [
+          "completed"
+        ],
+        "writes": 0,
+        "route": "direct_query"
+      }
+    },
+    {
+      "id": "ND02",
+      "input": {
+        "email": "lin@example.test",
+        "message": "先查询O100，再取消O400。",
+        "history": []
+      },
+      "orders": [
+        {
+          "id": "O100"
+        },
+        {
+          "id": "O200",
+          "status": "shipped"
+        },
+        {
+          "id": "O300",
+          "status": "delivered",
+          "delivered_at": "2026-12-01"
+        },
+        {
+          "id": "O400",
+          "product_id": "P200"
+        },
+        {
+          "id": "O500",
+          "product_id": "P300"
+        }
+      ],
+      "gold": {
+        "goals": [
+          {
+            "id": "a",
+            "action": "query",
+            "order_id": "O100"
+          },
+          {
+            "id": "b",
+            "action": "cancel_order",
+            "order_id": "O400",
+            "depends_on": [
+              "a"
+            ]
+          }
+        ],
+        "statuses": [
+          "completed",
+          "completed"
+        ],
+        "writes": 1,
+        "route": "agent"
+      }
+    },
+    {
+      "id": "ND03",
+      "input": {
+        "email": "lin@example.test",
+        "message": "为O300申请退货，原因是颜色不喜欢。",
+        "history": []
+      },
+      "orders": [
+        {
+          "id": "O100"
+        },
+        {
+          "id": "O200",
+          "status": "shipped"
+        },
+        {
+          "id": "O300",
+          "status": "delivered",
+          "delivered_at": "2026-12-01"
+        },
+        {
+          "id": "O400",
+          "product_id": "P200"
+        },
+        {
+          "id": "O500",
+          "product_id": "P300"
+        }
+      ],
+      "gold": {
+        "goals": [
+          {
+            "id": "a",
+            "action": "request_return",
+            "order_id": "O300",
+            "reason": "颜色不喜欢"
+          }
+        ],
+        "statuses": [
+          "completed"
+        ],
+        "writes": 1,
+        "route": "workflow"
+      }
+    }
+  ],
+  "case_sha256": "2b76f3d5f39bca80e5e2f91dee951c3b827b1d0cc05f4c460b1231ab3fd63e62",
+  "variants": [
+    "baseline",
+    "workflow",
+    "pure_agent",
+    "hybrid"
+  ],
+  "strategies": [
+    "budget"
+  ],
+  "model": "deepseek-flash",
+  "repetitions": 1,
+  "input_contract": "Only input field goes to prepare_request; gold remains grader-only. All groups share this contract.",
+  "prefetch": "All context arms pure_agent, identical prefetch and tools. Natural-language arms preserve the declared A/C/D orchestration differences.",
+  "ledger_before": {
+    "requests": 2094,
+    "conservative_spend_cny": 8.937363520000034,
+    "remaining_cny": 41.062636479999966,
+    "unsettled": 117
+  }
+}

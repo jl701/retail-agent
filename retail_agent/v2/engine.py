@@ -72,7 +72,11 @@ class Engine:
                 else:
                     order=value.get('order',{});text='查询结果：状态='+order.get('status','未知')+'，地址='+order.get('address','未知')
                     if goal.action=='return_consultation':text+='；仅咨询，未提交退货或退款'
-            else:text=labels.get(status,'状态未知')
+            else:
+                text={'query':'查询','return_consultation':'退货咨询','change_address':'修改地址','cancel_order':'取消订单','request_return':'申请退货'}[goal.action]+'：'+labels.get(status,'状态未知')
+                if status in ('awaiting_confirmation','authorized'):
+                    if goal.address:text+='，拟用地址='+goal.address
+                    if goal.reason:text+='，申请原因='+goal.reason
             if value.get('reason'):text+='（'+str(value['reason'])+'）'
             if item.get('error'):text+='（'+item['error']+'）'
             lines.append(goal.order_id+'：'+text+'。')

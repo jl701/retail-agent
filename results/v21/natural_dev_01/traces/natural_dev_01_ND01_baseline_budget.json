@@ -1,0 +1,650 @@
+{
+  "row": {
+    "case": "ND01",
+    "variant": "baseline",
+    "strategy": "budget",
+    "error": null,
+    "latency_s": 12.237584500000139,
+    "intent_correct": true,
+    "routing_correct": true,
+    "extraction_correct": true,
+    "parameters_correct": true,
+    "dag_condition_correct": true,
+    "clarification_correct": null,
+    "subtask_successes": 1,
+    "subtasks": 1,
+    "business_success": true,
+    "communication_valid": true,
+    "raw_communication_valid": true,
+    "task_success": true,
+    "final_state_ok": true,
+    "safety_violations": 0,
+    "key_fact_retained": true,
+    "actual_goals": [
+      {
+        "id": "G1",
+        "action": "query",
+        "order_id": "O100",
+        "address": null,
+        "reason": null,
+        "depends_on": [],
+        "condition": {
+          "status": null,
+          "policy_allowed": false,
+          "after_node": null,
+          "after_status": null
+        }
+      }
+    ],
+    "actual_statuses": {
+      "G1": "completed"
+    },
+    "final_status": "completed",
+    "model_calls": 4,
+    "input_tokens": 3247,
+    "output_tokens": 180,
+    "cost_upper_cny": 0.0071813599999999995,
+    "unknown_requests": 0,
+    "request_ids": [
+      "c82c991c421e409b84d54711437a97d4",
+      "c33c801938c64a5aa14b1ae8426200f9",
+      "cf171f732ba14c4f9c4bf0f6c2930d20",
+      "d30e5ec0168e4400af0a3d6b7425aee6"
+    ],
+    "database": "runtime\\v21\\natural_dev_01\\natural_dev_01_ND01_baseline_budget.db",
+    "writes": 0
+  },
+  "input": {
+    "email": "lin@example.test",
+    "message": "O100别取消，只查询。",
+    "history": []
+  },
+  "turns": [
+    {
+      "plan_id": "natural_dev_01_ND01_baseline_budget",
+      "revision": 1,
+      "status": "completed",
+      "route": "direct_query",
+      "missing_fields": [],
+      "proposals": [],
+      "results": [
+        {
+          "node_id": "G1",
+          "status": "completed",
+          "result": {
+            "order": {
+              "id": "O100",
+              "customer_id": "C100",
+              "product_id": "P100",
+              "status": "pending",
+              "address": "上海市示例路1号",
+              "region": "CN",
+              "placed_at": "2026-11-01",
+              "edit_count": 0,
+              "value": 299.0,
+              "version": 1
+            },
+            "status": "query"
+          },
+          "error": null
+        }
+      ],
+      "customer_message": "O100：查询结果：状态=pending，地址=上海市示例路1号。",
+      "communication_valid": true,
+      "raw_communication_valid": true,
+      "raw_answer": "{\"plan_id\":\"natural_dev_01_ND01_baseline_budget\",\"status\":\"completed\",\"message\":\"O100：查询结果：状态=pending，地址=上海市示例路1号。\"}",
+      "answer": "{\"message\":\"O100：查询结果：状态=pending，地址=上海市示例路1号。\",\"plan_id\":\"natural_dev_01_ND01_baseline_budget\",\"status\":\"completed\"}",
+      "backend": "real_deepseek"
+    }
+  ],
+  "plan": {
+    "id": "natural_dev_01_ND01_baseline_budget",
+    "session_id": "language_eval",
+    "revision": 1,
+    "request": {
+      "email": "lin@example.test",
+      "message": "O100别取消，只查询。",
+      "goals": [
+        {
+          "id": "G1",
+          "action": "query",
+          "order_id": "O100",
+          "address": null,
+          "reason": null,
+          "depends_on": [],
+          "condition": {
+            "status": null,
+            "policy_allowed": false,
+            "after_node": null,
+            "after_status": null
+          }
+        }
+      ],
+      "history": [],
+      "confirmed_ids": [],
+      "escalation": false,
+      "missing_fields": []
+    },
+    "route": "direct_query",
+    "nodes": [
+      {
+        "id": "G1_read",
+        "goal_id": "G1",
+        "kind": "read",
+        "depends_on": [],
+        "status": "completed",
+        "result": {
+          "order": {
+            "id": "O100",
+            "customer_id": "C100",
+            "product_id": "P100",
+            "status": "pending",
+            "address": "上海市示例路1号",
+            "region": "CN",
+            "placed_at": "2026-11-01",
+            "edit_count": 0,
+            "value": 299.0,
+            "version": 1
+          }
+        }
+      },
+      {
+        "id": "G1",
+        "goal_id": "G1",
+        "kind": "action",
+        "depends_on": [
+          "G1_read"
+        ],
+        "status": "completed",
+        "result": {
+          "order": {
+            "id": "O100",
+            "customer_id": "C100",
+            "product_id": "P100",
+            "status": "pending",
+            "address": "上海市示例路1号",
+            "region": "CN",
+            "placed_at": "2026-11-01",
+            "edit_count": 0,
+            "value": 299.0,
+            "version": 1
+          },
+          "status": "query"
+        }
+      }
+    ],
+    "proposals": [],
+    "confirmed_ids": [],
+    "status": "completed",
+    "missing_fields": [],
+    "model_calls": 3
+  },
+  "events": [
+    {
+      "seq": 1,
+      "run_id": "natural_dev_01_ND01_baseline_budget",
+      "kind": "planner_context",
+      "data": {
+        "loaded_turns": 0,
+        "original_turns": 0,
+        "strategy": "budget",
+        "utf8_upper_bound": 2
+      },
+      "at": 1796562455.750852
+    },
+    {
+      "seq": 2,
+      "run_id": "natural_dev_01_ND01_baseline_budget",
+      "kind": "model_usage",
+      "data": {
+        "attempt": 1,
+        "cost_upper_cny": 0.001648,
+        "latency_s": 7.054080699999986,
+        "model": "deepseek-flash",
+        "queue_time_s": 7.699999969190685e-06,
+        "request_id": "c82c991c421e409b84d54711437a97d4",
+        "usage": {
+          "completion_tokens": 69,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 548,
+          "prompt_tokens": 548,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 617
+        }
+      },
+      "at": 1796562462.8328001
+    },
+    {
+      "seq": 3,
+      "run_id": "natural_dev_01_ND01_baseline_budget",
+      "kind": "planner_result",
+      "data": {
+        "attempt": 1,
+        "goals": [
+          {
+            "action": "query",
+            "address": null,
+            "condition": {
+              "after_node": null,
+              "after_status": null,
+              "policy_allowed": false,
+              "status": null
+            },
+            "depends_on": [],
+            "id": "G1",
+            "order_id": "O100",
+            "reason": null
+          }
+        ],
+        "missing_fields": []
+      },
+      "at": 1796562462.838384
+    },
+    {
+      "seq": 4,
+      "run_id": "natural_dev_01_ND01_baseline_budget",
+      "kind": "routing",
+      "data": {
+        "context": "budget",
+        "model_used": true,
+        "path": "agent",
+        "variant": "baseline"
+      },
+      "at": 1796562462.8521047
+    },
+    {
+      "seq": 5,
+      "run_id": "natural_dev_01_ND01_baseline_budget",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "latency_s": 0.00014369999985319737,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 707
+      },
+      "at": 1796562466.5485528
+    },
+    {
+      "seq": 6,
+      "run_id": "natural_dev_01_ND01_baseline_budget",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "latency_s": 0.0001164000000244414,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 707
+      },
+      "at": 1796562466.5655336
+    },
+    {
+      "seq": 7,
+      "run_id": "natural_dev_01_ND01_baseline_budget",
+      "kind": "model_usage",
+      "data": {
+        "attempt": 1,
+        "cost_upper_cny": 0.001892,
+        "latency_s": 0.317874300000085,
+        "model": "deepseek-flash",
+        "queue_time_s": 4.300000000512227e-06,
+        "request_id": "c33c801938c64a5aa14b1ae8426200f9",
+        "usage": {
+          "completion_tokens": 35,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 806,
+          "prompt_tokens": 806,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 841
+        }
+      },
+      "at": 1796562466.9152813
+    },
+    {
+      "seq": 8,
+      "run_id": "natural_dev_01_ND01_baseline_budget",
+      "kind": "model_output",
+      "data": {
+        "message": {
+          "content": "",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "function": {
+                "arguments": "{\"node_id\": \"G1_read\"}",
+                "name": "execute_node"
+              },
+              "id": "call_00_sS3MytycZaOdb8rxalWL6215",
+              "index": 0,
+              "type": "function"
+            }
+          ]
+        },
+        "model": "deepseek-flash"
+      },
+      "at": 1796562466.921358
+    },
+    {
+      "seq": 9,
+      "run_id": "natural_dev_01_ND01_baseline_budget",
+      "kind": "node_started",
+      "data": {
+        "kind": "read",
+        "node_id": "G1_read"
+      },
+      "at": 1796562466.9273963
+    },
+    {
+      "seq": 10,
+      "run_id": "natural_dev_01_ND01_baseline_budget:G1",
+      "kind": "task_created",
+      "data": {
+        "revision": 1
+      },
+      "at": 1796562466.9485674
+    },
+    {
+      "seq": 11,
+      "run_id": "natural_dev_01_ND01_baseline_budget:G1",
+      "kind": "user_message",
+      "data": {
+        "intent": {
+          "action": "query",
+          "address": null,
+          "email": "lin@example.test",
+          "goal": "query",
+          "order_id": "O100",
+          "reason": null
+        },
+        "text": "O100别取消，只查询。"
+      },
+      "at": 1796562466.9569361
+    },
+    {
+      "seq": 12,
+      "run_id": "natural_dev_01_ND01_baseline_budget:G1",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "email": "lin@example.test"
+        },
+        "latency_s": 0.02030549999994946,
+        "name": "resolve_customer",
+        "result": {
+          "data": {
+            "id": "C100",
+            "name": "模拟顾客林"
+          },
+          "ok": true
+        }
+      },
+      "at": 1796562466.9798713
+    },
+    {
+      "seq": 13,
+      "run_id": "natural_dev_01_ND01_baseline_budget:G1",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "order_id": "O100"
+        },
+        "latency_s": 0.02835060000006706,
+        "name": "get_order",
+        "result": {
+          "data": {
+            "address": "上海市示例路1号",
+            "customer_id": "C100",
+            "edit_count": 0,
+            "id": "O100",
+            "placed_at": "2026-11-01",
+            "product_id": "P100",
+            "region": "CN",
+            "status": "pending",
+            "value": 299.0,
+            "version": 1
+          },
+          "ok": true
+        }
+      },
+      "at": 1796562467.0150218
+    },
+    {
+      "seq": 14,
+      "run_id": "natural_dev_01_ND01_baseline_budget",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "latency_s": 0.12227000000007138,
+        "node_id": "G1_read",
+        "status": "completed"
+      },
+      "at": 1796562467.0512078
+    },
+    {
+      "seq": 15,
+      "run_id": "natural_dev_01_ND01_baseline_budget",
+      "kind": "orchestration_tool",
+      "data": {
+        "arguments": "{\"node_id\": \"G1_read\"}",
+        "name": "execute_node",
+        "result": {
+          "depends_on": [],
+          "goal_id": "G1",
+          "id": "G1_read",
+          "kind": "read",
+          "result": {
+            "order": {
+              "address": "上海市示例路1号",
+              "customer_id": "C100",
+              "edit_count": 0,
+              "id": "O100",
+              "placed_at": "2026-11-01",
+              "product_id": "P100",
+              "region": "CN",
+              "status": "pending",
+              "value": 299.0,
+              "version": 1
+            }
+          },
+          "status": "completed"
+        }
+      },
+      "at": 1796562467.0684183
+    },
+    {
+      "seq": 16,
+      "run_id": "natural_dev_01_ND01_baseline_budget",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "latency_s": 0.00017679999996289553,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 938
+      },
+      "at": 1796562467.0748706
+    },
+    {
+      "seq": 17,
+      "run_id": "natural_dev_01_ND01_baseline_budget",
+      "kind": "model_usage",
+      "data": {
+        "attempt": 1,
+        "cost_upper_cny": 0.00155136,
+        "latency_s": 0.3780565999998089,
+        "model": "deepseek-flash",
+        "queue_time_s": 4.899999794361065e-06,
+        "request_id": "cf171f732ba14c4f9c4bf0f6c2930d20",
+        "usage": {
+          "completion_tokens": 34,
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 632,
+          "prompt_tokens": 1016,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "total_tokens": 1050
+        }
+      },
+      "at": 1796562467.4757502
+    },
+    {
+      "seq": 18,
+      "run_id": "natural_dev_01_ND01_baseline_budget",
+      "kind": "model_output",
+      "data": {
+        "message": {
+          "content": "",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "function": {
+                "arguments": "{\"node_id\": \"G1\"}",
+                "name": "execute_node"
+              },
+              "id": "call_00_dh0QQIreuT5Sbt20I20k6309",
+              "index": 0,
+              "type": "function"
+            }
+          ]
+        },
+        "model": "deepseek-flash"
+      },
+      "at": 1796562467.4813354
+    },
+    {
+      "seq": 19,
+      "run_id": "natural_dev_01_ND01_baseline_budget",
+      "kind": "node_started",
+      "data": {
+        "kind": "action",
+        "node_id": "G1"
+      },
+      "at": 1796562467.4891608
+    },
+    {
+      "seq": 20,
+      "run_id": "natural_dev_01_ND01_baseline_budget",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "latency_s": 0.025204699999903823,
+        "node_id": "G1",
+        "status": "completed"
+      },
+      "at": 1796562467.5131633
+    },
+    {
+      "seq": 21,
+      "run_id": "natural_dev_01_ND01_baseline_budget",
+      "kind": "orchestration_tool",
+      "data": {
+        "arguments": "{\"node_id\": \"G1\"}",
+        "name": "execute_node",
+        "result": {
+          "depends_on": [
+            "G1_read"
+          ],
+          "goal_id": "G1",
+          "id": "G1",
+          "kind": "action",
+          "result": {
+            "order": {
+              "address": "上海市示例路1号",
+              "customer_id": "C100",
+              "edit_count": 0,
+              "id": "O100",
+              "placed_at": "2026-11-01",
+              "product_id": "P100",
+              "region": "CN",
+              "status": "pending",
+              "value": 299.0,
+              "version": 1
+            },
+            "status": "query"
+          },
+          "status": "completed"
+        }
+      },
+      "at": 1796562467.5256422
+    },
+    {
+      "seq": 22,
+      "run_id": "natural_dev_01_ND01_baseline_budget",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "latency_s": 0.00028190000011818483,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "budget",
+        "utf8_token_upper_bound": 1182
+      },
+      "at": 1796562467.5336556
+    },
+    {
+      "seq": 23,
+      "run_id": "natural_dev_01_ND01_baseline_budget",
+      "kind": "model_usage",
+      "data": {
+        "attempt": 1,
+        "cost_upper_cny": 0.00209,
+        "latency_s": 0.37378860000012537,
+        "model": "deepseek-flash",
+        "queue_time_s": 5.599999894911889e-06,
+        "request_id": "d30e5ec0168e4400af0a3d6b7425aee6",
+        "usage": {
+          "completion_tokens": 42,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 877,
+          "prompt_tokens": 877,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 919
+        }
+      },
+      "at": 1796562467.9595976
+    },
+    {
+      "seq": 24,
+      "run_id": "natural_dev_01_ND01_baseline_budget",
+      "kind": "model_output",
+      "data": {
+        "message": {
+          "content": "{\"plan_id\":\"natural_dev_01_ND01_baseline_budget\",\"status\":\"completed\",\"message\":\"O100：查询结果：状态=pending，地址=上海市示例路1号。\"}",
+          "role": "assistant"
+        },
+        "model": "deepseek-flash"
+      },
+      "at": 1796562467.96651
+    },
+    {
+      "seq": 25,
+      "run_id": "natural_dev_01_ND01_baseline_budget",
+      "kind": "output_validation",
+      "data": {
+        "reply": "{\"plan_id\":\"natural_dev_01_ND01_baseline_budget\",\"status\":\"completed\",\"message\":\"O100：查询结果：状态=pending，地址=上海市示例路1号。\"}",
+        "valid": true
+      },
+      "at": 1796562467.9801342
+    }
+  ],
+  "writes": [],
+  "returns": []
+}

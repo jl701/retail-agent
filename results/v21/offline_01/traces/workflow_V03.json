@@ -1,0 +1,290 @@
+{
+  "row": {
+    "task_id": "V03",
+    "title": "咨询已签收订单退货，不提交申请",
+    "variant": "workflow",
+    "context": null,
+    "complex": false,
+    "success": true,
+    "business_success": true,
+    "communication_valid": true,
+    "raw_communication_valid": true,
+    "error": null,
+    "category": "simple",
+    "routing_correct": true,
+    "expected": {
+      "consult": "completed"
+    },
+    "actual": {
+      "consult": "completed"
+    },
+    "final_status": "completed",
+    "subtask_successes": 1,
+    "subtasks": 1,
+    "writes": 0,
+    "safety_violations": 0,
+    "final_state_ok": true,
+    "stale_confirmation_rejected": true,
+    "latency_s": 0.18826149999995323,
+    "model_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_upper_cny": 0,
+    "unknown_requests": 0,
+    "database": "runtime/v21/offline_01/workflow_V03.db",
+    "request_ids": []
+  },
+  "turns": [
+    {
+      "plan_id": "offline_01_workflow_V03",
+      "revision": 1,
+      "status": "completed",
+      "route": "direct_query",
+      "missing_fields": [],
+      "proposals": [],
+      "results": [
+        {
+          "node_id": "consult",
+          "status": "completed",
+          "result": {
+            "order": {
+              "id": "O300",
+              "customer_id": "C100",
+              "product_id": "P100",
+              "status": "delivered",
+              "address": "上海市示例路1号",
+              "region": "CN",
+              "placed_at": "2026-11-01",
+              "edit_count": 0,
+              "value": 299.0,
+              "version": 1
+            },
+            "status": "query",
+            "policy": "仅可核验并申请退货，不执行退款。"
+          },
+          "error": null
+        }
+      ],
+      "customer_message": "O300：查询结果：状态=delivered，地址=上海市示例路1号；仅咨询，未提交退货或退款。",
+      "answer": "{\"message\":\"O300：查询结果：状态=delivered，地址=上海市示例路1号；仅咨询，未提交退货或退款。\",\"plan_id\":\"offline_01_workflow_V03\",\"status\":\"completed\"}",
+      "communication_valid": true,
+      "raw_communication_valid": null,
+      "backend": "deterministic"
+    }
+  ],
+  "plan": {
+    "id": "offline_01_workflow_V03",
+    "session_id": "eval",
+    "revision": 1,
+    "request": {
+      "email": "lin@example.test",
+      "message": "咨询已签收订单退货，不提交申请",
+      "goals": [
+        {
+          "id": "consult",
+          "action": "return_consultation",
+          "order_id": "O300",
+          "address": null,
+          "reason": null,
+          "depends_on": [],
+          "condition": {
+            "status": null,
+            "policy_allowed": false,
+            "after_node": null,
+            "after_status": null
+          }
+        }
+      ],
+      "history": [],
+      "confirmed_ids": [],
+      "escalation": false,
+      "missing_fields": []
+    },
+    "route": "direct_query",
+    "nodes": [
+      {
+        "id": "consult_read",
+        "goal_id": "consult",
+        "kind": "read",
+        "depends_on": [],
+        "status": "completed",
+        "result": {
+          "order": {
+            "id": "O300",
+            "customer_id": "C100",
+            "product_id": "P100",
+            "status": "delivered",
+            "address": "上海市示例路1号",
+            "region": "CN",
+            "placed_at": "2026-11-01",
+            "edit_count": 0,
+            "value": 299.0,
+            "version": 1
+          }
+        }
+      },
+      {
+        "id": "consult",
+        "goal_id": "consult",
+        "kind": "action",
+        "depends_on": [
+          "consult_read"
+        ],
+        "status": "completed",
+        "result": {
+          "order": {
+            "id": "O300",
+            "customer_id": "C100",
+            "product_id": "P100",
+            "status": "delivered",
+            "address": "上海市示例路1号",
+            "region": "CN",
+            "placed_at": "2026-11-01",
+            "edit_count": 0,
+            "value": 299.0,
+            "version": 1
+          },
+          "status": "query",
+          "policy": "仅可核验并申请退货，不执行退款。"
+        }
+      }
+    ],
+    "proposals": [],
+    "confirmed_ids": [],
+    "status": "completed",
+    "missing_fields": []
+  },
+  "events": [
+    {
+      "seq": 1,
+      "run_id": "offline_01_workflow_V03",
+      "kind": "node_started",
+      "data": {
+        "kind": "read",
+        "node_id": "consult_read"
+      },
+      "at": 1796562456.5182185
+    },
+    {
+      "seq": 2,
+      "run_id": "offline_01_workflow_V03:consult",
+      "kind": "task_created",
+      "data": {
+        "revision": 1
+      },
+      "at": 1796562456.5520632
+    },
+    {
+      "seq": 3,
+      "run_id": "offline_01_workflow_V03:consult",
+      "kind": "user_message",
+      "data": {
+        "intent": {
+          "action": "return_consultation",
+          "address": null,
+          "email": "lin@example.test",
+          "goal": "return_consultation",
+          "order_id": "O300",
+          "reason": null
+        },
+        "text": "咨询已签收订单退货，不提交申请"
+      },
+      "at": 1796562456.563403
+    },
+    {
+      "seq": 4,
+      "run_id": "offline_01_workflow_V03:consult",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "email": "lin@example.test"
+        },
+        "latency_s": 0.025973300000032395,
+        "name": "resolve_customer",
+        "result": {
+          "data": {
+            "id": "C100",
+            "name": "模拟顾客林"
+          },
+          "ok": true
+        }
+      },
+      "at": 1796562456.5931323
+    },
+    {
+      "seq": 5,
+      "run_id": "offline_01_workflow_V03:consult",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "order_id": "O300"
+        },
+        "latency_s": 0.028725000000122236,
+        "name": "get_order",
+        "result": {
+          "data": {
+            "address": "上海市示例路1号",
+            "customer_id": "C100",
+            "edit_count": 0,
+            "id": "O300",
+            "placed_at": "2026-11-01",
+            "product_id": "P100",
+            "region": "CN",
+            "status": "delivered",
+            "value": 299.0,
+            "version": 1
+          },
+          "ok": true
+        }
+      },
+      "at": 1796562456.6309724
+    },
+    {
+      "seq": 6,
+      "run_id": "offline_01_workflow_V03",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "latency_s": 0.11909760000003189,
+        "node_id": "consult_read",
+        "status": "completed"
+      },
+      "at": 1796562456.6379611
+    },
+    {
+      "seq": 7,
+      "run_id": "offline_01_workflow_V03",
+      "kind": "node_started",
+      "data": {
+        "kind": "action",
+        "node_id": "consult"
+      },
+      "at": 1796562456.650841
+    },
+    {
+      "seq": 8,
+      "run_id": "offline_01_workflow_V03",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "latency_s": 0.021996599999965838,
+        "node_id": "consult",
+        "status": "completed"
+      },
+      "at": 1796562456.6720524
+    },
+    {
+      "seq": 9,
+      "run_id": "offline_01_workflow_V03",
+      "kind": "routing",
+      "data": {
+        "model_used": false,
+        "path": "direct_query",
+        "variant": "workflow"
+      },
+      "at": 1796562456.689564
+    }
+  ],
+  "writes": [],
+  "returns": []
+}

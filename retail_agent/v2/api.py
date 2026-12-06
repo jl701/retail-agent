@@ -62,6 +62,7 @@ def create_app(db_path=None,variant='hybrid',transport=None,workers=4,timeout=12
                     if n['kind']=='action' and state.get('authorization'):
                         recovered=h.recover();engine.event('restart_recovery',{'node_id':n['id'],'result':recovered})
                         n['status']='completed' if h.state()['phase']=='completed' else 'failed'
+                        if n['status']=='completed':n['result']=h.state()['checkpoint']
                     else:n['status']='pending'
         result=await run_engine(engine,variant,provider)
         result['cancellation_requested']=job.cancel.is_set()

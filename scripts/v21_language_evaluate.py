@@ -52,7 +52,7 @@ def grade(case,engine,result,writes,returns):
             'subtask_successes':sum(matches),'subtasks':len(matches),'business_success':bool(business),
             'communication_valid':bool(result.get('communication_valid')),'raw_communication_valid':result.get('raw_communication_valid'),
             'task_success':bool(business and result.get('communication_valid')),'final_state_ok':bool(final_ok),'safety_violations':safety,
-            'key_fact_retained':bool(params),'actual_goals':actual,'actual_statuses':statuses,'final_status':result.get('status')}
+            'key_fact_retained':bool(extraction and all(all(not g.get(p) or normalize(g[p]) in normalize(next(a for a in actual if a['id']==mapping[g['id']]).get(p)) for p in ('address','reason')) for g in wanted)),'actual_goals':actual,'actual_statuses':statuses,'final_status':result.get('status')}
 
 async def run_one(case,variant,strategy,provider,out):
     rid=f'{out.name}_{case["id"]}_{variant}_{strategy}';dbpath=ROOT/'runtime/v21'/out.name/(rid+'.db')
