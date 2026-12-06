@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "retail-task-agent"
+version = "0.1.0"
+description = "Evidence-driven retail agent with durable execution, built on Qwen-Agent"
+requires-python = ">=3.11"
+dependencies = ["qwen-agent==0.0.34", "fastapi", "uvicorn", "httpx", "pydantic>=2"]
+
+[tool.setuptools.packages.find]
+include = ["retail_agent*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

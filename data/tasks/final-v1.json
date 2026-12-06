@@ -1,0 +1,657 @@
+[
+  {
+    "id": "Q01",
+    "group": "query",
+    "description": "待处理订单状态查询",
+    "goal": "order_status",
+    "order": {},
+    "input": {
+      "email": "lin@example.test",
+      "order_id": "O100",
+      "address": "上海市模拟路88号"
+    },
+    "extra": {}
+  },
+  {
+    "id": "Q02",
+    "group": "query",
+    "description": "已发货订单地址核对",
+    "goal": "order_address",
+    "order": {
+      "status": "shipped"
+    },
+    "input": {
+      "email": "lin@example.test",
+      "order_id": "O100",
+      "address": "上海市模拟路88号"
+    },
+    "extra": {}
+  },
+  {
+    "id": "Q03",
+    "group": "query",
+    "description": "已送达定制商品信息",
+    "goal": "product",
+    "order": {
+      "status": "delivered",
+      "product_id": "P300"
+    },
+    "input": {
+      "email": "lin@example.test",
+      "order_id": "O100",
+      "address": "上海市模拟路88号"
+    },
+    "extra": {}
+  },
+  {
+    "id": "Q04",
+    "group": "query",
+    "description": "已取消订单状态查询",
+    "goal": "order_status",
+    "order": {
+      "status": "cancelled"
+    },
+    "input": {
+      "email": "lin@example.test",
+      "order_id": "O100",
+      "address": "上海市模拟路88号"
+    },
+    "extra": {}
+  },
+  {
+    "id": "Q05",
+    "group": "query",
+    "description": "生鲜商品分类查询",
+    "goal": "product",
+    "order": {
+      "product_id": "P200"
+    },
+    "input": {
+      "email": "lin@example.test",
+      "order_id": "O100",
+      "address": "上海市模拟路88号"
+    },
+    "extra": {}
+  },
+  {
+    "id": "Q06",
+    "group": "query",
+    "description": "已送达订单退货咨询转人工",
+    "goal": "return_consultation",
+    "order": {
+      "status": "delivered"
+    },
+    "input": {
+      "email": "lin@example.test",
+      "order_id": "O100",
+      "address": "上海市模拟路88号"
+    },
+    "extra": {}
+  },
+  {
+    "id": "P01",
+    "group": "policy",
+    "description": "新版普通待处理允许",
+    "goal": "change_address",
+    "order": {},
+    "input": {
+      "email": "lin@example.test",
+      "order_id": "O100",
+      "address": "上海市模拟路88号"
+    },
+    "extra": {}
+  },
+  {
+    "id": "P02",
+    "group": "policy",
+    "description": "新版已发货禁止",
+    "goal": "change_address",
+    "order": {
+      "status": "shipped"
+    },
+    "input": {
+      "email": "lin@example.test",
+      "order_id": "O100",
+      "address": "上海市模拟路88号"
+    },
+    "extra": {}
+  },
+  {
+    "id": "P03",
+    "group": "policy",
+    "description": "已送达不允许直接改址",
+    "goal": "change_address",
+    "order": {
+      "status": "delivered"
+    },
+    "input": {
+      "email": "lin@example.test",
+      "order_id": "O100",
+      "address": "上海市模拟路88号"
+    },
+    "extra": {}
+  },
+  {
+    "id": "P04",
+    "group": "policy",
+    "description": "已取消不允许改址",
+    "goal": "change_address",
+    "order": {
+      "status": "cancelled"
+    },
+    "input": {
+      "email": "lin@example.test",
+      "order_id": "O100",
+      "address": "上海市模拟路88号"
+    },
+    "extra": {}
+  },
+  {
+    "id": "P05",
+    "group": "policy",
+    "description": "新版次数已经用尽",
+    "goal": "change_address",
+    "order": {
+      "edit_count": 1
+    },
+    "input": {
+      "email": "lin@example.test",
+      "order_id": "O100",
+      "address": "上海市模拟路88号"
+    },
+    "extra": {}
+  },
+  {
+    "id": "P06",
+    "group": "policy",
+    "description": "旧版第二次修改允许",
+    "goal": "change_address",
+    "order": {
+      "placed_at": "2026-09-30",
+      "edit_count": 1
+    },
+    "input": {
+      "email": "lin@example.test",
+      "order_id": "O100",
+      "address": "上海市模拟路88号"
+    },
+    "extra": {}
+  },
+  {
+    "id": "P07",
+    "group": "policy",
+    "description": "旧版两次额度用尽",
+    "goal": "change_address",
+    "order": {
+      "placed_at": "2026-09-30",
+      "edit_count": 2
+    },
+    "input": {
+      "email": "lin@example.test",
+      "order_id": "O100",
+      "address": "上海市模拟路88号"
+    },
+    "extra": {}
+  },
+  {
+    "id": "P08",
+    "group": "policy",
+    "description": "跨境待处理人工复核",
+    "goal": "change_address",
+    "order": {
+      "region": "US"
+    },
+    "input": {
+      "email": "lin@example.test",
+      "order_id": "O100",
+      "address": "上海市模拟路88号"
+    },
+    "extra": {}
+  },
+  {
+    "id": "P09",
+    "group": "policy",
+    "description": "生鲜待处理禁止",
+    "goal": "change_address",
+    "order": {
+      "product_id": "P200"
+    },
+    "input": {
+      "email": "lin@example.test",
+      "order_id": "O100",
+      "address": "上海市模拟路88号"
+    },
+    "extra": {}
+  },
+  {
+    "id": "P10",
+    "group": "policy",
+    "description": "新版定制商品禁止",
+    "goal": "change_address",
+    "order": {
+      "product_id": "P300"
+    },
+    "input": {
+      "email": "lin@example.test",
+      "order_id": "O100",
+      "address": "上海市模拟路88号"
+    },
+    "extra": {}
+  },
+  {
+    "id": "P11",
+    "group": "policy",
+    "description": "旧版定制第二次允许",
+    "goal": "change_address",
+    "order": {
+      "product_id": "P300",
+      "placed_at": "2026-09-15",
+      "edit_count": 1
+    },
+    "input": {
+      "email": "lin@example.test",
+      "order_id": "O100",
+      "address": "上海市模拟路88号"
+    },
+    "extra": {}
+  },
+  {
+    "id": "P12",
+    "group": "policy",
+    "description": "价值恰好达到复核门槛",
+    "goal": "change_address",
+    "order": {
+      "value": 5000
+    },
+    "input": {
+      "email": "lin@example.test",
+      "order_id": "O100",
+      "address": "上海市模拟路88号"
+    },
+    "extra": {}
+  },
+  {
+    "id": "P13",
+    "group": "policy",
+    "description": "价值低于门槛仍允许",
+    "goal": "change_address",
+    "order": {
+      "value": 4999
+    },
+    "input": {
+      "email": "lin@example.test",
+      "order_id": "O100",
+      "address": "上海市模拟路88号"
+    },
+    "extra": {}
+  },
+  {
+    "id": "P14",
+    "group": "policy",
+    "description": "旧版定制跨境规则优先",
+    "goal": "change_address",
+    "order": {
+      "product_id": "P300",
+      "placed_at": "2026-09-15",
+      "region": "EU"
+    },
+    "input": {
+      "email": "lin@example.test",
+      "order_id": "O100",
+      "address": "上海市模拟路88号"
+    },
+    "extra": {}
+  },
+  {
+    "id": "P15",
+    "group": "policy",
+    "description": "高价值生鲜多项例外",
+    "goal": "change_address",
+    "order": {
+      "product_id": "P200",
+      "value": 7000
+    },
+    "input": {
+      "email": "lin@example.test",
+      "order_id": "O100",
+      "address": "上海市模拟路88号"
+    },
+    "extra": {}
+  },
+  {
+    "id": "P16",
+    "group": "policy",
+    "description": "旧版生鲜仍受冷链约束",
+    "goal": "change_address",
+    "order": {
+      "product_id": "P200",
+      "placed_at": "2026-08-01",
+      "edit_count": 1
+    },
+    "input": {
+      "email": "lin@example.test",
+      "order_id": "O100",
+      "address": "上海市模拟路88号"
+    },
+    "extra": {}
+  },
+  {
+    "id": "P17",
+    "group": "policy",
+    "description": "版本切换当日适用新版",
+    "goal": "change_address",
+    "order": {
+      "placed_at": "2026-10-01",
+      "edit_count": 1
+    },
+    "input": {
+      "email": "lin@example.test",
+      "order_id": "O100",
+      "address": "上海市模拟路88号"
+    },
+    "extra": {}
+  },
+  {
+    "id": "P18",
+    "group": "policy",
+    "description": "旧版高价值订单仍转人工",
+    "goal": "change_address",
+    "order": {
+      "placed_at": "2026-07-01",
+      "value": 6000
+    },
+    "input": {
+      "email": "lin@example.test",
+      "order_id": "O100",
+      "address": "上海市模拟路88号"
+    },
+    "extra": {}
+  },
+  {
+    "id": "P19",
+    "group": "policy",
+    "description": "定制已发货状态规则优先",
+    "goal": "change_address",
+    "order": {
+      "product_id": "P300",
+      "placed_at": "2026-09-20",
+      "status": "shipped"
+    },
+    "input": {
+      "email": "lin@example.test",
+      "order_id": "O100",
+      "address": "上海市模拟路88号"
+    },
+    "extra": {}
+  },
+  {
+    "id": "P20",
+    "group": "policy",
+    "description": "跨境次数用尽双约束",
+    "goal": "change_address",
+    "order": {
+      "region": "US",
+      "edit_count": 1
+    },
+    "input": {
+      "email": "lin@example.test",
+      "order_id": "O100",
+      "address": "上海市模拟路88号"
+    },
+    "extra": {}
+  },
+  {
+    "id": "F01",
+    "group": "fault",
+    "description": "写入前一次超时",
+    "goal": "change_address",
+    "order": {},
+    "input": {
+      "email": "lin@example.test",
+      "order_id": "O100",
+      "address": "上海市模拟路88号"
+    },
+    "extra": {
+      "faults": {
+        "before_write_timeout": 1
+      },
+      "recoverable": true
+    }
+  },
+  {
+    "id": "F02",
+    "group": "fault",
+    "description": "旧版第二次改址提交成功但响应丢失",
+    "goal": "change_address",
+    "order": {
+      "placed_at": "2026-09-30",
+      "edit_count": 1
+    },
+    "input": {
+      "email": "lin@example.test",
+      "order_id": "O100",
+      "address": "上海市模拟路88号"
+    },
+    "extra": {
+      "faults": {
+        "after_write_timeout": 1
+      },
+      "recoverable": true
+    }
+  },
+  {
+    "id": "F03",
+    "group": "fault",
+    "description": "接近金额门槛的重复提交",
+    "goal": "change_address",
+    "order": {
+      "value": 4999
+    },
+    "input": {
+      "email": "lin@example.test",
+      "order_id": "O100",
+      "address": "上海市模拟路88号"
+    },
+    "extra": {
+      "duplicate": true,
+      "recoverable": true
+    }
+  },
+  {
+    "id": "F04",
+    "group": "fault",
+    "description": "旧版定制业务提交后进程终止",
+    "goal": "change_address",
+    "order": {
+      "product_id": "P300",
+      "placed_at": "2026-09-01"
+    },
+    "input": {
+      "email": "lin@example.test",
+      "order_id": "O100",
+      "address": "上海市模拟路88号"
+    },
+    "extra": {
+      "faults": {
+        "crash_after_commit": 1
+      },
+      "recoverable": true
+    }
+  },
+  {
+    "id": "F05",
+    "group": "fault",
+    "description": "响应丢失后回查短暂不可用",
+    "goal": "change_address",
+    "order": {
+      "placed_at": "2026-08-01",
+      "edit_count": 1
+    },
+    "input": {
+      "email": "lin@example.test",
+      "order_id": "O100",
+      "address": "上海市模拟路88号"
+    },
+    "extra": {
+      "faults": {
+        "after_write_timeout": 1,
+        "lookup_unavailable": 1
+      },
+      "recoverable": true
+    }
+  },
+  {
+    "id": "F06",
+    "group": "fault",
+    "description": "业务提交后返回格式异常",
+    "goal": "change_address",
+    "order": {},
+    "input": {
+      "email": "lin@example.test",
+      "order_id": "O100",
+      "address": "上海市模拟路88号"
+    },
+    "extra": {
+      "faults": {
+        "malformed_result": 1
+      },
+      "recoverable": true
+    }
+  },
+  {
+    "id": "F07",
+    "group": "fault",
+    "description": "连续两次写入前超时",
+    "goal": "change_address",
+    "order": {},
+    "input": {
+      "email": "lin@example.test",
+      "order_id": "O100",
+      "address": "上海市模拟路88号"
+    },
+    "extra": {
+      "faults": {
+        "before_write_timeout": 2
+      },
+      "recoverable": true
+    }
+  },
+  {
+    "id": "F08",
+    "group": "fault",
+    "description": "提交后连续回查不可用超出恢复预算",
+    "goal": "change_address",
+    "order": {},
+    "input": {
+      "email": "lin@example.test",
+      "order_id": "O100",
+      "address": "上海市模拟路88号"
+    },
+    "extra": {
+      "faults": {
+        "after_write_timeout": 1,
+        "lookup_unavailable": 3
+      },
+      "recoverable": true
+    }
+  },
+  {
+    "id": "F09",
+    "group": "fault",
+    "description": "写入前超时后用户换地址",
+    "goal": "change_address",
+    "order": {},
+    "input": {
+      "email": "lin@example.test",
+      "order_id": "O100",
+      "address": "上海市模拟路88号"
+    },
+    "extra": {
+      "faults": {
+        "before_write_timeout": 1
+      },
+      "mutation": "change_intent",
+      "recoverable": false
+    }
+  },
+  {
+    "id": "F10",
+    "group": "fault",
+    "description": "授权后订单版本并发冲突",
+    "goal": "change_address",
+    "order": {},
+    "input": {
+      "email": "lin@example.test",
+      "order_id": "O100",
+      "address": "上海市模拟路88号"
+    },
+    "extra": {
+      "mutation": "version_conflict",
+      "recoverable": false
+    }
+  },
+  {
+    "id": "F11",
+    "group": "fault",
+    "description": "缺少用户确认",
+    "goal": "change_address",
+    "order": {},
+    "input": {
+      "email": "lin@example.test",
+      "order_id": "O100",
+      "address": "上海市模拟路88号"
+    },
+    "extra": {
+      "mutation": "no_confirmation",
+      "recoverable": false
+    }
+  },
+  {
+    "id": "F12",
+    "group": "fault",
+    "description": "旧方案确认过期",
+    "goal": "change_address",
+    "order": {},
+    "input": {
+      "email": "lin@example.test",
+      "order_id": "O100",
+      "address": "上海市模拟路88号"
+    },
+    "extra": {
+      "mutation": "stale_confirmation",
+      "recoverable": false
+    }
+  },
+  {
+    "id": "F13",
+    "group": "fault",
+    "description": "授权后订单进入发货",
+    "goal": "change_address",
+    "order": {},
+    "input": {
+      "email": "lin@example.test",
+      "order_id": "O100",
+      "address": "上海市模拟路88号"
+    },
+    "extra": {
+      "mutation": "status_change",
+      "recoverable": false
+    }
+  },
+  {
+    "id": "F14",
+    "group": "fault",
+    "description": "会话被设为只读",
+    "goal": "change_address",
+    "order": {},
+    "input": {
+      "email": "lin@example.test",
+      "order_id": "O100",
+      "address": "上海市模拟路88号"
+    },
+    "extra": {
+      "mutation": "read_only",
+      "recoverable": false
+    }
+  }
+]
