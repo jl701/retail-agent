@@ -1,0 +1,139 @@
+"""Persisted DAG executor. Independent reads overlap; writes require node-bound approval."""
+from __future__ import annotations
+import asyncio
+import json
+import threading
+from .business import BusinessHarness
+from .schema import Request,Goal,NodeReply
+from .planning import build_plan,route,WRITES
+from .context import ContextBuilder
+from ..store import DomainError,dumps
+from ..harness import SimulatedCrash
+
+TERMINAL={'completed','refused','failed','skipped','cancelled'}
+
+class Engine:
+    def __init__(self,store,plan,cancel=None,parallel_reads=4):
+        self.store=store;self.plan=plan;self.cancel=cancel or threading.Event()
+        self.read_slots=asyncio.Semaphore(parallel_reads);self.goals={g['id']:Goal.model_validate(g) for g in plan['request']['goals']}
+        self.context=ContextBuilder(store);self.store.save_plan(plan)
+    def event(self,kind,data): self.store.event(self.plan['id'],kind,data)
+    def node(self,nid):
+        for n in self.plan['nodes']:
+            if n['id']==nid:return n
+        raise DomainError('NODE_NOT_FOUND')
+    def harness(self,goal):
+        tid=self.plan['id']+':'+goal.id
+        try:self.store.state(tid)
+        except DomainError:
+            self.store.new_task(tid)
+            h=BusinessHarness(self.store,tid,cancel=self.cancel)
+            h.user_turn(self.plan['request']['message'],{'email':self.plan['request']['email'],'order_id':goal.order_id,
+                          'action':goal.action,'address':goal.address,'reason':goal.reason,'goal':goal.action})
+            h.execute('resolve_customer',{'email':self.plan['request']['email']})
+        return BusinessHarness(self.store,tid,cancel=self.cancel)
+    def ready(self):
+        result=[]
+        for n in self.plan['nodes']:
+            if n['status'] not in ('pending','authorized'):continue
+            if all(self.node(d)['status'] in TERMINAL for d in n['depends_on']):result.append(n['id'])
+        return result
+    def summarize(self):
+        states=[n['status'] for n in self.plan['nodes'] if n['kind']=='action']
+        if self.plan['route'] in ('clarification','handoff'):status=self.plan['route']
+        elif any(s=='awaiting_confirmation' for s in states):status='awaiting_confirmation'
+        elif any(s in ('pending','running','authorized') for s in states):status='incomplete'
+        elif any(n['status'] in ('failed','cancelled') for n in self.plan['nodes']):status='partial_failure'
+        else:status='completed'
+        self.plan['status']=status;self.store.save_plan(self.plan)
+        return {'plan_id':self.plan['id'],'revision':self.plan['revision'],'status':status,'route':self.plan['route'],
+                'missing_fields':self.plan['missing_fields'],'proposals':self.plan['proposals'],
+                'results':[{'node_id':n['id'],'status':n['status'],'result':n.get('result'),'error':n.get('error')} for n in self.plan['nodes'] if n['kind']=='action']}
+    def confirm(self,ids):
+        available={p['proposal_id']:p for p in self.plan['proposals']}
+        if not ids or any(x not in available for x in ids):raise DomainError('STALE_CONFIRMATION')
+        # Validate every requested ID before granting any authorizations.
+        for oid in ids:
+            n=self.node(available[oid]['node_id']);h=self.harness(self.goals[n['goal_id']]);s=h.state()
+            if n['status']!='awaiting_confirmation' or s['phase']!='awaiting_confirmation' or s['proposal']['proposal_id']!=oid:raise DomainError('NOT_CONFIRMABLE')
+        for oid in ids:
+            n=self.node(available[oid]['node_id']);self.harness(self.goals[n['goal_id']]).user_turn('确认',confirm=oid);n['status']='authorized'
+        self.plan['confirmed_ids'].extend(ids);self.plan['proposals']=[p for p in self.plan['proposals'] if p['proposal_id'] not in ids]
+        self.event('plan_confirmation',{'ids':ids,'revision':self.plan['revision']});self.store.save_plan(self.plan)
+    def invalidate(self):
+        for n in self.plan['nodes']:
+            if n['status'] in ('awaiting_confirmation','authorized'):
+                self.harness(self.goals[n['goal_id']]).user_turn('用户更新目标，旧方案失效。')
+                n['status']='cancelled'
+        self.plan['revision']+=1;self.plan['proposals']=[];self.plan['confirmed_ids']=[]
+        self.event('plan_invalidated',{'revision':self.plan['revision']});self.store.save_plan(self.plan)
+
+    async def execute_node(self,node_id):
+        n=self.node(node_id);g=self.goals[n['goal_id']]
+        if node_id not in self.ready():return {'error':'NODE_NOT_READY','node_id':node_id}
+        if self.cancel.is_set():n['status']='cancelled';return self.summarize()
+        # Failed dependencies block only dependent work. Explicit outcome branches remain usable.
+        failed=[self.node(d) for d in n['depends_on'] if self.node(d)['status'] in ('failed','cancelled','refused','skipped')]
+        branch=g.condition.after_node
+        branch_ok=branch and self.node(branch)['status']==g.condition.after_status
+        if failed and not branch_ok:
+            n.update(status='skipped',result={'reason':'dependency_not_completed'});self.store.save_plan(self.plan);return n
+        prior=n['status'];n['status']='running';self.event('node_started',{'node_id':node_id,'kind':n['kind']});self.store.save_plan(self.plan)
+        try:
+            h=self.harness(g)
+            if n['kind']=='read':
+                async with self.read_slots:
+                    response=await asyncio.to_thread(h.execute,'get_order',{'order_id':g.order_id})
+                if not response['ok']:raise DomainError(response['error']['code'])
+                n.update(status='completed',result={'order':response['data']})
+            else:
+                order=h.owned_order(g.order_id)
+                if g.condition.status and order['status']!=g.condition.status:
+                    n.update(status='skipped',result={'reason':'condition_status_false','order':order})
+                elif branch and not branch_ok:
+                    n.update(status='skipped',result={'reason':'condition_outcome_false'})
+                elif g.action in ('query','return_consultation'):
+                    result={'order':order,'status':'query'}
+                    if g.action=='return_consultation':result['policy']='仅可核验并申请退货，不执行退款。'
+                    n.update(status='completed',result=result)
+                elif prior=='authorized':
+                    oid=h.state()['proposal']['proposal_id']
+                    try:response=await asyncio.to_thread(h.execute,'submit_action',{'proposal_id':oid})
+                    except SimulatedCrash:
+                        h=self.harness(g);response={'ok':False,'error':{'code':'SIMULATED_CRASH'}}
+                    if not response['ok']:
+                        recovered=h.recover();self.event('node_recovery',{'node_id':node_id,'result':recovered})
+                    verified=h.execute('get_operation',{'operation_id':oid})
+                    if verified['ok'] and verified['data']['status']=='committed':n.update(status='completed',result=verified['data'])
+                    else:raise DomainError(response.get('error',{}).get('code','UNVERIFIED_COMMIT'))
+                else:
+                    category=h.get_product(order['product_id'])['category'];allowed,why=h.action_policy(g.action,order,category)
+                    if g.condition.policy_allowed and not allowed:n.update(status='skipped',result={'reason':why,'condition_policy_false':True})
+                    else:
+                        evidence=h.execute('search_policy',{'query':'修改地址 订单状态 次数 上限' if g.action=='change_address' else g.action})
+                        if not evidence['ok']:raise DomainError(evidence['error']['code'])
+                        if evidence['data'].get('missing_facets'):
+                            # Existing adaptive retriever has a fixed global 3-round budget.
+                            evidence=h.execute('search_policy',{'query':' '.join(evidence['data']['missing_facets'])})
+                        ids=h.state()['evidence']
+                        response=h.execute('check_business_action',{'order_id':g.order_id,'action':g.action,
+                            'address':g.address,'reason':g.reason,'decision':'allow' if allowed else 'deny','evidence_ids':ids})
+                        if not response['ok']:raise DomainError(response['error']['code'])
+                        if not response['data']['allowed']:n.update(status='refused',result={'reason':response['data']['reason']})
+                        else:
+                            p={**h.state()['proposal'],'node_id':g.id};self.plan['proposals'].append(p)
+                            n.update(status='awaiting_confirmation',result=p)
+        except DomainError as exc:n.update(status='failed',error=exc.code)
+        self.event('node_finished',{'node_id':node_id,'status':n['status'],'error':n.get('error')});self.store.save_plan(self.plan)
+        return n
+
+    async def workflow(self):
+        if self.plan['route'] in ('clarification','handoff'):return self.summarize()
+        for _ in range(40):
+            ready=self.ready()
+            if not ready:break
+            reads=[nid for nid in ready if self.node(nid)['kind']=='read']
+            if reads:await asyncio.gather(*(self.execute_node(nid) for nid in reads))
+            else:
+                for nid in ready:await self.execute_node(nid)
+        return self.summarize()
