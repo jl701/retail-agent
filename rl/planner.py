@@ -6,7 +6,8 @@ Local planning grants no confirmations and performs no business writes.
 from __future__ import annotations
 import asyncio
 import threading
-from .common import RUNTIME
+import json
+from .common import RUNTIME,RESULTS,ROOT
 from retail_agent.v2.schema import Request
 from retail_agent.v2.planning import build_plan
 from retail_agent.v2.engine import Engine
@@ -25,7 +26,9 @@ class LocalPlanner:
         if backend not in ('base','sft','sft_grpo','continued_sft'):raise ValueError('Unknown local backend')
         from .model import load
         names={'sft':'formal_sft','sft_grpo':'formal_grpo','continued_sft':'continued_sft'}
-        path=adapter or (None if backend=='base' else RUNTIME/'adapters'/names[backend])
+        lock=RESULTS/'selection_lock.json'
+        selected=json.loads(lock.read_text(encoding='utf-8'))['adapters'] if lock.exists() else {}
+        path=adapter or (None if backend=='base' else ROOT/selected[backend]['path'] if backend in selected else RUNTIME/'adapters'/names[backend])
         self.model,self.tokenizer=load(path)
         self.backend=backend;self._lock=threading.Lock()
 

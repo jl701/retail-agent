@@ -18,7 +18,7 @@ def training_budget(name):
     record={'name':name,'started':start,'status':'failed'}
     try:
         yield {'deadline':time.monotonic()+remaining-120,'remaining_seconds':remaining,'record':record}
-        record['status']='completed'
+        if record['status']=='failed':record['status']='completed'
     finally:
         record.update(ended=time.time(),conservative_seconds=time.time()-start)
         state['runs'].append(record);state['active']=None

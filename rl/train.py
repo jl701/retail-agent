@@ -145,6 +145,7 @@ def main(args):
                     'adapter_path':str(adapter.relative_to(RUNTIME)),'kl_enabled':False if args.mode=='grpo' else None}
             dump(out/'training_result.json',record)
             budget['record'].update({k:record[k] for k in ('optimizer_steps','training_elapsed_s','peak_allocated_bytes','changed_tensors')})
+            if (RUNTIME/'STOP_GPU').exists():budget['record']['status']='stopped_by_user_with_checkpoint'
             print(json.dumps({k:v for k,v in record.items() if k not in ('tensor_updates','adapter_files')},indent=2),flush=True)
             if not record['changed_tensors']:raise RuntimeError('No parameter update: this is not completed training')
         except BaseException as exc:
