@@ -76,6 +76,13 @@ def test_wrong_write_not_approved_even_when_json_valid(case):
     assert r['execution']['rejected_proposals']
     assert r['execution']['snapshot']['orders'][p['goals'][1]['order_id']]['version']==1
 
+def test_correct_goals_but_unneeded_clarification_cannot_pass(case):
+    p=copy.deepcopy(case['gold']);p['missing_fields']=['g2.address']
+    r=score(case,p)
+    assert not r['business_success'] and not r['strict_plan']
+    assert not r['routing_correct'] and not r['missing_correct']
+    assert r['execution']['writes']==0 and r['reward']<score(case,case['gold'])['reward']
+
 def test_rollouts_reset_database(case):
     one=score(case,case['gold']);two=score(case,case['gold'])
     assert one['execution']==two['execution'] and one['execution']['writes']==3

@@ -17,10 +17,20 @@ def main():
     comp=read(RESULTS/'comparison.json');lock=read(RESULTS/'selection_lock.json')
     integration=read(RESULTS/'integration/summary.json')
     assert integration['all_requested_examples_present'],'Complete or explicitly document missing integration evidence'
+    if not (ROOT/'runtime/usage.db').exists():
+        raise SystemExit('Original shared usage ledger is required; portable releases should read the preserved delivery_audit.json instead of recreating the ledger')
     from retail_agent.provider import Ledger
-    ledger={k:v for k,v in Ledger().summary().items() if k!='rows'}
+    raw_ledger=Ledger().summary()
+    ledger={k:v for k,v in raw_ledger.items() if k!='rows'}
+    ledger['known_usage_charge_cny']=sum(r['charge'] for r in raw_ledger['rows'] if r['charge'] is not None)
+    ledger['unsettled_reserved_cny']=sum(r['reserved'] for r in raw_ledger['rows'] if r['charge'] is None)
     before=read(RESULTS/'environment.json')['ledger_before']
     resources=read(RESULTS/'training_resources.json');assert resources['active'] is None
+    inference_times={}
+    for path in RESULTS.glob('*/summary.json'):
+        summary=read(path)
+        seconds=summary.get('wall_elapsed_s',summary.get('elapsed_s'))
+        if seconds is not None:inference_times[path.parent.name]=seconds
     env=read(RESULTS/'environment.json')
     test_results={'rl':tests(RESULTS/'tests/rl_current.xml'),'v21':tests(RESULTS/'tests/v21_regression.xml')}
     original_paths=['retail_agent','scripts','data','tests','README.md','CANDIDATE_CV.md','INTERVIEW_GUIDE.md','RESUME_EVIDENCE_REPORT.md']
@@ -29,6 +39,7 @@ def main():
     dump(RESULTS/'delivery_audit.json',{'created_shanghai':datetime.now(timezone(timedelta(hours=8))).isoformat(),
         'api_ledger_before':before,'api_ledger_after':ledger,'api_called_by_rl':False,
         'local_training':resources,'tests':test_results,'original_v21_modified_paths':changed,
+        'recorded_inference_and_sampling_wall_seconds':inference_times,
         'adapters':lock['adapters'],'integration':integration,
         'data_manifest_sha256':sha(DATA/'manifest.json')})
     arms=comp['arms'];o={a:x['overall'] for a,x in arms.items()};tr=comp['training'];b,c=o['B'],o['C']
@@ -154,9 +165,9 @@ Schema 0.10，目标 0.20，参数 0.20，DAG 0.15，澄清/路由 0.10，业务
 
 ## 费用、资源与停止范围
 
-累计保守训练占用 **{resources['used_seconds']/3600:.3f} 小时**，包括失败 Pilot 与中断预留，低于 6 小时；剩余本地训练授权 {resources['remaining_seconds']/3600:.3f} 小时。开发/测试推理不冒充训练时间。无需云 GPU，没有新增付费计算。
+累计保守训练占用 **{resources['used_seconds']/3600:.3f} 小时**，包括失败 Pilot 与中断预留，低于 6 小时；剩余本地训练授权 {resources['remaining_seconds']/3600:.3f} 小时。另记录开发/测试推理与训练前采样诊断 {sum(inference_times.values())/3600:.3f} 小时（不含模型加载、下载和未带完整 summary 的失败推理），不冒充梯度训练时间。无需云 GPU，没有新增付费计算。
 
-本轮没有 DeepSeek API 调用；共享账本开头/结束原始汇总完整保留于 `delivery_audit.json`。历史总授权 50 元，本轮 API 增量上限 10 元并未被当作新增总预算。未知历史请求的预留保留，账本剩余额度是保守授权余额，不是实时账户充值余额。
+本轮没有 DeepSeek API 调用，新增 API 费用 **0 元**；当前共享账本共 {ledger['requests']} 条，已知 usage 的保守费用 {ledger['known_usage_charge_cny']:.6f} 元，未知/未结算 {ledger['unsettled']} 条仍预留 {ledger['unsettled_reserved_cny']:.6f} 元，合计保守占用 **{ledger['conservative_spend_cny']:.6f} 元**、剩余授权 **{ledger['remaining_cny']:.6f} 元**。开头/结束汇总保留于 `delivery_audit.json`。历史总授权 50 元，本轮 API 增量上限 10 元并未被当作新增总预算。账本剩余额度是保守授权余额，不是实时账户充值余额。
 
 已完成：真实 SFT/GRPO、保存与重载、冻结独立图族四组评测、同输入继续 SFT 对照、可验证奖励与失败回归、真实业务执行集成、资源审计和复现材料。
 
