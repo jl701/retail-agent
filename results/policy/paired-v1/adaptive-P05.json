@@ -1,0 +1,68 @@
+{
+  "task_id": "P05",
+  "strategy": "adaptive",
+  "expected": "deny",
+  "complete_evidence": true,
+  "search_calls": 2,
+  "retrieval_rounds": [
+    {
+      "query": "修改地址 配送信息变更",
+      "ids": [
+        "L2",
+        "R1"
+      ],
+      "new_ids": [
+        "L2",
+        "R1"
+      ],
+      "missing_before": [
+        "status",
+        "revision_limit"
+      ]
+    },
+    {
+      "query": "订单状态 待处理 配送 已发货 修改地址",
+      "ids": [
+        "S1",
+        "R1"
+      ],
+      "new_ids": [
+        "S1"
+      ],
+      "missing_before": [
+        "status"
+      ]
+    }
+  ],
+  "evidence_ids": [
+    "S1",
+    "L2",
+    "R1"
+  ],
+  "context_chars": 1049,
+  "decision_correct": true,
+  "supported_correct": true,
+  "request_id": "aa2572d7dbd04e9899232f83fce716d4",
+  "usage": {
+    "prompt_tokens": 519,
+    "completion_tokens": 53,
+    "total_tokens": 572,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 519
+  },
+  "cost_upper_cny": 0.001462,
+  "model": "deepseek-flash",
+  "latency_s": 3.120819900010247,
+  "raw_reply": "{\"decision\":\"deny\",\"evidence_ids\":[\"S1\",\"L2\"],\"reason\":\"订单为pending可改址，但该订单已修改过一次，且下单日期在2026-10-01之后，按L2禁止再次修改。\"}",
+  "reply": {
+    "decision": "deny",
+    "evidence_ids": [
+      "S1",
+      "L2"
+    ],
+    "reason": "订单为pending可改址，但该订单已修改过一次，且下单日期在2026-10-01之后，按L2禁止再次修改。"
+  }
+}

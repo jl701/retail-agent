@@ -1,0 +1,54 @@
+{
+  "task_id": "P01",
+  "strategy": "single",
+  "expected": "allow",
+  "complete_evidence": false,
+  "search_calls": 1,
+  "retrieval_rounds": [
+    {
+      "query": "修改地址 配送信息变更",
+      "ids": [
+        "L2",
+        "R1"
+      ],
+      "new_ids": [
+        "L2",
+        "R1"
+      ],
+      "missing_before": [
+        "status",
+        "revision_limit"
+      ]
+    }
+  ],
+  "evidence_ids": [
+    "L2",
+    "R1"
+  ],
+  "context_chars": 755,
+  "decision_correct": true,
+  "supported_correct": false,
+  "request_id": "80abff5f35a54b09a00f9ab0040bdafb",
+  "usage": {
+    "prompt_tokens": 398,
+    "completion_tokens": 62,
+    "total_tokens": 460,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 398
+  },
+  "cost_upper_cny": 0.001292,
+  "model": "deepseek-flash",
+  "latency_s": 4.7246027999790385,
+  "raw_reply": "{\"decision\":\"allow\",\"evidence_ids\":[\"L2\",\"R1\"],\"reason\":\"订单于2026-11-01下单，适用L2，当前edit_count为0，未超过一次上限；配送区域为CN，不触发R1的跨境禁止例外，因此允许修改。\"}",
+  "reply": {
+    "decision": "allow",
+    "evidence_ids": [
+      "L2",
+      "R1"
+    ],
+    "reason": "订单于2026-11-01下单，适用L2，当前edit_count为0，未超过一次上限；配送区域为CN，不触发R1的跨境禁止例外，因此允许修改。"
+  }
+}

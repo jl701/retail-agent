@@ -1,0 +1,82 @@
+{
+  "task_id": "P10",
+  "strategy": "adaptive",
+  "expected": "deny",
+  "complete_evidence": true,
+  "search_calls": 3,
+  "retrieval_rounds": [
+    {
+      "query": "修改地址 配送信息变更",
+      "ids": [
+        "L2",
+        "R1"
+      ],
+      "new_ids": [
+        "L2",
+        "R1"
+      ],
+      "missing_before": [
+        "status",
+        "revision_limit",
+        "custom"
+      ]
+    },
+    {
+      "query": "订单状态 待处理 配送 已发货 修改地址",
+      "ids": [
+        "S1",
+        "R1"
+      ],
+      "new_ids": [
+        "S1"
+      ],
+      "missing_before": [
+        "status",
+        "custom"
+      ]
+    },
+    {
+      "query": "定制 custom",
+      "ids": [
+        "C2"
+      ],
+      "new_ids": [
+        "C2"
+      ],
+      "missing_before": [
+        "custom"
+      ]
+    }
+  ],
+  "evidence_ids": [
+    "S1",
+    "L2",
+    "R1",
+    "C2"
+  ],
+  "context_chars": 1291,
+  "decision_correct": true,
+  "supported_correct": true,
+  "request_id": "808928e93d604a83ad2d906a6276d587",
+  "usage": {
+    "prompt_tokens": 614,
+    "completion_tokens": 48,
+    "total_tokens": 662,
+    "prompt_tokens_details": {
+      "cached_tokens": 384
+    },
+    "prompt_cache_hit_tokens": 384,
+    "prompt_cache_miss_tokens": 230
+  },
+  "cost_upper_cny": 0.00085936,
+  "model": "deepseek-flash",
+  "latency_s": 3.334572899970226,
+  "raw_reply": "{\"decision\":\"deny\",\"evidence_ids\":[\"C2\"],\"reason\":\"该订单为定制商品且下单日期在2026-10-01之后，按C2禁止自助改址，需人工确认定制标签。\"}",
+  "reply": {
+    "decision": "deny",
+    "evidence_ids": [
+      "C2"
+    ],
+    "reason": "该订单为定制商品且下单日期在2026-10-01之后，按C2禁止自助改址，需人工确认定制标签。"
+  }
+}

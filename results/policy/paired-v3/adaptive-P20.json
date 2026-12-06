@@ -1,0 +1,68 @@
+{
+  "task_id": "P20",
+  "strategy": "adaptive",
+  "expected": "deny",
+  "complete_evidence": true,
+  "search_calls": 2,
+  "retrieval_rounds": [
+    {
+      "query": "修改地址 配送信息变更",
+      "ids": [
+        "L2",
+        "R1"
+      ],
+      "new_ids": [
+        "L2",
+        "R1"
+      ],
+      "missing_before": [
+        "status",
+        "revision_limit",
+        "region"
+      ]
+    },
+    {
+      "query": "订单状态 待处理 配送 已发货 修改地址",
+      "ids": [
+        "S1",
+        "R1"
+      ],
+      "new_ids": [
+        "S1"
+      ],
+      "missing_before": [
+        "status"
+      ]
+    }
+  ],
+  "evidence_ids": [
+    "S1",
+    "L2",
+    "R1"
+  ],
+  "context_chars": 1049,
+  "decision_correct": true,
+  "supported_correct": true,
+  "request_id": "9096d0b02f3240daac624ce2d4462d5a",
+  "usage": {
+    "prompt_tokens": 519,
+    "completion_tokens": 50,
+    "total_tokens": 569,
+    "prompt_tokens_details": {
+      "cached_tokens": 384
+    },
+    "prompt_cache_hit_tokens": 384,
+    "prompt_cache_miss_tokens": 135
+  },
+  "cost_upper_cny": 0.00068536,
+  "model": "deepseek-flash",
+  "latency_s": 3.1543547000037506,
+  "raw_reply": "{\"decision\":\"deny\",\"evidence_ids\":[\"R1\"],\"reason\":\"订单配送区域为US（非CN），按R1跨境海外配送例外禁止自助修改收货地址，且该规则优先于待处理订单一般规则。\"}",
+  "reply": {
+    "decision": "deny",
+    "evidence_ids": [
+      "R1"
+    ],
+    "reason": "订单配送区域为US（非CN），按R1跨境海外配送例外禁止自助修改收货地址，且该规则优先于待处理订单一般规则。"
+  }
+}

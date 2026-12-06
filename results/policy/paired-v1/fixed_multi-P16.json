@@ -1,0 +1,85 @@
+{
+  "task_id": "P16",
+  "strategy": "fixed_multi",
+  "expected": "deny",
+  "complete_evidence": true,
+  "search_calls": 3,
+  "retrieval_rounds": [
+    {
+      "query": "修改地址 配送信息变更",
+      "ids": [
+        "L1",
+        "R1"
+      ],
+      "new_ids": [
+        "L1",
+        "R1"
+      ],
+      "missing_before": [
+        "status",
+        "revision_limit",
+        "fresh"
+      ]
+    },
+    {
+      "query": "订单状态 修改地址 次数 上限",
+      "ids": [
+        "L1",
+        "S1"
+      ],
+      "new_ids": [
+        "S1"
+      ],
+      "missing_before": [
+        "status",
+        "fresh"
+      ]
+    },
+    {
+      "query": "跨境 生鲜 定制 高价值 例外",
+      "ids": [
+        "F1",
+        "C1"
+      ],
+      "new_ids": [
+        "F1",
+        "C1"
+      ],
+      "missing_before": [
+        "fresh"
+      ]
+    }
+  ],
+  "evidence_ids": [
+    "S1",
+    "L1",
+    "R1",
+    "F1",
+    "C1"
+  ],
+  "context_chars": 1566,
+  "decision_correct": true,
+  "supported_correct": true,
+  "request_id": "2dc1ccc58db248a3bcd0f4059fe53be8",
+  "usage": {
+    "prompt_tokens": 734,
+    "completion_tokens": 46,
+    "total_tokens": 780,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 734
+  },
+  "cost_upper_cny": 0.001836,
+  "model": "deepseek-flash",
+  "latency_s": 3.2419724999926984,
+  "raw_reply": "{\"decision\":\"deny\",\"evidence_ids\":[\"F1\"],\"reason\":\"该订单为生鲜商品，政策F1规定生鲜订单即使处于待处理状态也不允许自助改址，应转人工。\"}",
+  "reply": {
+    "decision": "deny",
+    "evidence_ids": [
+      "F1"
+    ],
+    "reason": "该订单为生鲜商品，政策F1规定生鲜订单即使处于待处理状态也不允许自助改址，应转人工。"
+  }
+}

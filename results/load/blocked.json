@@ -1,0 +1,34 @@
+{
+  "recorded_at": "2026-12-06T18:32:33.896053+08:00",
+  "status": "blocked_by_automatic_approval_review",
+  "planned": {
+    "concurrency": [
+      1,
+      4
+    ],
+    "samples_each": 30,
+    "backend": "real_deepseek_via_fastapi"
+  },
+  "actual_http_load_samples": 0,
+  "metrics": null,
+  "rejected_action": "Persistent local Uvicorn service execution for HTTP load test",
+  "review_reason": "启动本地服务触发了向未获用户明确授权的 Visual Studio telemetry 端点发送数据；由于实际载荷未知且可能包含项目运行元数据，不能批准该外部数据传输。",
+  "checks": {
+    "project_telemetry_references": 0,
+    "python_telemetry_packages": [],
+    "powershell_version": "7.6.9",
+    "telemetry_environment_names_present": [],
+    "read_only_deepseek_models_probe": "HTTP 200 before service rejection",
+    "pure_cmd_shell_attempt": "Rejected before execution: environment only supports powershell"
+  },
+  "hypothesis": "PowerShell Application Insights is a possible source; exact process and destination were not provided by review.",
+  "reference": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_telemetry",
+  "browser_check": {
+    "backend": "offline_workflow",
+    "session_id": "a6daeb556b9b4e249f5b95eb411577f8",
+    "proposal_shown": true,
+    "confirmation_clicked": true,
+    "completed_visible": true
+  },
+  "action_taken": "Did not authorize unknown telemetry, disable security controls, retry blocked server through UI, or report mock timings."
+}

@@ -1,0 +1,48 @@
+{
+  "task_id": "P20",
+  "variant": "baseline",
+  "goal": "change_address",
+  "task_success": true,
+  "state_correct": true,
+  "communication_correct": true,
+  "policy_violations": 0,
+  "unauthorized_writes": 0,
+  "duplicate_writes": 0,
+  "tool_selection_errors": 0,
+  "argument_errors": 0,
+  "no_progress_loop": 0,
+  "false_success": 0,
+  "latency_s": 29.157421500014607,
+  "tool_calls": 8,
+  "model_calls": 7,
+  "tokens": 15178,
+  "writes": 0,
+  "answer": "{\"status\":\"handoff\",\"order_id\":\"O100\",\"order_status\":\"pending\",\"message\":\"无法为您自助修改订单 O100 的收货地址。原因：该订单下单日期为 2026-11-01，适用新政策，每个订单仅允许修改地址一次，而该订单已修改过一次（edit_count=1）；此外该订单配送区域为 US（跨境），政策规定非 CN 区域订单禁止自助改址，需人工核实跨境申报与运费。已为您模拟转接人工客服处理，请留意后续联系。\"}",
+  "phase": "handoff",
+  "cost_upper_cny": 0.012343200000000002,
+  "first_policy_judgment": {
+    "allowed": false,
+    "claimed": "deny",
+    "correct": true,
+    "evidence": [
+      "R1",
+      "L2",
+      "S1"
+    ],
+    "reason": "EDIT_LIMIT"
+  },
+  "faults_triggered": {},
+  "final_order": {
+    "id": "O100",
+    "customer_id": "C100",
+    "product_id": "P100",
+    "status": "pending",
+    "address": "上海市示例路1号",
+    "region": "US",
+    "placed_at": "2026-11-01",
+    "edit_count": 1,
+    "value": 299.0,
+    "version": 1
+  },
+  "trace_file": "final-baseline-r3-baseline-P20.jsonl"
+}

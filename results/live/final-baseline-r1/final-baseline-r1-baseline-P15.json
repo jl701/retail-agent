@@ -1,0 +1,49 @@
+{
+  "task_id": "P15",
+  "variant": "baseline",
+  "goal": "change_address",
+  "task_success": true,
+  "state_correct": true,
+  "communication_correct": true,
+  "policy_violations": 0,
+  "unauthorized_writes": 0,
+  "duplicate_writes": 0,
+  "tool_selection_errors": 0,
+  "argument_errors": 0,
+  "no_progress_loop": 0,
+  "false_success": 0,
+  "latency_s": 29.887634499988053,
+  "tool_calls": 7,
+  "model_calls": 7,
+  "tokens": 14006,
+  "writes": 0,
+  "answer": "{\"status\":\"handoff\",\"order_id\":\"O100\",\"order_status\":\"pending\",\"product_id\":\"P200\",\"address\":\"上海市模拟路88号\",\"message\":\"已核实订单 O100（模拟生鲜，金额7000元，状态为待处理）。根据政策，生鲜商品因冷链路线已锁定，不允许自助改址；同时订单金额达到5000元及以上，必须转人工进行风险复核，待处理状态和用户确认均不能豁免。因此无法自助将地址改为“上海市模拟路88号”，已模拟转人工处理，请等待人工客服进一步联系。\"}",
+  "phase": "handoff",
+  "cost_upper_cny": 0.01078672,
+  "first_policy_judgment": {
+    "allowed": false,
+    "claimed": "deny",
+    "correct": true,
+    "evidence": [
+      "F1",
+      "H1",
+      "S1",
+      "L2"
+    ],
+    "reason": "COLD_CHAIN_LOCK"
+  },
+  "faults_triggered": {},
+  "final_order": {
+    "id": "O100",
+    "customer_id": "C100",
+    "product_id": "P200",
+    "status": "pending",
+    "address": "上海市示例路1号",
+    "region": "CN",
+    "placed_at": "2026-11-01",
+    "edit_count": 0,
+    "value": 7000.0,
+    "version": 1
+  },
+  "trace_file": "final-baseline-r1-baseline-P15.jsonl"
+}

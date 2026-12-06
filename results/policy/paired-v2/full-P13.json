@@ -1,0 +1,59 @@
+{
+  "task_id": "P13",
+  "strategy": "full",
+  "expected": "allow",
+  "complete_evidence": true,
+  "search_calls": 1,
+  "retrieval_rounds": [
+    {
+      "query": "FULL_POLICY",
+      "ids": [
+        "S1",
+        "L2",
+        "R1",
+        "F1",
+        "C2",
+        "H1",
+        "A1",
+        "A2",
+        "X1"
+      ]
+    }
+  ],
+  "evidence_ids": [
+    "S1",
+    "L2",
+    "R1",
+    "F1",
+    "C2",
+    "H1",
+    "A1",
+    "A2",
+    "X1"
+  ],
+  "context_chars": 2599,
+  "decision_correct": false,
+  "supported_correct": false,
+  "request_id": "00c1e055b4804a60bd0d6869de3f57b5",
+  "usage": {
+    "prompt_tokens": 1146,
+    "completion_tokens": 130,
+    "total_tokens": 1276,
+    "prompt_tokens_details": {
+      "cached_tokens": 896
+    },
+    "prompt_cache_hit_tokens": 896,
+    "prompt_cache_miss_tokens": 250
+  },
+  "cost_upper_cny": 0.0015758400000000002,
+  "model": "deepseek-flash",
+  "latency_s": 4.002143200021237,
+  "raw_reply": "{\"decision\":\"deny\",\"evidence_ids\":[\"H1\"],\"reason\":\"订单金额4999元未达5000元，但需核对：4999<5000，H1不适用；订单状态pending符合S1；region为CN符合R1；edit_count为0符合L2；category为standard，非生鲜或定制。所有适用条件均允许，但需注意H1阈值。实际4999元小于5000元，H1不触发。综合判断应允许。但需确认A2要求明确确认，当前未提供确认信息，故不能确定。返回insufficient。\"}",
+  "reply": {
+    "decision": "deny",
+    "evidence_ids": [
+      "H1"
+    ],
+    "reason": "订单金额4999元未达5000元，但需核对：4999<5000，H1不适用；订单状态pending符合S1；region为CN符合R1；edit_count为0符合L2；category为standard，非生鲜或定制。所有适用条件均允许，但需注意H1阈值。实际4999元小于5000元，H1不触发。综合判断应允许。但需确认A2要求明确确认，当前未提供确认信息，故不能确定。返回insufficient。"
+  }
+}

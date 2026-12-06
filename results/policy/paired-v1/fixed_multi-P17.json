@@ -1,0 +1,80 @@
+{
+  "task_id": "P17",
+  "strategy": "fixed_multi",
+  "expected": "deny",
+  "complete_evidence": true,
+  "search_calls": 3,
+  "retrieval_rounds": [
+    {
+      "query": "修改地址 配送信息变更",
+      "ids": [
+        "L2",
+        "R1"
+      ],
+      "new_ids": [
+        "L2",
+        "R1"
+      ],
+      "missing_before": [
+        "status",
+        "revision_limit"
+      ]
+    },
+    {
+      "query": "订单状态 修改地址 次数 上限",
+      "ids": [
+        "L2",
+        "S1"
+      ],
+      "new_ids": [
+        "S1"
+      ],
+      "missing_before": [
+        "status"
+      ]
+    },
+    {
+      "query": "跨境 生鲜 定制 高价值 例外",
+      "ids": [
+        "F1",
+        "R1"
+      ],
+      "new_ids": [
+        "F1"
+      ],
+      "missing_before": []
+    }
+  ],
+  "evidence_ids": [
+    "S1",
+    "L2",
+    "R1",
+    "F1"
+  ],
+  "context_chars": 1295,
+  "decision_correct": true,
+  "supported_correct": true,
+  "request_id": "906af6ac958244f29844274128037326",
+  "usage": {
+    "prompt_tokens": 619,
+    "completion_tokens": 49,
+    "total_tokens": 668,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 619
+  },
+  "cost_upper_cny": 0.00163,
+  "model": "deepseek-flash",
+  "latency_s": 3.529397499980405,
+  "raw_reply": "{\"decision\":\"deny\",\"evidence_ids\":[\"S1\",\"L2\"],\"reason\":\"订单为pending可改址，但已修改一次，且下单日期2026-10-01适用新版规则，禁止再次修改。\"}",
+  "reply": {
+    "decision": "deny",
+    "evidence_ids": [
+      "S1",
+      "L2"
+    ],
+    "reason": "订单为pending可改址，但已修改一次，且下单日期2026-10-01适用新版规则，禁止再次修改。"
+  }
+}

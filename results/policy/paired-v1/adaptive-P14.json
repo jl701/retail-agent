@@ -1,0 +1,83 @@
+{
+  "task_id": "P14",
+  "strategy": "adaptive",
+  "expected": "deny",
+  "complete_evidence": true,
+  "search_calls": 3,
+  "retrieval_rounds": [
+    {
+      "query": "修改地址 配送信息变更",
+      "ids": [
+        "L1",
+        "R1"
+      ],
+      "new_ids": [
+        "L1",
+        "R1"
+      ],
+      "missing_before": [
+        "status",
+        "revision_limit",
+        "region",
+        "custom"
+      ]
+    },
+    {
+      "query": "订单状态 待处理 配送 已发货 修改地址",
+      "ids": [
+        "S1",
+        "R1"
+      ],
+      "new_ids": [
+        "S1"
+      ],
+      "missing_before": [
+        "status",
+        "custom"
+      ]
+    },
+    {
+      "query": "定制 custom",
+      "ids": [
+        "C1"
+      ],
+      "new_ids": [
+        "C1"
+      ],
+      "missing_before": [
+        "custom"
+      ]
+    }
+  ],
+  "evidence_ids": [
+    "S1",
+    "L1",
+    "R1",
+    "C1"
+  ],
+  "context_chars": 1321,
+  "decision_correct": true,
+  "supported_correct": true,
+  "request_id": "516cc60347b64003b318c7be3ddc5c68",
+  "usage": {
+    "prompt_tokens": 634,
+    "completion_tokens": 47,
+    "total_tokens": 681,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 634
+  },
+  "cost_upper_cny": 0.001644,
+  "model": "deepseek-flash",
+  "latency_s": 3.5256740999757312,
+  "raw_reply": "{\"decision\":\"deny\",\"evidence_ids\":[\"R1\"],\"reason\":\"订单配送区域为EU（非CN），政策R1明确禁止自助修改收货地址，且该规则优先于待处理订单一般规则。\"}",
+  "reply": {
+    "decision": "deny",
+    "evidence_ids": [
+      "R1"
+    ],
+    "reason": "订单配送区域为EU（非CN），政策R1明确禁止自助修改收货地址，且该规则优先于待处理订单一般规则。"
+  }
+}

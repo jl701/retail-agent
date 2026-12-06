@@ -4,6 +4,8 @@
 
 业务、顾客及政策均为模拟数据。这是刘珈林个人开源复现与扩展项目，不是企业生产系统。实际指标、失败案例和候选简历条目以 `RESUME_EVIDENCE_REPORT.md` 为准。正式简历未修改。
 
+本轮已完成真实模型试跑 10/10、360 次冻结任务运行及 31 项自动测试。完整 Agent 与基线均为 91/120；模块政策判断自适应 60/60、固定多查询 51/60（20 个场景各三次）。HTTP 并发压测被执行环境的遥测审批拦截，未报告服务延迟成绩。具体限制见 `docs/KNOWN_LIMITATIONS.md`。
+
 ## 本机快速演示
 
 当前项目已安装环境时，双击 `Start-Demo.cmd`，或在项目目录运行：
@@ -46,6 +48,8 @@ API 账本在 `runtime/usage.db`。所有真实请求共享 50 元累计上限�
 
 原先确定性故障测试结果已冻结在 `results/deterministic_faults.json`，生成器默认拒绝覆盖。它使用 14 个场景，其中一个真实退出子进程，模型调用为零；它不是 Agent 端到端成功率。
 
+交付 ZIP 包含代码、所有已完成的原始结果、模拟评测数据库和累计费用账本，不包含密钥与虚拟环境。`RELEASE_MANIFEST.json` 提供 Git 提交与逐文件 SHA-256。现有结果可用 `scripts/audit_results.py` 只读复核，再用 `scripts/build_report.py` 重建报告；这两个命令不会调用模型。请保留 `runtime/usage.db` 的累计预算。
+
 ## 项目结构
 
 | 路径 | 内容 |
@@ -61,6 +65,8 @@ API 账本在 `runtime/usage.db`。所有真实请求共享 50 元累计上限�
 | `results/` | 原始模型记录、Trace、测试和评测摘要 |
 | `docs/ARCHITECTURE.md` | 架构、上游能力、个人贡献及适用边界 |
 | `INTERVIEW_GUIDE.md` | 与真实代码及证据对应的 20 个面试问题 |
+| `CANDIDATE_CV.md` | 经证据核对的候选项目条目与指标边界 |
+| `docs/KNOWN_LIMITATIONS.md` | 已知失败、评分局限和未完成压测原因 |
 
 ## 服务接口
 

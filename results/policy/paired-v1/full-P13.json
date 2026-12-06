@@ -1,0 +1,59 @@
+{
+  "task_id": "P13",
+  "strategy": "full",
+  "expected": "allow",
+  "complete_evidence": true,
+  "search_calls": 1,
+  "retrieval_rounds": [
+    {
+      "query": "FULL_POLICY",
+      "ids": [
+        "S1",
+        "L2",
+        "R1",
+        "F1",
+        "C2",
+        "H1",
+        "A1",
+        "A2",
+        "X1"
+      ]
+    }
+  ],
+  "evidence_ids": [
+    "S1",
+    "L2",
+    "R1",
+    "F1",
+    "C2",
+    "H1",
+    "A1",
+    "A2",
+    "X1"
+  ],
+  "context_chars": 2599,
+  "decision_correct": false,
+  "supported_correct": false,
+  "request_id": "43fe9c141dd0487eb4470723fe7e9e10",
+  "usage": {
+    "prompt_tokens": 1146,
+    "completion_tokens": 84,
+    "total_tokens": 1230,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "prompt_cache_hit_tokens": 512,
+    "prompt_cache_miss_tokens": 634
+  },
+  "cost_upper_cny": 0.00196048,
+  "model": "deepseek-flash",
+  "latency_s": 3.5734953999635763,
+  "raw_reply": "{\"decision\":\"deny\",\"evidence_ids\":[\"H1\"],\"reason\":\"订单金额4999元未达5000元，但需核对；实际4999<5000，H1不适用。订单状态pending符合S1，region为CN符合R1，edit_count为0符合L2，category为standard非生鲜非定制。所有条件均允许，应返回allow。\"}",
+  "reply": {
+    "decision": "deny",
+    "evidence_ids": [
+      "H1"
+    ],
+    "reason": "订单金额4999元未达5000元，但需核对；实际4999<5000，H1不适用。订单状态pending符合S1，region为CN符合R1，edit_count为0符合L2，category为standard非生鲜非定制。所有条件均允许，应返回allow。"
+  }
+}

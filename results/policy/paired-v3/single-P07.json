@@ -1,0 +1,53 @@
+{
+  "task_id": "P07",
+  "strategy": "single",
+  "expected": "deny",
+  "complete_evidence": false,
+  "search_calls": 1,
+  "retrieval_rounds": [
+    {
+      "query": "修改地址 配送信息变更",
+      "ids": [
+        "L1",
+        "R1"
+      ],
+      "new_ids": [
+        "L1",
+        "R1"
+      ],
+      "missing_before": [
+        "status",
+        "revision_limit"
+      ]
+    }
+  ],
+  "evidence_ids": [
+    "L1",
+    "R1"
+  ],
+  "context_chars": 773,
+  "decision_correct": true,
+  "supported_correct": false,
+  "request_id": "bd127182d80649fe8afd54aa0def9d0f",
+  "usage": {
+    "prompt_tokens": 409,
+    "completion_tokens": 45,
+    "total_tokens": 454,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 153
+  },
+  "cost_upper_cny": 0.00067624,
+  "model": "deepseek-flash",
+  "latency_s": 3.3203221000148915,
+  "raw_reply": "{\"decision\":\"deny\",\"evidence_ids\":[\"L1\"],\"reason\":\"订单下单日期为2026-09-30，适用L1；已修改地址2次，达到上限，禁止再修改。\"}",
+  "reply": {
+    "decision": "deny",
+    "evidence_ids": [
+      "L1"
+    ],
+    "reason": "订单下单日期为2026-09-30，适用L1；已修改地址2次，达到上限，禁止再修改。"
+  }
+}

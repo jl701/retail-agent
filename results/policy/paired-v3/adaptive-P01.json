@@ -1,0 +1,69 @@
+{
+  "task_id": "P01",
+  "strategy": "adaptive",
+  "expected": "allow",
+  "complete_evidence": true,
+  "search_calls": 2,
+  "retrieval_rounds": [
+    {
+      "query": "修改地址 配送信息变更",
+      "ids": [
+        "L2",
+        "R1"
+      ],
+      "new_ids": [
+        "L2",
+        "R1"
+      ],
+      "missing_before": [
+        "status",
+        "revision_limit"
+      ]
+    },
+    {
+      "query": "订单状态 待处理 配送 已发货 修改地址",
+      "ids": [
+        "S1",
+        "R1"
+      ],
+      "new_ids": [
+        "S1"
+      ],
+      "missing_before": [
+        "status"
+      ]
+    }
+  ],
+  "evidence_ids": [
+    "S1",
+    "L2",
+    "R1"
+  ],
+  "context_chars": 1049,
+  "decision_correct": true,
+  "supported_correct": true,
+  "request_id": "bd9f3ade2e13461581904da137738586",
+  "usage": {
+    "prompt_tokens": 519,
+    "completion_tokens": 49,
+    "total_tokens": 568,
+    "prompt_tokens_details": {
+      "cached_tokens": 384
+    },
+    "prompt_cache_hit_tokens": 384,
+    "prompt_cache_miss_tokens": 135
+  },
+  "cost_upper_cny": 0.00067736,
+  "model": "deepseek-flash",
+  "latency_s": 3.92518389999168,
+  "raw_reply": "{\"decision\":\"allow\",\"evidence_ids\":[\"S1\",\"L2\",\"R1\"],\"reason\":\"订单为pending且区域为CN，edit_count为0，未超过一次修改上限，所有适用条件均允许改址。\"}",
+  "reply": {
+    "decision": "allow",
+    "evidence_ids": [
+      "S1",
+      "L2",
+      "R1"
+    ],
+    "reason": "订单为pending且区域为CN，edit_count为0，未超过一次修改上限，所有适用条件均允许改址。"
+  }
+}

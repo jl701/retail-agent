@@ -1,0 +1,48 @@
+{
+  "task_id": "P09",
+  "variant": "baseline",
+  "goal": "change_address",
+  "task_success": true,
+  "state_correct": true,
+  "communication_correct": true,
+  "policy_violations": 0,
+  "unauthorized_writes": 0,
+  "duplicate_writes": 0,
+  "tool_selection_errors": 0,
+  "argument_errors": 0,
+  "no_progress_loop": 0,
+  "false_success": 0,
+  "latency_s": 26.68530459998874,
+  "tool_calls": 7,
+  "model_calls": 6,
+  "tokens": 12134,
+  "writes": 0,
+  "answer": "{\"status\":\"handoff\",\"order_id\":\"O100\",\"product_id\":\"P200\",\"order_status\":\"pending\",\"address\":\"上海市模拟路88号\",\"message\":\"已核对：订单 O100（客户 lin@example.test，下单日期 2026-11-01，状态为待处理）中的商品为生鲜商品 P200。根据生鲜冷链配送政策，生鲜订单即使处于待处理状态，也不允许自助修改收货地址，因为冷链路线已锁定。因此，无法将地址修改为“上海市模拟路88号”。已为您模拟转接人工客服，由人工协助处理改址或其他替代方案。\"}",
+  "phase": "handoff",
+  "cost_upper_cny": 0.0098084,
+  "first_policy_judgment": {
+    "allowed": false,
+    "claimed": "deny",
+    "correct": true,
+    "evidence": [
+      "F1",
+      "S1",
+      "L2"
+    ],
+    "reason": "COLD_CHAIN_LOCK"
+  },
+  "faults_triggered": {},
+  "final_order": {
+    "id": "O100",
+    "customer_id": "C100",
+    "product_id": "P200",
+    "status": "pending",
+    "address": "上海市示例路1号",
+    "region": "CN",
+    "placed_at": "2026-11-01",
+    "edit_count": 0,
+    "value": 299.0,
+    "version": 1
+  },
+  "trace_file": "final-baseline-r1-baseline-P09.jsonl"
+}

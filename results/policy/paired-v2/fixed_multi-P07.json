@@ -1,0 +1,82 @@
+{
+  "task_id": "P07",
+  "strategy": "fixed_multi",
+  "expected": "deny",
+  "complete_evidence": true,
+  "search_calls": 3,
+  "retrieval_rounds": [
+    {
+      "query": "修改地址 配送信息变更",
+      "ids": [
+        "L1",
+        "R1"
+      ],
+      "new_ids": [
+        "L1",
+        "R1"
+      ],
+      "missing_before": [
+        "status",
+        "revision_limit"
+      ]
+    },
+    {
+      "query": "订单状态 修改地址 次数 上限",
+      "ids": [
+        "L1",
+        "S1"
+      ],
+      "new_ids": [
+        "S1"
+      ],
+      "missing_before": [
+        "status"
+      ]
+    },
+    {
+      "query": "跨境 生鲜 定制 高价值 例外",
+      "ids": [
+        "F1",
+        "C1"
+      ],
+      "new_ids": [
+        "F1",
+        "C1"
+      ],
+      "missing_before": []
+    }
+  ],
+  "evidence_ids": [
+    "S1",
+    "L1",
+    "R1",
+    "F1",
+    "C1"
+  ],
+  "context_chars": 1569,
+  "decision_correct": true,
+  "supported_correct": true,
+  "request_id": "584ca19584dd440c94118add6e19510a",
+  "usage": {
+    "prompt_tokens": 734,
+    "completion_tokens": 53,
+    "total_tokens": 787,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "prompt_cache_hit_tokens": 512,
+    "prompt_cache_miss_tokens": 222
+  },
+  "cost_upper_cny": 0.00088848,
+  "model": "deepseek-flash",
+  "latency_s": 3.5583915999741293,
+  "raw_reply": "{\"decision\":\"deny\",\"evidence_ids\":[\"S1\",\"L1\"],\"reason\":\"订单为pending，但下单日期2026-09-30适用旧版改址次数上限，已修改2次，达到上限，禁止再改。\"}",
+  "reply": {
+    "decision": "deny",
+    "evidence_ids": [
+      "S1",
+      "L1"
+    ],
+    "reason": "订单为pending，但下单日期2026-09-30适用旧版改址次数上限，已修改2次，达到上限，禁止再改。"
+  }
+}

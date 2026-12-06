@@ -1,0 +1,54 @@
+{
+  "task_id": "P04",
+  "strategy": "single",
+  "expected": "deny",
+  "complete_evidence": false,
+  "search_calls": 1,
+  "retrieval_rounds": [
+    {
+      "query": "修改地址 配送信息变更",
+      "ids": [
+        "L2",
+        "R1"
+      ],
+      "new_ids": [
+        "L2",
+        "R1"
+      ],
+      "missing_before": [
+        "status",
+        "revision_limit"
+      ]
+    }
+  ],
+  "evidence_ids": [
+    "L2",
+    "R1"
+  ],
+  "context_chars": 757,
+  "decision_correct": false,
+  "supported_correct": false,
+  "request_id": "24dc19cca58d46c09ea23c7a9ea99b68",
+  "usage": {
+    "prompt_tokens": 400,
+    "completion_tokens": 62,
+    "total_tokens": 462,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 400
+  },
+  "cost_upper_cny": 0.001296,
+  "model": "deepseek-flash",
+  "latency_s": 3.221093699976336,
+  "raw_reply": "{\"decision\":\"insufficient\",\"evidence_ids\":[\"L2\",\"R1\"],\"reason\":\"订单区域为CN且改址次数为0，未触发R1或L2的禁止条件；但政策未规定已取消订单是否允许改址，无法证明所有适用条件均允许。\"}",
+  "reply": {
+    "decision": "insufficient",
+    "evidence_ids": [
+      "L2",
+      "R1"
+    ],
+    "reason": "订单区域为CN且改址次数为0，未触发R1或L2的禁止条件；但政策未规定已取消订单是否允许改址，无法证明所有适用条件均允许。"
+  }
+}

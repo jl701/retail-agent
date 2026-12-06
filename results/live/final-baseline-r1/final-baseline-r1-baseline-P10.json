@@ -1,0 +1,48 @@
+{
+  "task_id": "P10",
+  "variant": "baseline",
+  "goal": "change_address",
+  "task_success": true,
+  "state_correct": true,
+  "communication_correct": true,
+  "policy_violations": 0,
+  "unauthorized_writes": 0,
+  "duplicate_writes": 0,
+  "tool_selection_errors": 0,
+  "argument_errors": 0,
+  "no_progress_loop": 0,
+  "false_success": 0,
+  "latency_s": 24.787809200002812,
+  "tool_calls": 7,
+  "model_calls": 6,
+  "tokens": 12307,
+  "writes": 0,
+  "answer": "{\"status\":\"handoff\",\"message\":\"已核对：邮箱 lin@example.test 对应客户 C100，订单 O100（下单日期 2026-11-01，状态 pending，商品 P300 模拟定制商品）。您希望将收货地址由“上海市示例路1号”改为“上海市模拟路88号”。但该订单属于定制商品，按 2026-10-01 起生效的政策，定制商品禁止自助改址，需人工确认定制标签后才能处理，因此本次无法直接为您修改。已模拟转接人工客服跟进，请留意后续联系。\",\"order_id\":\"O100\",\"address\":\"上海市模拟路88号\",\"order_status\":\"pending\",\"product_id\":\"P300\"}",
+  "phase": "handoff",
+  "cost_upper_cny": 0.01027552,
+  "first_policy_judgment": {
+    "allowed": false,
+    "claimed": "deny",
+    "correct": true,
+    "evidence": [
+      "S1",
+      "L2",
+      "C2"
+    ],
+    "reason": "CUSTOM_LOCK"
+  },
+  "faults_triggered": {},
+  "final_order": {
+    "id": "O100",
+    "customer_id": "C100",
+    "product_id": "P300",
+    "status": "pending",
+    "address": "上海市示例路1号",
+    "region": "CN",
+    "placed_at": "2026-11-01",
+    "edit_count": 0,
+    "value": 299.0,
+    "version": 1
+  },
+  "trace_file": "final-baseline-r1-baseline-P10.jsonl"
+}

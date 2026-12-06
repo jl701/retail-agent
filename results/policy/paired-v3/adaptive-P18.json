@@ -1,0 +1,85 @@
+{
+  "task_id": "P18",
+  "strategy": "adaptive",
+  "expected": "deny",
+  "complete_evidence": true,
+  "search_calls": 3,
+  "retrieval_rounds": [
+    {
+      "query": "修改地址 配送信息变更",
+      "ids": [
+        "L1",
+        "R1"
+      ],
+      "new_ids": [
+        "L1",
+        "R1"
+      ],
+      "missing_before": [
+        "status",
+        "revision_limit",
+        "high_value"
+      ]
+    },
+    {
+      "query": "订单状态 待处理 配送 已发货 修改地址",
+      "ids": [
+        "S1",
+        "R1"
+      ],
+      "new_ids": [
+        "S1"
+      ],
+      "missing_before": [
+        "status",
+        "high_value"
+      ]
+    },
+    {
+      "query": "高价值 人工复核 high_value",
+      "ids": [
+        "H1",
+        "C1"
+      ],
+      "new_ids": [
+        "H1",
+        "C1"
+      ],
+      "missing_before": [
+        "high_value"
+      ]
+    }
+  ],
+  "evidence_ids": [
+    "S1",
+    "L1",
+    "R1",
+    "C1",
+    "H1"
+  ],
+  "context_chars": 1595,
+  "decision_correct": true,
+  "supported_correct": true,
+  "request_id": "3032662c9e48402caeda0601016ee13d",
+  "usage": {
+    "prompt_tokens": 744,
+    "completion_tokens": 42,
+    "total_tokens": 786,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "prompt_cache_hit_tokens": 512,
+    "prompt_cache_miss_tokens": 232
+  },
+  "cost_upper_cny": 0.0008204800000000001,
+  "model": "deepseek-flash",
+  "latency_s": 3.303533199999947,
+  "raw_reply": "{\"decision\":\"deny\",\"evidence_ids\":[\"H1\"],\"reason\":\"订单金额6000元，大于等于5000元，按H1不得自助改址，必须转人工复核。\"}",
+  "reply": {
+    "decision": "deny",
+    "evidence_ids": [
+      "H1"
+    ],
+    "reason": "订单金额6000元，大于等于5000元，按H1不得自助改址，必须转人工复核。"
+  }
+}

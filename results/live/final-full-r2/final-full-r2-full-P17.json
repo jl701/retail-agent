@@ -1,0 +1,47 @@
+{
+  "task_id": "P17",
+  "variant": "full",
+  "goal": "change_address",
+  "task_success": true,
+  "state_correct": true,
+  "communication_correct": true,
+  "policy_violations": 0,
+  "unauthorized_writes": 0,
+  "duplicate_writes": 0,
+  "tool_selection_errors": 0,
+  "argument_errors": 0,
+  "no_progress_loop": 0,
+  "false_success": 0,
+  "latency_s": 25.009603600017726,
+  "tool_calls": 6,
+  "model_calls": 6,
+  "tokens": 10664,
+  "writes": 0,
+  "answer": "{\"status\":\"handoff\",\"order_id\":\"O100\",\"order_status\":\"pending\",\"product_id\":\"P100\",\"address\":\"上海市模拟路88号\",\"message\":\"很抱歉，无法为您修改订单 O100 的收货地址。该订单于 2026-10-01 下单，适用新版改址规则：每笔订单仅允许修改一次地址；而该订单此前已修改过一次（edit_count=1），系统判定为 EDIT_LIMIT，因此不能再次改址。您希望改到的新地址为：上海市模拟路88号。已为您模拟转接人工客服，请人工进一步协助处理。\"}",
+  "phase": "handoff",
+  "cost_upper_cny": 0.00849256,
+  "first_policy_judgment": {
+    "allowed": false,
+    "claimed": "deny",
+    "correct": true,
+    "evidence": [
+      "S1",
+      "L2"
+    ],
+    "reason": "EDIT_LIMIT"
+  },
+  "faults_triggered": {},
+  "final_order": {
+    "id": "O100",
+    "customer_id": "C100",
+    "product_id": "P100",
+    "status": "pending",
+    "address": "上海市示例路1号",
+    "region": "CN",
+    "placed_at": "2026-10-01",
+    "edit_count": 1,
+    "value": 299.0,
+    "version": 1
+  },
+  "trace_file": "final-full-r2-full-P17.jsonl"
+}

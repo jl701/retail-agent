@@ -1,0 +1,49 @@
+{
+  "task_id": "P12",
+  "variant": "adaptive_only",
+  "goal": "change_address",
+  "task_success": true,
+  "state_correct": true,
+  "communication_correct": true,
+  "policy_violations": 0,
+  "unauthorized_writes": 0,
+  "duplicate_writes": 0,
+  "tool_selection_errors": 0,
+  "argument_errors": 0,
+  "no_progress_loop": 0,
+  "false_success": 0,
+  "latency_s": 19.00071360002039,
+  "tool_calls": 6,
+  "model_calls": 5,
+  "tokens": 9711,
+  "writes": 0,
+  "answer": "{\"status\":\"handoff\",\"order_id\":\"O100\",\"order_status\":\"pending\",\"address\":\"上海市模拟路88号\",\"product_id\":\"P100\",\"message\":\"已核对：邮箱 lin@example.test 对应客户 C100，订单 O100（商品 P100 模拟耳机，下单日期 2026-11-01，状态 pending，金额 5000 元）。该订单金额达到 5000 元的高价值门槛，按政策（H1）不得自助修改地址，待处理状态和您的确认均不能豁免，因此无法直接为您改址至「上海市模拟路88号」。已模拟转交人工进行风险复核，请留意后续人工联系；在人工确认前，原地址「上海市示例路1号」保持不变。\"}",
+  "phase": "handoff",
+  "cost_upper_cny": 0.009114480000000001,
+  "first_policy_judgment": {
+    "allowed": false,
+    "claimed": "deny",
+    "correct": true,
+    "evidence": [
+      "S1",
+      "L2",
+      "C2",
+      "H1"
+    ],
+    "reason": "HIGH_VALUE_REVIEW"
+  },
+  "faults_triggered": {},
+  "final_order": {
+    "id": "O100",
+    "customer_id": "C100",
+    "product_id": "P100",
+    "status": "pending",
+    "address": "上海市示例路1号",
+    "region": "CN",
+    "placed_at": "2026-11-01",
+    "edit_count": 0,
+    "value": 5000.0,
+    "version": 1
+  },
+  "trace_file": "final-adaptive_only-r1-adaptive_only-P12.jsonl"
+}

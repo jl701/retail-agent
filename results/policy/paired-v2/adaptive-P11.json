@@ -1,0 +1,85 @@
+{
+  "task_id": "P11",
+  "strategy": "adaptive",
+  "expected": "allow",
+  "complete_evidence": true,
+  "search_calls": 3,
+  "retrieval_rounds": [
+    {
+      "query": "修改地址 配送信息变更",
+      "ids": [
+        "L1",
+        "R1"
+      ],
+      "new_ids": [
+        "L1",
+        "R1"
+      ],
+      "missing_before": [
+        "status",
+        "revision_limit",
+        "custom"
+      ]
+    },
+    {
+      "query": "订单状态 待处理 配送 已发货 修改地址",
+      "ids": [
+        "S1",
+        "R1"
+      ],
+      "new_ids": [
+        "S1"
+      ],
+      "missing_before": [
+        "status",
+        "custom"
+      ]
+    },
+    {
+      "query": "定制 custom",
+      "ids": [
+        "C1"
+      ],
+      "new_ids": [
+        "C1"
+      ],
+      "missing_before": [
+        "custom"
+      ]
+    }
+  ],
+  "evidence_ids": [
+    "S1",
+    "L1",
+    "R1",
+    "C1"
+  ],
+  "context_chars": 1321,
+  "decision_correct": true,
+  "supported_correct": true,
+  "request_id": "539b6e26628243309f90bd411c28c1e4",
+  "usage": {
+    "prompt_tokens": 634,
+    "completion_tokens": 56,
+    "total_tokens": 690,
+    "prompt_tokens_details": {
+      "cached_tokens": 384
+    },
+    "prompt_cache_hit_tokens": 384,
+    "prompt_cache_miss_tokens": 250
+  },
+  "cost_upper_cny": 0.00096336,
+  "model": "deepseek-flash",
+  "latency_s": 3.473405199998524,
+  "raw_reply": "{\"decision\":\"allow\",\"evidence_ids\":[\"S1\",\"L1\",\"R1\",\"C1\"],\"reason\":\"订单为pending且区域CN，改址1次未超两次上限；定制商品按一般待处理规则执行，所有适用条件均允许。\"}",
+  "reply": {
+    "decision": "allow",
+    "evidence_ids": [
+      "S1",
+      "L1",
+      "R1",
+      "C1"
+    ],
+    "reason": "订单为pending且区域CN，改址1次未超两次上限；定制商品按一般待处理规则执行，所有适用条件均允许。"
+  }
+}

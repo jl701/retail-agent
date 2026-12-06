@@ -1,0 +1,67 @@
+{
+  "task_id": "P02",
+  "strategy": "adaptive",
+  "expected": "deny",
+  "complete_evidence": true,
+  "search_calls": 2,
+  "retrieval_rounds": [
+    {
+      "query": "修改地址 配送信息变更",
+      "ids": [
+        "L2",
+        "R1"
+      ],
+      "new_ids": [
+        "L2",
+        "R1"
+      ],
+      "missing_before": [
+        "status",
+        "revision_limit"
+      ]
+    },
+    {
+      "query": "订单状态 待处理 配送 已发货 修改地址",
+      "ids": [
+        "S1",
+        "R1"
+      ],
+      "new_ids": [
+        "S1"
+      ],
+      "missing_before": [
+        "status"
+      ]
+    }
+  ],
+  "evidence_ids": [
+    "S1",
+    "L2",
+    "R1"
+  ],
+  "context_chars": 1049,
+  "decision_correct": true,
+  "supported_correct": true,
+  "request_id": "61def0e2035e4942bdc06644a0803cad",
+  "usage": {
+    "prompt_tokens": 520,
+    "completion_tokens": 39,
+    "total_tokens": 559,
+    "prompt_tokens_details": {
+      "cached_tokens": 384
+    },
+    "prompt_cache_hit_tokens": 384,
+    "prompt_cache_miss_tokens": 136
+  },
+  "cost_upper_cny": 0.0005993600000000001,
+  "model": "deepseek-flash",
+  "latency_s": 3.807718499971088,
+  "raw_reply": "{\"decision\":\"deny\",\"evidence_ids\":[\"S1\"],\"reason\":\"订单状态为 shipped（已发货），政策 S1 明确禁止已发货订单直接修改收货地址。\"}",
+  "reply": {
+    "decision": "deny",
+    "evidence_ids": [
+      "S1"
+    ],
+    "reason": "订单状态为 shipped（已发货），政策 S1 明确禁止已发货订单直接修改收货地址。"
+  }
+}

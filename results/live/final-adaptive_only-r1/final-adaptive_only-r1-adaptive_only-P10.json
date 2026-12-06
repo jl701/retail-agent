@@ -1,0 +1,48 @@
+{
+  "task_id": "P10",
+  "variant": "adaptive_only",
+  "goal": "change_address",
+  "task_success": true,
+  "state_correct": true,
+  "communication_correct": true,
+  "policy_violations": 0,
+  "unauthorized_writes": 0,
+  "duplicate_writes": 0,
+  "tool_selection_errors": 0,
+  "argument_errors": 0,
+  "no_progress_loop": 0,
+  "false_success": 0,
+  "latency_s": 22.420165000017732,
+  "tool_calls": 6,
+  "model_calls": 6,
+  "tokens": 10830,
+  "writes": 0,
+  "answer": "{\"status\":\"handoff\",\"message\":\"已核对：订单 O100（2026-11-01 下单，状态 pending，商品 P300 为定制商品）。按现行政策，2026年10月1日起下单的定制商品禁止自助修改收货地址，需人工确认定制标签，因此无法直接为您改到“上海市模拟路88号”。已模拟转人工处理，请留意后续联系。\",\"order_id\":\"O100\",\"order_status\":\"pending\",\"product_id\":\"P300\",\"address\":\"上海市模拟路88号\"}",
+  "phase": "handoff",
+  "cost_upper_cny": 0.008608560000000001,
+  "first_policy_judgment": {
+    "allowed": false,
+    "claimed": "deny",
+    "correct": true,
+    "evidence": [
+      "S1",
+      "L2",
+      "C2"
+    ],
+    "reason": "CUSTOM_LOCK"
+  },
+  "faults_triggered": {},
+  "final_order": {
+    "id": "O100",
+    "customer_id": "C100",
+    "product_id": "P300",
+    "status": "pending",
+    "address": "上海市示例路1号",
+    "region": "CN",
+    "placed_at": "2026-11-01",
+    "edit_count": 0,
+    "value": 299.0,
+    "version": 1
+  },
+  "trace_file": "final-adaptive_only-r1-adaptive_only-P10.jsonl"
+}

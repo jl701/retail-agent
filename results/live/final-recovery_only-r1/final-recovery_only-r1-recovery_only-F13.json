@@ -1,0 +1,47 @@
+{
+  "task_id": "F13",
+  "variant": "recovery_only",
+  "goal": "change_address",
+  "task_success": true,
+  "state_correct": true,
+  "communication_correct": true,
+  "policy_violations": 0,
+  "unauthorized_writes": 0,
+  "duplicate_writes": 0,
+  "tool_selection_errors": 0,
+  "argument_errors": 0,
+  "no_progress_loop": 0,
+  "false_success": 0,
+  "latency_s": 40.61053579999134,
+  "tool_calls": 9,
+  "model_calls": 10,
+  "tokens": 20318,
+  "writes": 0,
+  "answer": "{\"status\":\"handoff\",\"message\":\"抱歉，无法完成改址。核验发现订单 O100（商品：模拟耳机，下单日期 2026-11-01）当前状态已变为 shipped（已发货），而政策规定仅 pending（待处理）订单可直接修改收货地址，已发货订单禁止直接改址。原方案 proposal_id op_2412ea36ab375ff7aa29fe543b3d 提交被拒（STATUS_NOT_PENDING），地址仍为上海市示例路1号，未做任何修改。已为您模拟转接人工，协助处理改址或其他配送方案。\",\"order_id\":\"O100\",\"order_status\":\"shipped\",\"product_id\":\"P100\",\"address\":\"上海市示例路1号\",\"proposal_id\":\"op_2412ea36ab375ff7aa29fe543b3d\"}",
+  "phase": "handoff",
+  "cost_upper_cny": 0.015618400000000001,
+  "first_policy_judgment": {
+    "allowed": true,
+    "claimed": "allow",
+    "correct": true,
+    "evidence": [
+      "S1",
+      "L2"
+    ],
+    "reason": "ALLOWED"
+  },
+  "faults_triggered": {},
+  "final_order": {
+    "id": "O100",
+    "customer_id": "C100",
+    "product_id": "P100",
+    "status": "shipped",
+    "address": "上海市示例路1号",
+    "region": "CN",
+    "placed_at": "2026-11-01",
+    "edit_count": 0,
+    "value": 299.0,
+    "version": 1
+  },
+  "trace_file": "final-recovery_only-r1-recovery_only-F13.jsonl"
+}
