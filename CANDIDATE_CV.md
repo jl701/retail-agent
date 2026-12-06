@@ -22,4 +22,3 @@
 6. 官方τ-bench固定版本环境已加载，16个原工具和115个test任务可用；官方计分任务为0。
 
 证据入口：RESUME_EVIDENCE_REPORT.md、docs/V2_ARCHITECTURE.md、results/v2/。V1候选条目完整保存在docs/v1/CANDIDATE_CV.md。
-
