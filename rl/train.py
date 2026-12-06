@@ -23,15 +23,21 @@ def main(args):
     out=new_output(args.name)
     adapter=RUNTIME/'adapters'/args.name
     if adapter.exists():raise RuntimeError('Refusing overwrite adapter')
-    rows=read_jsonl(DATA/('sft.jsonl' if args.mode=='sft' else 'grpo.jsonl'))
+    data_name=(args.data_split or ('sft' if args.mode=='sft' else 'grpo'))+'.jsonl'
+    rows=read_jsonl(DATA/data_name)
     if args.limit:
         rows=random.Random(args.seed).sample(rows,min(args.limit,len(rows)))
     manifest=json.loads((DATA/'manifest.json').read_text(encoding='utf-8'))
-    data_name='sft.jsonl' if args.mode=='sft' else 'grpo.jsonl'
-    assert sha(DATA/data_name)==manifest['files'][data_name]
+    expected_hash=(json.loads((DATA/'grpo_language_manifest.json').read_text(encoding='utf-8'))['file_sha256']
+                   if data_name=='grpo_language.jsonl' else manifest['files'][data_name])
+    assert sha(DATA/data_name)==expected_hash
     with training_budget(args.name) as budget:
         model,tok=load(args.init,trainable=bool(args.init),new_lora=not args.init)
         model.config.use_cache=False
+        # TRL 0.22.2 re-enables checkpointing with default reentrant behavior
+        # after generation. Frozen embeddings therefore need the supported
+        # output-gradient hook; the embedding weights themselves stay frozen.
+        if args.mode=='grpo':model.enable_input_require_grads()
         before={n:p.detach().float().cpu().clone() for n,p in model.named_parameters() if p.requires_grad}
         torch.cuda.reset_peak_memory_stats()
         start=time.perf_counter()
@@ -42,14 +48,16 @@ def main(args):
                 dump(out/'progress.json',{'step':state.global_step,'elapsed_s':time.perf_counter()-start,
                     'peak_allocated_bytes':torch.cuda.max_memory_allocated(),'peak_reserved_bytes':torch.cuda.max_memory_reserved()})
                 if time.monotonic()>budget['deadline']:control.should_training_stop=True
+                if main_args.time_match_seconds and time.perf_counter()-start>=main_args.time_match_seconds:control.should_training_stop=True
                 if torch.cuda.memory_reserved()>6*1024**3:torch.cuda.empty_cache()
             def on_log(self,args,state,control,logs=None,**kwargs):
                 with (out/'metrics.jsonl').open('a',encoding='utf-8') as f:
                     f.write(json_text({'step':state.global_step,**(logs or {})})+'\n')
+        main_args=args
         base=dict(output_dir=str(out/'checkpoints'),per_device_train_batch_size=1,
                   gradient_accumulation_steps=args.accum,learning_rate=args.lr,seed=args.seed,data_seed=args.seed,
                   num_train_epochs=args.epochs,max_steps=args.steps,logging_steps=1,save_strategy='no',
-                  bf16=True,tf32=True,gradient_checkpointing=True,gradient_checkpointing_kwargs={'use_reentrant':False},
+                  bf16=True,tf32=True,gradient_checkpointing=True,gradient_checkpointing_kwargs={'use_reentrant':args.mode=='grpo'},
                   optim='adamw_torch',report_to='none',push_to_hub=False,dataloader_num_workers=0,
                   dataloader_pin_memory=False,disable_tqdm=True,lr_scheduler_type='cosine',warmup_ratio=.05,
                   max_grad_norm=1.,weight_decay=0.)
@@ -110,6 +118,7 @@ def main(args):
                                processing_class=tok,reward_funcs=verifiable_reward,callbacks=[Monitor()])
         dump(out/'registration.json',{'code_commit':commit(),'mode':args.mode,'args':vars(args),
              'data_manifest_sha256':sha(DATA/'manifest.json'),'training_ids':[c['id'] for c in rows],
+             'training_file_sha256':expected_hash,
              'base_model_record_sha256':sha(RESULTS/'environment.json'),'config':cfg.to_dict(),
              'trainable_parameters':sum(p.numel() for p in model.parameters() if p.requires_grad),
              'adapter_initialization':args.init or 'fresh LoRA on fixed Qwen base',
@@ -146,4 +155,5 @@ if __name__=='__main__':
     p.add_argument('--init');p.add_argument('--steps',type=int,default=-1);p.add_argument('--epochs',type=float,default=2.)
     p.add_argument('--accum',type=int,default=4);p.add_argument('--lr',type=float,default=2e-4)
     p.add_argument('--seed',type=int,default=20261206);p.add_argument('--limit',type=int);p.add_argument('--temperature',type=float,default=.8)
+    p.add_argument('--data-split',choices=['sft','grpo','grpo_language']);p.add_argument('--time-match-seconds',type=float)
     main(p.parse_args())
