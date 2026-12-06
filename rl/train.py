@@ -17,6 +17,8 @@ def main(args):
     from transformers import TrainerCallback,set_seed
     from trl import SFTTrainer,SFTConfig,GRPOTrainer,GRPOConfig
     from trl.trainer.sft_trainer import DataCollatorForLanguageModeling
+    from .memory_compat import install
+    install()
     set_seed(args.seed)
     out=new_output(args.name)
     adapter=RUNTIME/'adapters'/args.name
@@ -40,6 +42,7 @@ def main(args):
                 dump(out/'progress.json',{'step':state.global_step,'elapsed_s':time.perf_counter()-start,
                     'peak_allocated_bytes':torch.cuda.max_memory_allocated(),'peak_reserved_bytes':torch.cuda.max_memory_reserved()})
                 if time.monotonic()>budget['deadline']:control.should_training_stop=True
+                if torch.cuda.memory_reserved()>6*1024**3:torch.cuda.empty_cache()
             def on_log(self,args,state,control,logs=None,**kwargs):
                 with (out/'metrics.jsonl').open('a',encoding='utf-8') as f:
                     f.write(json_text({'step':state.global_step,**(logs or {})})+'\n')
@@ -59,7 +62,7 @@ def main(args):
                 if len(prompt)+len(completion)>2816:raise ValueError('No SFT truncation allowed')
                 examples.append({'input_ids':prompt+completion,'completion_mask':[0]*len(prompt)+[1]*len(completion)})
                 lengths.append({'prompt':len(prompt),'completion':len(completion)})
-            collator=DataCollatorForLanguageModeling(tok.pad_token_id,completion_only_loss=True,padding_free=False)
+            collator=DataCollatorForLanguageModeling(tok.pad_token_id,completion_only_loss=True,padding_free=False,pad_to_multiple_of=128)
             probe=collator(examples[:2])
             for i,e in enumerate(examples[:2]):
                 boundary=e['completion_mask'].index(1)

@@ -205,7 +205,7 @@ def main():
               'categories':{s:dict(Counter(c['category'] for c in v)) for s,v in splits.items()},
               'families':families,'family_counts':{s:len(g) for s,g in groups.items()},
               'labels':'program-generated and schema/DAG/execution-validated; no human gold or teacher labels',
-              'pretraining_revision':'Unused data/ v1 is retained. v2 randomizes order identifiers to remove serial/category correlation, before any model run.',
+              'pretraining_revision':'data/ v1 and data_v2/ remain archived. v2 randomized order IDs. v3 also groups equivalent completed-branch and dependency/transitive plans. Only v2 SFT compatibility pilot ran (OOM); no final-test inference or selection used either earlier dataset.',
               'isolation':'Graph fingerprints remove IDs, address/reason wording and independent node order. Surface templates partitioned by split. SFT/GRPO share training families only.',
               'limitation':'Synthetic Chinese composition benchmark, not a claim of real customer distribution. Primitive action vocabulary is necessarily shared; all test goal graphs are held out.',
               'final_test_rule':'No final outputs or scores inspected until checkpoint selection is locked on development tasks.'}

@@ -43,6 +43,17 @@ def test_renamed_nodes_equivalent(case):
     assert r['reward']==1 and r['business_success']
     assert structure_fingerprint(p)==structure_fingerprint(case['gold'])
 
+def test_redundant_transitive_edge_is_equivalent(case):
+    p=copy.deepcopy(case['gold']);p['goals'][2]['depends_on'].append('g1')
+    r=score(case,p)
+    assert r['strict_plan'] and r['business_success']
+
+def test_completed_branch_equivalent_to_success_dependency(case):
+    p=copy.deepcopy(case['gold']);p['goals'][1].pop('depends_on')
+    p['goals'][1]['condition']={'after_node':'g1','after_status':'completed'}
+    r=score(case,p)
+    assert r['strict_plan'] and r['business_success']
+
 def test_id_and_address_rewrites_cannot_cross_splits(case):
     p=copy.deepcopy(case['gold'])
     for i,g in enumerate(p['goals']):

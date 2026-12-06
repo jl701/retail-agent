@@ -6,7 +6,7 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / 'rl/data_v2'
+DATA = ROOT / 'rl/data_v3'
 RESULTS = ROOT / 'results/rl'
 RUNTIME = ROOT / 'runtime/rl'
 

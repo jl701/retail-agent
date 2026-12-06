@@ -37,15 +37,24 @@ def norm(value):
 
 def graph(spec):
     ids = {g.id: identity(g) for g in spec.goals}
+    goals={g.id:g for g in spec.goals}
+    def dependencies(g,seen=None):
+        seen=set() if seen is None else seen
+        direct=set(g.depends_on)
+        if g.condition.after_node:direct.add(g.condition.after_node)
+        output=set(direct)
+        for dep in direct:
+            if dep in goals and dep not in seen and goals[dep].condition.after_status not in ('refused','skipped'):
+                output.update(dependencies(goals[dep],seen|{dep}))
+        return output
     result = {}
     for g in spec.goals:
-        deps = set(g.depends_on)
-        if g.condition.after_node:
-            deps.add(g.condition.after_node)
+        deps = dependencies(g)
+        explicit_branch=g.condition.after_status in ('refused','skipped')
         result[identity(g)] = (tuple(sorted(ids.get(d, ('UNKNOWN',d)) for d in deps)),
                               g.condition.status, g.condition.policy_allowed,
-                              ids.get(g.condition.after_node) if g.condition.after_node else None,
-                              g.condition.after_status)
+                              ids.get(g.condition.after_node) if explicit_branch else None,
+                              g.condition.after_status if explicit_branch else None)
     return result
 
 def missing_keys(spec):
@@ -94,18 +103,17 @@ def structure_fingerprint(spec):
     """
     spec = spec if isinstance(spec, PlanSpec) else PlanSpec.model_validate(spec)
     orders = sorted({g.order_id for g in spec.goals})
+    semantic_graph=graph(spec)
     variants = []
     for perm in itertools.permutations(range(len(orders))):
         om = dict(zip(orders, perm))
         ids = {g.id:(om[g.order_id],g.action) for g in spec.goals}
         rows = []
         for g in spec.goals:
-            deps = set(g.depends_on)
-            if g.condition.after_node:deps.add(g.condition.after_node)
+            deps,status,policy,branch,after_status=semantic_graph[identity(g)]
+            convert=lambda k:(om[k[0]],k[1]) if k and k[0] in om else k
             rows.append([ids[g.id], bool(g.address), bool(g.reason),
-                         sorted(ids.get(d,('UNKNOWN',d)) for d in deps),
-                         g.condition.status,g.condition.policy_allowed,
-                         ids.get(g.condition.after_node),g.condition.after_status])
+                         sorted(convert(d) for d in deps),status,policy,convert(branch),after_status])
         mk = []
         for m in spec.missing_fields:
             nid,sep,f = m.partition('.')
@@ -195,5 +203,6 @@ def evaluate(text, case, capture=False, path=None):
         ('intent_correct','parameters_correct','dag_condition_correct','missing_correct','routing_correct') if not metrics[k]),'business_state')
     return {**zero,**{k:v for k,v in metrics.items() if k!='confirmable'},
             'schema_valid':True,'dag_valid':True,'business_success':business,
+            'correct_policy_refusal':business if expected and 'refused' in expected['actions'].values() else None,
             'unauthorized_writes':outcome['unauthorized_writes'],'reward':score,'reward_components':parts,
             'failure':failure,'execution':outcome if capture else outcome['snapshot']}
