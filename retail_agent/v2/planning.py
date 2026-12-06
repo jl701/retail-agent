@@ -17,8 +17,11 @@ def parse_explicit_text(request):
     for clause in clauses:
         ids=list(dict.fromkeys(re.findall(r'(?<![A-Za-z0-9])O\d+(?![A-Za-z0-9])',clause)))
         if not ids: continue
-        if any(w in clause for w in ('不要','不取消','不修改','别取消','do not','instead','之后','然后')):
+        if any(w in clause for w in ('不要','不取消','不修改','别','不动','保留','之前','前面','前述','最新','那个','分别','先','再','否则','失败','拒绝','咨询','能否','能不能','不退款','do not','instead','之后','然后')):
             return request.model_copy(update={'email':email})
+        actions=sum(any(w in clause for w in words) for words in (
+            ('退货','return'),('取消','cancel'),('改址','修改地址','改到','改为','配送到'),('查询','核对','query')))
+        if actions!=1:return request.model_copy(update={'email':email})
         if any(w in clause for w in ('退货','return')): action='request_return'
         elif any(w in clause for w in ('取消','cancel')): action='cancel_order'
         elif any(w in clause for w in ('改址','修改地址','改到','改为','配送到')): action='change_address'
@@ -37,13 +40,13 @@ def parse_explicit_text(request):
     return request.model_copy(update={'email':email,'goals':goals})
 
 def missing(request):
-    result=[]
+    result=list(request.missing_fields)
     if not request.email: result.append('email')
     if not request.goals: result.append('goals')
     for g in request.goals:
         if g.action=='change_address' and (not g.address or len(g.address)<6): result.append(g.id+'.address')
         if g.action=='request_return' and (not g.reason or len(g.reason)<2): result.append(g.id+'.reason')
-    return result
+    return list(dict.fromkeys(result))
 
 def route(request):
     if request.escalation: return 'handoff'

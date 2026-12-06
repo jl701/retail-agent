@@ -2,6 +2,9 @@
 from __future__ import annotations
 import json
 import time
+import sqlite3
+from contextlib import contextmanager
+from .profiling import TimedConnection
 from datetime import date
 from typing import Literal
 from pydantic import Field
@@ -30,6 +33,14 @@ V2_TOOLS={**TOOL_SPEC,
  'get_return':(OrderArgs,'read','查询当前客户订单的退货申请，不执行退款。')}
 
 class BusinessStore(Store):
+    @contextmanager
+    def connect(self):
+        db=sqlite3.connect(self.path,timeout=10,factory=TimedConnection)
+        db.row_factory=sqlite3.Row;db.execute('PRAGMA foreign_keys=ON')
+        try:
+            with db:yield db
+        finally:db.close()
+
     def __init__(self,path):
         super().__init__(path)
         with self.connect() as db:

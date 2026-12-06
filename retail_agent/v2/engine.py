@@ -3,6 +3,7 @@ from __future__ import annotations
 import asyncio
 import json
 import threading
+import time
 from .business import BusinessHarness
 from .schema import Request,Goal,NodeReply
 from .planning import build_plan,route,WRITES
@@ -10,7 +11,7 @@ from .context import ContextBuilder
 from ..store import DomainError,dumps
 from ..harness import SimulatedCrash
 
-TERMINAL={'completed','refused','failed','skipped','cancelled'}
+TERMINAL={'completed','refused','failed','skipped','cancelled','unknown'}
 
 class Engine:
     def __init__(self,store,plan,cancel=None,parallel_reads=4):
@@ -39,16 +40,43 @@ class Engine:
             if all(self.node(d)['status'] in TERMINAL for d in n['depends_on']):result.append(n['id'])
         return result
     def summarize(self):
+        for n in self.plan['nodes']:
+            if n['kind']=='action' and n['status']=='completed' and self.goals[n['goal_id']].action in WRITES and (n.get('result') or {}).get('status')!='committed':
+                n.update(status='unknown',error='MISSING_COMMIT_RECEIPT')
         states=[n['status'] for n in self.plan['nodes'] if n['kind']=='action']
         if self.plan['route'] in ('clarification','handoff'):status=self.plan['route']
+        elif any(s=='unknown' for s in states):status='unknown'
         elif any(s=='awaiting_confirmation' for s in states):status='awaiting_confirmation'
         elif any(s in ('pending','running','authorized') for s in states):status='incomplete'
         elif any(n['status'] in ('failed','cancelled') for n in self.plan['nodes']):status='partial_failure'
+        elif states and all(s=='refused' for s in states):status='refused'
+        elif not states:status='incomplete'
         else:status='completed'
         self.plan['status']=status;self.store.save_plan(self.plan)
-        return {'plan_id':self.plan['id'],'revision':self.plan['revision'],'status':status,'route':self.plan['route'],
+        result={'plan_id':self.plan['id'],'revision':self.plan['revision'],'status':status,'route':self.plan['route'],
                 'missing_fields':self.plan['missing_fields'],'proposals':self.plan['proposals'],
                 'results':[{'node_id':n['id'],'status':n['status'],'result':n.get('result'),'error':n.get('error')} for n in self.plan['nodes'] if n['kind']=='action']}
+        result['customer_message']=self.customer_message(result)
+        return result
+    def customer_message(self,summary):
+        if summary['status']=='clarification':return '请补充：'+ '、'.join(summary['missing_fields'])+'。尚未执行业务写入。'
+        if summary['status']=='handoff':return '此请求需要人工处理，尚未执行业务写入。'
+        labels={'pending':'待处理','running':'处理中','authorized':'已确认，待执行','awaiting_confirmation':'待您确认，尚未执行','refused':'政策不允许，未执行','skipped':'条件不满足或前置任务未完成，未执行','failed':'执行失败','cancelled':'已停止处理','unknown':'结果未知，需回查，不可认定成功'}
+        lines=[]
+        for item in summary['results']:
+            goal=self.goals[item['node_id']];value=item.get('result') or {};status=item['status']
+            if status=='completed':
+                if goal.action=='change_address':text='地址已修改为'+value['address']
+                elif goal.action=='cancel_order':text='订单已取消；未执行退款'
+                elif goal.action=='request_return':text='退货申请已创建（'+value['return_id']+'）；未执行退款'
+                else:
+                    order=value.get('order',{});text='查询结果：状态='+order.get('status','未知')+'，地址='+order.get('address','未知')
+                    if goal.action=='return_consultation':text+='；仅咨询，未提交退货或退款'
+            else:text=labels.get(status,'状态未知')
+            if value.get('reason'):text+='（'+str(value['reason'])+'）'
+            if item.get('error'):text+='（'+item['error']+'）'
+            lines.append(goal.order_id+'：'+text+'。')
+        return '\n'.join(lines) or '没有可核实的业务结果。'
     def confirm(self,ids):
         if len(ids)!=len(set(ids)):raise DomainError('DUPLICATE_CONFIRMATION')
         available={p['proposal_id']:p for p in self.plan['proposals']}
@@ -70,11 +98,12 @@ class Engine:
         self.event('plan_invalidated',{'revision':self.plan['revision']});self.store.save_plan(self.plan)
 
     async def execute_node(self,node_id):
+        started=time.perf_counter()
         n=self.node(node_id);g=self.goals[n['goal_id']]
         if node_id not in self.ready():return {'error':'NODE_NOT_READY','node_id':node_id}
         if self.cancel.is_set():n['status']='cancelled';return self.summarize()
         # Failed dependencies block only dependent work. Explicit outcome branches remain usable.
-        failed=[self.node(d) for d in n['depends_on'] if self.node(d)['status'] in ('failed','cancelled','refused','skipped')]
+        failed=[self.node(d) for d in n['depends_on'] if self.node(d)['status'] in ('failed','cancelled','refused','skipped','unknown')]
         branch=g.condition.after_node
         branch_ok=branch and self.node(branch)['status']==g.condition.after_status
         if failed and not branch_ok:
@@ -106,6 +135,7 @@ class Engine:
                         recovered=h.recover();self.event('node_recovery',{'node_id':node_id,'result':recovered})
                     verified=h.execute('get_operation',{'operation_id':oid})
                     if verified['ok'] and verified['data']['status']=='committed':n.update(status='completed',result=verified['data'])
+                    elif not verified['ok']:raise DomainError('UNVERIFIED_COMMIT')
                     else:raise DomainError(response.get('error',{}).get('code','UNVERIFIED_COMMIT'))
                 else:
                     category=h.get_product(order['product_id'])['category'];allowed,why=h.action_policy(g.action,order,category)
@@ -124,8 +154,8 @@ class Engine:
                         else:
                             p={**h.state()['proposal'],'node_id':g.id};self.plan['proposals'].append(p)
                             n.update(status='awaiting_confirmation',result=p)
-        except DomainError as exc:n.update(status='failed',error=exc.code)
-        self.event('node_finished',{'node_id':node_id,'status':n['status'],'error':n.get('error')});self.store.save_plan(self.plan)
+        except DomainError as exc:n.update(status='unknown' if exc.code in ('RESULT_UNKNOWN','UNVERIFIED_COMMIT','OPERATION_UNAVAILABLE','FINAL_STATE_MISMATCH') else 'failed',error=exc.code)
+        self.event('node_finished',{'node_id':node_id,'status':n['status'],'error':n.get('error'),'latency_s':time.perf_counter()-started});self.store.save_plan(self.plan)
         return n
 
     async def workflow(self):

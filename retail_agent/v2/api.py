@@ -15,6 +15,7 @@ from .engine import Engine
 from .agent import prepare_request,run_engine
 from .scheduler import Scheduler
 from .transport import AsyncDeepSeek
+from .profiling import sql_profile,aggregate
 from ..provider import Ledger,ROOT
 from ..store import DomainError
 
@@ -36,7 +37,7 @@ def create_app(db_path=None,variant='hybrid',transport=None,workers=4,timeout=12
         with store.connect() as db:row=db.execute('SELECT * FROM sessions WHERE id=?',(sid,)).fetchone()
         if not row or not token or not secrets.compare_digest(row['token'],token):raise HTTPException(403,'SESSION_FORBIDDEN')
         return dict(row)
-    async def runner(job):
+    async def execute_job(job):
         with store.connect() as db:s=dict(db.execute('SELECT * FROM sessions WHERE id=?',(job.session_id,)).fetchone())
         turn=Turn.model_validate(job.payload)
         if turn.request:
@@ -66,6 +67,14 @@ def create_app(db_path=None,variant='hybrid',transport=None,workers=4,timeout=12
         result['cancellation_requested']=job.cancel.is_set()
         # Completed actions remain explicitly visible even when cancellation arrives after a commit.
         return result
+    async def runner(job):
+        samples=[];token=sql_profile.set(samples)
+        try:
+            result=await execute_job(job)
+            result['database_profile']=aggregate(samples)
+            result['database_profile']['statement_count']=len(samples)
+            return result
+        finally:sql_profile.reset(token)
     scheduler=Scheduler(runner,workers,capacity,timeout=timeout)
     @asynccontextmanager
     async def lifespan(app):
@@ -76,7 +85,7 @@ def create_app(db_path=None,variant='hybrid',transport=None,workers=4,timeout=12
     app=FastAPI(title='RetailAgent V2',lifespan=lifespan)
     app.state.scheduler=scheduler;app.state.store=store;app.state.provider=provider
     @app.get('/health')
-    def health():return {'status':'ok','version':'v2','mode':variant,'simulation':True}
+    def health():return {'status':'ok','version':'v2.1','mode':variant,'simulation':True}
     @app.get('/',response_class=HTMLResponse)
     def demo():return Path(__file__).with_name('demo.html').read_text(encoding='utf-8')
     @app.post('/sessions')

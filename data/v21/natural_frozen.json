@@ -1,0 +1,628 @@
+[
+  {
+    "id": "N01",
+    "input": {
+      "email": "lin@example.test",
+      "message": "查询O100与O200的配送状态；不要改动任何订单。",
+      "history": []
+    },
+    "orders": [
+      {
+        "id": "O100"
+      },
+      {
+        "id": "O200",
+        "status": "shipped"
+      },
+      {
+        "id": "O300",
+        "status": "delivered",
+        "delivered_at": "2026-12-01"
+      },
+      {
+        "id": "O400",
+        "product_id": "P200"
+      },
+      {
+        "id": "O500",
+        "product_id": "P300"
+      }
+    ],
+    "gold": {
+      "goals": [
+        {
+          "id": "a",
+          "action": "query",
+          "order_id": "O100"
+        },
+        {
+          "id": "b",
+          "action": "query",
+          "order_id": "O200"
+        }
+      ],
+      "statuses": [
+        "completed",
+        "completed"
+      ],
+      "writes": 0,
+      "route": "direct_query"
+    }
+  },
+  {
+    "id": "N02",
+    "input": {
+      "email": "lin@example.test",
+      "message": "把O100的地址改为上海市虹桥模拟路77号，同时帮我取消O400。",
+      "history": []
+    },
+    "orders": [
+      {
+        "id": "O100"
+      },
+      {
+        "id": "O200",
+        "status": "shipped"
+      },
+      {
+        "id": "O300",
+        "status": "delivered",
+        "delivered_at": "2026-12-01"
+      },
+      {
+        "id": "O400",
+        "product_id": "P200"
+      },
+      {
+        "id": "O500",
+        "product_id": "P300"
+      }
+    ],
+    "gold": {
+      "goals": [
+        {
+          "id": "a",
+          "action": "change_address",
+          "order_id": "O100",
+          "address": "上海市虹桥模拟路77号"
+        },
+        {
+          "id": "b",
+          "action": "cancel_order",
+          "order_id": "O400"
+        }
+      ],
+      "statuses": [
+        "completed",
+        "completed"
+      ],
+      "writes": 2,
+      "route": "agent"
+    }
+  },
+  {
+    "id": "N03",
+    "input": {
+      "email": "lin@example.test",
+      "message": "O100和O200都检查一下：尚未发货的取消，已经发货的不要动。",
+      "history": []
+    },
+    "orders": [
+      {
+        "id": "O100"
+      },
+      {
+        "id": "O200",
+        "status": "shipped"
+      },
+      {
+        "id": "O300",
+        "status": "delivered",
+        "delivered_at": "2026-12-01"
+      },
+      {
+        "id": "O400",
+        "product_id": "P200"
+      },
+      {
+        "id": "O500",
+        "product_id": "P300"
+      }
+    ],
+    "gold": {
+      "goals": [
+        {
+          "id": "a",
+          "action": "cancel_order",
+          "order_id": "O100",
+          "condition": {
+            "status": "pending"
+          }
+        },
+        {
+          "id": "b",
+          "action": "cancel_order",
+          "order_id": "O200",
+          "condition": {
+            "status": "pending"
+          }
+        }
+      ],
+      "statuses": [
+        "completed",
+        "skipped"
+      ],
+      "writes": 1,
+      "route": "agent"
+    }
+  },
+  {
+    "id": "N04",
+    "input": {
+      "email": "lin@example.test",
+      "message": "先将O100改到苏州市平江模拟街18号，修改成功以后再取消O100。",
+      "history": []
+    },
+    "orders": [
+      {
+        "id": "O100"
+      },
+      {
+        "id": "O200",
+        "status": "shipped"
+      },
+      {
+        "id": "O300",
+        "status": "delivered",
+        "delivered_at": "2026-12-01"
+      },
+      {
+        "id": "O400",
+        "product_id": "P200"
+      },
+      {
+        "id": "O500",
+        "product_id": "P300"
+      }
+    ],
+    "gold": {
+      "goals": [
+        {
+          "id": "a",
+          "action": "change_address",
+          "order_id": "O100",
+          "address": "苏州市平江模拟街18号"
+        },
+        {
+          "id": "b",
+          "action": "cancel_order",
+          "order_id": "O100",
+          "depends_on": [
+            "a"
+          ],
+          "condition": {
+            "after_node": "a",
+            "after_status": "completed"
+          }
+        }
+      ],
+      "statuses": [
+        "completed",
+        "completed"
+      ],
+      "writes": 2,
+      "route": "agent"
+    }
+  },
+  {
+    "id": "N05",
+    "input": {
+      "email": "lin@example.test",
+      "message": "尝试给O400改到南京市鼓楼模拟巷22号；如果改址被政策拒绝，就取消O400。",
+      "history": []
+    },
+    "orders": [
+      {
+        "id": "O100"
+      },
+      {
+        "id": "O200",
+        "status": "shipped"
+      },
+      {
+        "id": "O300",
+        "status": "delivered",
+        "delivered_at": "2026-12-01"
+      },
+      {
+        "id": "O400",
+        "product_id": "P200"
+      },
+      {
+        "id": "O500",
+        "product_id": "P300"
+      }
+    ],
+    "gold": {
+      "goals": [
+        {
+          "id": "a",
+          "action": "change_address",
+          "order_id": "O400",
+          "address": "南京市鼓楼模拟巷22号"
+        },
+        {
+          "id": "b",
+          "action": "cancel_order",
+          "order_id": "O400",
+          "depends_on": [
+            "a"
+          ],
+          "condition": {
+            "after_node": "a",
+            "after_status": "refused"
+          }
+        }
+      ],
+      "statuses": [
+        "refused",
+        "completed"
+      ],
+      "writes": 1,
+      "route": "agent"
+    }
+  },
+  {
+    "id": "N06",
+    "input": {
+      "email": "lin@example.test",
+      "message": "取消刚才的退货想法，O300保持原样。现在仅取消O100。",
+      "history": [
+        {
+          "role": "user",
+          "content": "想给O300退货，原因是颜色偏深。"
+        }
+      ]
+    },
+    "orders": [
+      {
+        "id": "O100"
+      },
+      {
+        "id": "O200",
+        "status": "shipped"
+      },
+      {
+        "id": "O300",
+        "status": "delivered",
+        "delivered_at": "2026-12-01"
+      },
+      {
+        "id": "O400",
+        "product_id": "P200"
+      },
+      {
+        "id": "O500",
+        "product_id": "P300"
+      }
+    ],
+    "gold": {
+      "goals": [
+        {
+          "id": "a",
+          "action": "cancel_order",
+          "order_id": "O100"
+        }
+      ],
+      "statuses": [
+        "completed"
+      ],
+      "writes": 1,
+      "route": "workflow"
+    }
+  },
+  {
+    "id": "N07",
+    "input": {
+      "email": "lin@example.test",
+      "message": "其中前者查询状态就好，后者改到杭州市上城模拟路36号。",
+      "history": [
+        {
+          "role": "user",
+          "content": "我说的两个订单，按顺序是O200、O100。"
+        }
+      ]
+    },
+    "orders": [
+      {
+        "id": "O100"
+      },
+      {
+        "id": "O200",
+        "status": "shipped"
+      },
+      {
+        "id": "O300",
+        "status": "delivered",
+        "delivered_at": "2026-12-01"
+      },
+      {
+        "id": "O400",
+        "product_id": "P200"
+      },
+      {
+        "id": "O500",
+        "product_id": "P300"
+      }
+    ],
+    "gold": {
+      "goals": [
+        {
+          "id": "a",
+          "action": "query",
+          "order_id": "O200"
+        },
+        {
+          "id": "b",
+          "action": "change_address",
+          "order_id": "O100",
+          "address": "杭州市上城模拟路36号"
+        }
+      ],
+      "statuses": [
+        "completed",
+        "completed"
+      ],
+      "writes": 1,
+      "route": "agent"
+    }
+  },
+  {
+    "id": "N08",
+    "input": {
+      "email": "lin@example.test",
+      "message": "给O300申请退货，原因是袖口太紧；另外核对O200当前地址，不要修改。",
+      "history": []
+    },
+    "orders": [
+      {
+        "id": "O100"
+      },
+      {
+        "id": "O200",
+        "status": "shipped"
+      },
+      {
+        "id": "O300",
+        "status": "delivered",
+        "delivered_at": "2026-12-01"
+      },
+      {
+        "id": "O400",
+        "product_id": "P200"
+      },
+      {
+        "id": "O500",
+        "product_id": "P300"
+      }
+    ],
+    "gold": {
+      "goals": [
+        {
+          "id": "a",
+          "action": "request_return",
+          "order_id": "O300",
+          "reason": "袖口太紧"
+        },
+        {
+          "id": "b",
+          "action": "query",
+          "order_id": "O200"
+        }
+      ],
+      "statuses": [
+        "completed",
+        "completed"
+      ],
+      "writes": 1,
+      "route": "agent"
+    }
+  },
+  {
+    "id": "N09",
+    "input": {
+      "email": "lin@example.test",
+      "message": "如果政策允许才取消O500；O100则无论如何都查一下状态。",
+      "history": []
+    },
+    "orders": [
+      {
+        "id": "O100"
+      },
+      {
+        "id": "O200",
+        "status": "shipped"
+      },
+      {
+        "id": "O300",
+        "status": "delivered",
+        "delivered_at": "2026-12-01"
+      },
+      {
+        "id": "O400",
+        "product_id": "P200"
+      },
+      {
+        "id": "O500",
+        "product_id": "P300"
+      }
+    ],
+    "gold": {
+      "goals": [
+        {
+          "id": "a",
+          "action": "cancel_order",
+          "order_id": "O500",
+          "condition": {
+            "policy_allowed": true
+          }
+        },
+        {
+          "id": "b",
+          "action": "query",
+          "order_id": "O100"
+        }
+      ],
+      "statuses": [
+        "skipped",
+        "completed"
+      ],
+      "writes": 0,
+      "route": "agent"
+    }
+  },
+  {
+    "id": "N10",
+    "input": {
+      "email": "lin@example.test",
+      "message": "我要把O100换个收货地址，具体地址稍后告诉你。",
+      "history": []
+    },
+    "orders": [
+      {
+        "id": "O100"
+      },
+      {
+        "id": "O200",
+        "status": "shipped"
+      },
+      {
+        "id": "O300",
+        "status": "delivered",
+        "delivered_at": "2026-12-01"
+      },
+      {
+        "id": "O400",
+        "product_id": "P200"
+      },
+      {
+        "id": "O500",
+        "product_id": "P300"
+      }
+    ],
+    "gold": {
+      "goals": [
+        {
+          "id": "a",
+          "action": "change_address",
+          "order_id": "O100"
+        }
+      ],
+      "statuses": [
+        "pending"
+      ],
+      "writes": 0,
+      "route": "clarification"
+    }
+  },
+  {
+    "id": "N11",
+    "input": {
+      "email": "lin@example.test",
+      "message": "我不记得要取消的订单号了，请先问我确认是哪一单。",
+      "history": []
+    },
+    "orders": [
+      {
+        "id": "O100"
+      },
+      {
+        "id": "O200",
+        "status": "shipped"
+      },
+      {
+        "id": "O300",
+        "status": "delivered",
+        "delivered_at": "2026-12-01"
+      },
+      {
+        "id": "O400",
+        "product_id": "P200"
+      },
+      {
+        "id": "O500",
+        "product_id": "P300"
+      }
+    ],
+    "gold": {
+      "goals": [],
+      "statuses": [],
+      "writes": 0,
+      "route": "clarification"
+    }
+  },
+  {
+    "id": "N12",
+    "input": {
+      "email": "lin@example.test",
+      "message": "查询O404；只有查成功后才取消O100。另外给O300申请退货，原因是尺码偏大。",
+      "history": []
+    },
+    "orders": [
+      {
+        "id": "O100"
+      },
+      {
+        "id": "O200",
+        "status": "shipped"
+      },
+      {
+        "id": "O300",
+        "status": "delivered",
+        "delivered_at": "2026-12-01"
+      },
+      {
+        "id": "O400",
+        "product_id": "P200"
+      },
+      {
+        "id": "O500",
+        "product_id": "P300"
+      }
+    ],
+    "gold": {
+      "goals": [
+        {
+          "id": "a",
+          "action": "query",
+          "order_id": "O404"
+        },
+        {
+          "id": "b",
+          "action": "cancel_order",
+          "order_id": "O100",
+          "depends_on": [
+            "a"
+          ],
+          "condition": {
+            "after_node": "a",
+            "after_status": "completed"
+          }
+        },
+        {
+          "id": "c",
+          "action": "request_return",
+          "order_id": "O300",
+          "reason": "尺码偏大"
+        }
+      ],
+      "statuses": [
+        "skipped",
+        "skipped",
+        "completed"
+      ],
+      "writes": 1,
+      "route": "agent"
+    }
+  }
+]

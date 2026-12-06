@@ -12,6 +12,10 @@ class Condition(Strict):
     policy_allowed: bool=False
     after_node: str|None=None
     after_status: Literal['completed','refused','skipped']|None=None
+    @model_validator(mode='after')
+    def paired_branch(self):
+        if bool(self.after_node)!=bool(self.after_status): raise ValueError('Both branch fields are required')
+        return self
 
 class Goal(Strict):
     id: str=Field(pattern=r'^[A-Za-z][A-Za-z0-9_-]{0,30}$')
@@ -29,6 +33,7 @@ class Request(Strict):
     history: list[dict[str,str]]=Field(default_factory=list,max_length=100)
     confirmed_ids: list[str]=Field(default_factory=list,max_length=12)
     escalation: bool=False
+    missing_fields: list[str]=Field(default_factory=list,max_length=10)
     @model_validator(mode='after')
     def unique(self):
         if len({g.id for g in self.goals})!=len(self.goals): raise ValueError('Duplicate goal ids')

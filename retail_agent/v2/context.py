@@ -1,5 +1,7 @@
 """Four-layer context with mandatory state, extractive history and owned archives."""
 import json
+import copy
+import time
 from ..store import dumps,digest,DomainError
 
 def upper_tokens(value):
@@ -19,6 +21,22 @@ def select_planner_history(history,strategy='budget',budget=6000):
             if upper_tokens([item,*selected])<=budget:selected.insert(0,item)
     return selected
 
+def latest_tool_batch(messages,archive,limit=3000):
+    """Keep every ID/result in the latest batch; archive payloads, never protocol envelopes."""
+    start=next((i for i in range(len(messages)-1,-1,-1) if messages[i].get('tool_calls')),None)
+    if start is None:return []
+    batch=copy.deepcopy(messages[start:])
+    expected=[c['id'] for c in batch[0]['tool_calls']]
+    actual=[m.get('tool_call_id') for m in batch if m['role']=='tool']
+    if len(set(expected))!=len(expected) or sorted(expected)!=sorted(actual):
+        raise DomainError('INCOMPLETE_TOOL_BATCH')
+    if upper_tokens(batch)>limit:
+        for message in batch:
+            if message['role']=='tool' and upper_tokens(message.get('content',''))>400:
+                aid=archive(message['content'])
+                message['content']=dumps({'archive_id':aid,'note':'完整工具结果已归档；当前计划保存业务状态，可用 load_archive 补读。'})
+    return batch
+
 class ContextBuilder:
     def __init__(self,store,budget=12000): self.store=store;self.budget=budget
     def archive(self,owner,value):
@@ -30,6 +48,7 @@ class ContextBuilder:
         if not row: raise DomainError('ARCHIVE_FORBIDDEN')
         return json.loads(row['content'])
     def build(self,plan,strategy='budget'):
+        started=time.perf_counter()
         request=plan['request'];nodes=plan['nodes'];owner=plan['id']
         mandatory={'task_state':{'plan_id':owner,'revision':plan['revision'],'email':request.get('email'),
                     'goals':request['goals'],'route':plan['route'],'nodes':[
@@ -67,6 +86,7 @@ class ContextBuilder:
             if upper_tokens(context)>self.budget: raise DomainError('CONTEXT_BUDGET_EXCEEDED')
         else: raise ValueError('Unknown context strategy')
         self.store.event(owner,'context_build',{'strategy':strategy,'utf8_token_upper_bound':upper_tokens(context),
+            'latency_s':time.perf_counter()-started,
             'mandatory_retained':all(context[k]==v for k,v in mandatory.items()),
             'history_turns':len(history),'loaded_turns':len(context.get('conversation',[])),
             'digest_turns':len(context.get('history_digest',[])),'archive_refs':context.get('archive_refs',[])})
