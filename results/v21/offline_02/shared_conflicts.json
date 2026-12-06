@@ -1,0 +1,219 @@
+{
+  "kind": "real threads/shared SQLite, deterministic business tools, no model",
+  "scenarios": 4,
+  "repeats": 2,
+  "runs": [
+    {
+      "trial": 0,
+      "scenario": "address_vs_cancel",
+      "shared_database": "runtime\\v21\\offline_02\\conflict_0.db",
+      "one_write_only": true,
+      "loser_version_conflict": true,
+      "answers": [
+        {
+          "ok": false,
+          "error": {
+            "code": "ORDER_VERSION_CONFLICT"
+          }
+        },
+        {
+          "ok": true,
+          "data": {
+            "status": "committed",
+            "action": "cancel_order",
+            "operation_id": "op_a6e74e82e73868cb5a2a4580545c",
+            "order_id": "O100",
+            "address": "上海市示例路1号",
+            "version": 2,
+            "order_status": "cancelled"
+          }
+        }
+      ]
+    },
+    {
+      "trial": 1,
+      "scenario": "cancel_vs_cancel",
+      "shared_database": "runtime\\v21\\offline_02\\conflict_1.db",
+      "one_write_only": true,
+      "loser_version_conflict": true,
+      "answers": [
+        {
+          "ok": true,
+          "data": {
+            "status": "committed",
+            "action": "cancel_order",
+            "operation_id": "op_89084558c75763bf6aa00caaf337",
+            "order_id": "O100",
+            "address": "上海市示例路1号",
+            "version": 2,
+            "order_status": "cancelled"
+          }
+        },
+        {
+          "ok": false,
+          "error": {
+            "code": "ORDER_VERSION_CONFLICT"
+          }
+        }
+      ]
+    },
+    {
+      "trial": 2,
+      "scenario": "return_vs_return",
+      "shared_database": "runtime\\v21\\offline_02\\conflict_2.db",
+      "one_write_only": true,
+      "loser_version_conflict": true,
+      "answers": [
+        {
+          "ok": false,
+          "error": {
+            "code": "ORDER_VERSION_CONFLICT"
+          }
+        },
+        {
+          "ok": true,
+          "data": {
+            "status": "committed",
+            "action": "request_return",
+            "operation_id": "op_38ad85c2c7285fb5e57fd806668a",
+            "order_id": "O300",
+            "address": "上海市示例路1号",
+            "version": 2,
+            "return_id": "ret_8fb73dcc9292a7f58f8f"
+          }
+        }
+      ]
+    },
+    {
+      "trial": 3,
+      "scenario": "address_vs_address",
+      "shared_database": "runtime\\v21\\offline_02\\conflict_3.db",
+      "one_write_only": true,
+      "loser_version_conflict": true,
+      "answers": [
+        {
+          "ok": false,
+          "error": {
+            "code": "ORDER_VERSION_CONFLICT"
+          }
+        },
+        {
+          "ok": true,
+          "data": {
+            "status": "committed",
+            "operation_id": "op_de5a2444f582d9e4feb247c33554",
+            "order_id": "O100",
+            "address": "上海市并发真实共享库11号",
+            "version": 2
+          }
+        }
+      ]
+    },
+    {
+      "trial": 4,
+      "scenario": "address_vs_cancel",
+      "shared_database": "runtime\\v21\\offline_02\\conflict_4.db",
+      "one_write_only": true,
+      "loser_version_conflict": true,
+      "answers": [
+        {
+          "ok": false,
+          "error": {
+            "code": "ORDER_VERSION_CONFLICT"
+          }
+        },
+        {
+          "ok": true,
+          "data": {
+            "status": "committed",
+            "action": "cancel_order",
+            "operation_id": "op_bb36114eb33f80b9dc7fc00905a5",
+            "order_id": "O100",
+            "address": "上海市示例路1号",
+            "version": 2,
+            "order_status": "cancelled"
+          }
+        }
+      ]
+    },
+    {
+      "trial": 5,
+      "scenario": "cancel_vs_cancel",
+      "shared_database": "runtime\\v21\\offline_02\\conflict_5.db",
+      "one_write_only": true,
+      "loser_version_conflict": true,
+      "answers": [
+        {
+          "ok": true,
+          "data": {
+            "status": "committed",
+            "action": "cancel_order",
+            "operation_id": "op_3abdaa06184e3f659886a06f19c9",
+            "order_id": "O100",
+            "address": "上海市示例路1号",
+            "version": 2,
+            "order_status": "cancelled"
+          }
+        },
+        {
+          "ok": false,
+          "error": {
+            "code": "ORDER_VERSION_CONFLICT"
+          }
+        }
+      ]
+    },
+    {
+      "trial": 6,
+      "scenario": "return_vs_return",
+      "shared_database": "runtime\\v21\\offline_02\\conflict_6.db",
+      "one_write_only": true,
+      "loser_version_conflict": true,
+      "answers": [
+        {
+          "ok": true,
+          "data": {
+            "status": "committed",
+            "action": "request_return",
+            "operation_id": "op_e5fccdfe2ea45aeb3251dd6b2cdf",
+            "order_id": "O300",
+            "address": "上海市示例路1号",
+            "version": 2,
+            "return_id": "ret_c3fb7c948df9e7c4dd80"
+          }
+        },
+        {
+          "ok": false,
+          "error": {
+            "code": "ORDER_VERSION_CONFLICT"
+          }
+        }
+      ]
+    },
+    {
+      "trial": 7,
+      "scenario": "address_vs_address",
+      "shared_database": "runtime\\v21\\offline_02\\conflict_7.db",
+      "one_write_only": true,
+      "loser_version_conflict": true,
+      "answers": [
+        {
+          "ok": false,
+          "error": {
+            "code": "ORDER_VERSION_CONFLICT"
+          }
+        },
+        {
+          "ok": true,
+          "data": {
+            "status": "committed",
+            "operation_id": "op_b669b66b7e52de92401155d8463d",
+            "order_id": "O100",
+            "address": "上海市并发真实共享库11号",
+            "version": 2
+          }
+        }
+      ]
+    }
+  ]
+}

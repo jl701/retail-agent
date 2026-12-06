@@ -10,14 +10,16 @@ from v21_evaluate import dump
 def pct(xs,q):return sorted(xs)[max(0,math.ceil(len(xs)*q)-1)] if xs else None
 
 async def level(client,app,c,n,out):
-    slots=asyncio.Semaphore(c);rows=[];started=time.perf_counter();lags=[];stop=asyncio.Event()
+    slots=asyncio.Semaphore(c);rows=[];started=time.perf_counter();lags=[];stop=asyncio.Event();active=0;peak=0
     async def monitor():
         previous=time.perf_counter()
         while not stop.is_set():
             await asyncio.sleep(.05);now=time.perf_counter();lags.append(max(0,now-previous-.05));previous=now
     monitor_task=asyncio.create_task(monitor())
     async def one(i):
+        nonlocal active,peak
         async with slots:
+            active+=1;peak=max(peak,active)
             begin=time.perf_counter();latencies=[];http_errors=0;submits=[];jobs=[];trace=[];status={};error=None
             async def request(method,path,**kw):
                 nonlocal http_errors
@@ -60,11 +62,12 @@ async def level(client,app,c,n,out):
                  'queue_s':sum(j.get('queue_s') or 0 for j in jobs),'job_execution_s':sum(j.get('execution_s') or 0 for j in jobs),
                  'plan_id':status.get('plan_id'),'profile':profile,'model_errors':sum(e['kind']=='model_error' for e in trace)}
             rows.append(row);dump(out/'traces'/f'c{c}_{i}.json',{'row':row,'jobs':jobs,'events':trace})
+            active-=1
             print('HTTP',c,i,'PASS' if success else 'FAIL',f'{end-begin:.1f}s',flush=True)
     await asyncio.gather(*(one(i) for i in range(n)));stop.set();await monitor_task
     wall=max(r['finished_offset_s'] for r in rows);lat=[r['task_latency_s'] for r in rows];http=[v for r in rows for v in r['http_latencies_s']];submits=[v for r in rows for v in r['submit_http_s']]
     ids={r['plan_id'] for r in rows};ledger=[r for r in Ledger().summary()['rows'] if r['run_id'] in ids];usage=[json.loads(r['usage_json']) for r in ledger if r['usage_json']]
-    result={'concurrency':c,'tasks':n,'successes':sum(r['success'] for r in rows),'task_p50_s':pct(lat,.5),'task_p95_s':pct(lat,.95),
+    result={'concurrency':c,'observed_peak_clients':peak,'tasks':n,'successes':sum(r['success'] for r in rows),'task_p50_s':pct(lat,.5),'task_p95_s':pct(lat,.95),
             'http_p50_s':pct(http,.5),'http_p95_s':pct(http,.95),'submit_p95_s':pct(submits,.95),'throughput_tasks_s':n/wall,'wall_s':wall,
             'mean_queue_s':statistics.mean(r['queue_s'] for r in rows),'http_requests':len(http),'http_errors':sum(r['http_errors'] for r in rows),
             'model_errors':sum(r['model_errors'] for r in rows),'model_calls':len(ledger),'input_tokens':sum(u['prompt_tokens'] for u in usage),
@@ -93,5 +96,5 @@ async def main(args):
     dump(out/'summary.json',{'runs':runs})
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--name',required=True);p.add_argument('--requests',type=int,default=3);p.add_argument('--port',type=int,default=8767);args=p.parse_args()
-    if args.requests not in (3,30):raise SystemExit('Use 3-task pilot or registered 30-task levels')
+    if args.requests not in (3,9,30):raise SystemExit('Use 3-task connectivity / 9-task concurrency pilot / 30-task levels')
     asyncio.run(main(args))

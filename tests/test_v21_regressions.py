@@ -3,6 +3,7 @@ import pytest
 from retail_agent.store import DomainError
 from retail_agent.v2.context import latest_tool_batch
 from retail_agent.v2.agent import ProgressGuard,valid_final,verified_answer,prepare_request
+from retail_agent.v2.agent import run_engine
 from retail_agent.v2.schema import Request,Goal
 from retail_agent.v2.engine import Engine
 from retail_agent.v2.planning import build_plan,parse_explicit_text
@@ -65,3 +66,17 @@ def test_bad_planner_dependencies_have_bounded_repair():
             return {'choices':[{'message':{'content':json.dumps({'goals':[{'id':'a','action':'query','order_id':'O100','depends_on':['absent']}], 'missing_fields':[]})}}]},{}
     provider=Provider();result=asyncio.run(prepare_request(Request(email='lin@example.test',message='处理这个订单'),provider))
     assert not result.goals and provider.calls==2
+
+def test_model_repeated_inspection_stops_without_claiming_completion(tmp_path):
+    class Provider:
+        calls=0
+        async def complete(self,*args,**kwargs):
+            self.calls+=1
+            return {'choices':[{'message':{'content':'','tool_calls':[{'id':'call'+str(self.calls),'type':'function','function':{'name':'inspect_plan','arguments':'{}'}}]}}]},{'model':'mock_failure_regression'}
+    async def run():
+        e=engine(tmp_path,[Goal(id='c',action='cancel_order',order_id='O100')]);provider=Provider()
+        result=await run_engine(e,'pure_agent',provider)
+        assert result['status']=='incomplete' and result['error']=='NO_PROGRESS'
+        assert provider.calls==3 and not e.plan['confirmed_ids']
+        assert '待处理' in json.loads(result['answer'])['message']
+    asyncio.run(run())
