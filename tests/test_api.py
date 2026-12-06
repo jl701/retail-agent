@@ -1,10 +1,6 @@
 from fastapi.testclient import TestClient
 from retail_agent.api import create_app
-import os
 import pytest
-
-# This environment denies even asyncio's local socket pair. Enable only with network permission.
-pytestmark=pytest.mark.skipif(os.getenv('RETAIL_NETWORK_TESTS')!='1',reason='HTTP/ASGI integration requires permitted local sockets')
 
 def test_full_offline_api_and_isolation(tmp_path):
     app=create_app(tmp_path);client=TestClient(app)

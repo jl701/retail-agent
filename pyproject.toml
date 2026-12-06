@@ -7,7 +7,10 @@ name = "retail-task-agent"
 version = "0.1.0"
 description = "Evidence-driven retail agent with durable execution, built on Qwen-Agent"
 requires-python = ">=3.11"
-dependencies = ["qwen-agent==0.0.34", "fastapi", "uvicorn", "httpx", "pydantic>=2"]
+dependencies = ["qwen-agent[rag] @ git+https://github.com/QwenLM/Qwen-Agent.git@31a4d36d123688581a9e9744427272b33ce940e0", "fastapi==0.141.1", "uvicorn==0.52.4", "httpx==0.28.1", "pydantic==2.13.5", "numpy>=2.0", "soundfile>=0.13", "tqdm>=4.67", "python-dateutil>=2.9"]
+
+[project.optional-dependencies]
+dev = ["pytest==9.1.1"]
 
 [tool.setuptools.packages.find]
 include = ["retail_agent*"]

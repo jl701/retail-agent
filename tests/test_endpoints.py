@@ -1,4 +1,5 @@
 import pytest
+import json
 from fastapi import HTTPException
 from retail_agent.api import create_app,Create,Turn
 
@@ -25,5 +26,5 @@ def test_schema_and_missing_information(tmp_path):
     app=create_app(tmp_path);routes={r.name:r.endpoint for r in app.routes if hasattr(r,'endpoint')}
     s=routes['create'](Create(backend='offline_workflow'))
     r=routes['turn'](s['session_id'],Turn(message='地址错了'), 'Bearer '+s['session_token'])
-    assert r['answer']=='请补充email'
+    assert json.loads(r['answer'])['missing_fields']==['email']
     assert r['state']['execution_state']['checkpoint'] is None

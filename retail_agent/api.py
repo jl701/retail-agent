@@ -1,6 +1,8 @@
 """Local FastAPI service. Capability tokens isolate sessions; run one worker for this MVP."""
 from __future__ import annotations
 import hashlib
+import json
+import importlib.util
 import secrets
 import threading
 import uuid
@@ -12,7 +14,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from .store import Store, DomainError
 from .harness import Harness
 from .agent import run_agent, run_workflow
-from .provider import ProviderError
+from .provider import ProviderError,DeepSeek
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -52,7 +54,16 @@ def create_app(root=None):
     def ui(): return FileResponse(ROOT/'web'/'index.html')
 
     @app.get('/health')
-    def health(): return {'status':'ok','business':'synthetic','real_model_verified':False}
+    def health():
+        probe=ROOT/'results'/'api_probe.json'
+        try:
+            receipt=json.loads(probe.read_text(encoding='utf-8'))
+        except (OSError,ValueError):
+            receipt={}
+        return {'status':'ok','business':'synthetic',
+                'real_model_verified':receipt.get('reply')=='READY',
+                'last_model_probe_at':receipt.get('verified_at'),
+                'qwen_agent_available':importlib.util.find_spec('qwen_agent') is not None}
 
     @app.post('/sessions')
     def create(body:Create):
@@ -68,7 +79,8 @@ def create_app(root=None):
         if not lock.acquire(blocking=False): raise HTTPException(409,'Session is already processing')
         try:
             h.user_turn(body.message,body.intent,body.confirm_proposal_id)
-            if config['backend']=='offline_workflow' or config['variant']=='workflow': answer=run_workflow(h)
+            if config['backend']=='offline_workflow': answer=run_workflow(h)
+            elif config['variant']=='workflow': answer=run_workflow(h,DeepSeek(run_id=h.tid,phase='service'))
             else: answer=run_agent(h)
             return {'answer':answer,'state':h.context(),'backend':config['backend']}
         except DomainError as exc: raise HTTPException(409,detail={'code':exc.code}) from None

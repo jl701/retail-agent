@@ -55,6 +55,7 @@ class Harness:
         self.tool_budget,self.time_budget = tool_budget,time_budget
         self.start = time.monotonic()
         self.real_crash = real_crash
+        self.after_tool = None  # Optional deterministic fault-driver callback; never supplied by an LLM.
 
     def state(self): return self.store.state(self.tid)
     def event(self,kind,data): self.store.event(self.tid,kind,data)
@@ -114,6 +115,7 @@ class Harness:
             if exc.code in ("BUDGET_EXHAUSTED","NO_PROGRESS"):
                 state=self.state(); state["termination"]=exc.code; state["phase"]="stopped"; self.store.save(state)
         self.event("tool",{"name":name,"arguments":params,"result":response,"latency_s":time.perf_counter()-start})
+        if self.after_tool: self.after_tool(self,name,params,response)
         return response
 
     def resolve_customer(self,email):
