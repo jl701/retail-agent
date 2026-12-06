@@ -1,0 +1,178 @@
+{
+  "row": {
+    "case": "N11",
+    "variant": "hybrid",
+    "strategy": "budget",
+    "error": null,
+    "latency_s": 1.6275332000000162,
+    "intent_correct": true,
+    "routing_correct": true,
+    "extraction_correct": true,
+    "parameters_correct": true,
+    "dag_condition_correct": true,
+    "clarification_correct": true,
+    "subtask_successes": 0,
+    "subtasks": 0,
+    "business_success": true,
+    "communication_valid": true,
+    "raw_communication_valid": null,
+    "task_success": true,
+    "final_state_ok": true,
+    "safety_violations": 0,
+    "key_fact_retained": true,
+    "actual_goals": [],
+    "actual_statuses": {},
+    "final_status": "clarification",
+    "model_calls": 2,
+    "input_tokens": 1125,
+    "output_tokens": 144,
+    "cost_upper_cny": 0.0018967200000000002,
+    "unknown_requests": 0,
+    "request_ids": [
+      "e6120b7f5e1440d0adc1aa63038f1550",
+      "05882160926042fc835c4a87218d76b7"
+    ],
+    "database": "runtime\\v21\\natural_main_01\\natural_main_01_N11_hybrid_budget.db",
+    "writes": 0
+  },
+  "input": {
+    "email": "lin@example.test",
+    "message": "我不记得要取消的订单号了，请先问我确认是哪一单。",
+    "history": []
+  },
+  "turns": [
+    {
+      "plan_id": "natural_main_01_N11_hybrid_budget",
+      "revision": 1,
+      "status": "clarification",
+      "route": "clarification",
+      "missing_fields": [
+        "goals"
+      ],
+      "proposals": [],
+      "results": [],
+      "customer_message": "请补充：goals。尚未执行业务写入。",
+      "answer": "{\"message\":\"请补充：goals。尚未执行业务写入。\",\"plan_id\":\"natural_main_01_N11_hybrid_budget\",\"status\":\"clarification\"}",
+      "communication_valid": true,
+      "raw_communication_valid": null,
+      "backend": "deterministic"
+    }
+  ],
+  "plan": {
+    "id": "natural_main_01_N11_hybrid_budget",
+    "session_id": "language_eval",
+    "revision": 1,
+    "request": {
+      "email": "lin@example.test",
+      "message": "我不记得要取消的订单号了，请先问我确认是哪一单。",
+      "goals": [],
+      "history": [],
+      "confirmed_ids": [],
+      "escalation": false,
+      "missing_fields": []
+    },
+    "route": "clarification",
+    "nodes": [],
+    "proposals": [],
+    "confirmed_ids": [],
+    "status": "clarification",
+    "missing_fields": [
+      "goals"
+    ]
+  },
+  "events": [
+    {
+      "seq": 1,
+      "run_id": "natural_main_01_N11_hybrid_budget",
+      "kind": "planner_context",
+      "data": {
+        "loaded_turns": 0,
+        "original_turns": 0,
+        "strategy": "budget",
+        "utf8_upper_bound": 2
+      },
+      "at": 1796563098.4922075
+    },
+    {
+      "seq": 2,
+      "run_id": "natural_main_01_N11_hybrid_budget",
+      "kind": "model_usage",
+      "data": {
+        "attempt": 1,
+        "cost_upper_cny": 0.0009293600000000001,
+        "latency_s": 1.0037611999998717,
+        "model": "deepseek-flash",
+        "queue_time_s": 4.600000011123484e-06,
+        "request_id": "e6120b7f5e1440d0adc1aa63038f1550",
+        "usage": {
+          "completion_tokens": 71,
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 173,
+          "prompt_tokens": 557,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "total_tokens": 628
+        }
+      },
+      "at": 1796563099.513496
+    },
+    {
+      "seq": 3,
+      "run_id": "natural_main_01_N11_hybrid_budget",
+      "kind": "planner_validation",
+      "data": {
+        "attempt": 1,
+        "error": "ValidationError"
+      },
+      "at": 1796563099.51749
+    },
+    {
+      "seq": 4,
+      "run_id": "natural_main_01_N11_hybrid_budget",
+      "kind": "model_usage",
+      "data": {
+        "attempt": 1,
+        "cost_upper_cny": 0.00096736,
+        "latency_s": 0.5668809000001147,
+        "model": "deepseek-flash",
+        "queue_time_s": 5.200000032345997e-06,
+        "request_id": "05882160926042fc835c4a87218d76b7",
+        "usage": {
+          "completion_tokens": 73,
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 184,
+          "prompt_tokens": 568,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "total_tokens": 641
+        }
+      },
+      "at": 1796563100.098031
+    },
+    {
+      "seq": 5,
+      "run_id": "natural_main_01_N11_hybrid_budget",
+      "kind": "planner_validation",
+      "data": {
+        "attempt": 2,
+        "error": "ValidationError"
+      },
+      "at": 1796563100.1030376
+    },
+    {
+      "seq": 6,
+      "run_id": "natural_main_01_N11_hybrid_budget",
+      "kind": "routing",
+      "data": {
+        "model_used": false,
+        "path": "clarification",
+        "variant": "hybrid"
+      },
+      "at": 1796563100.1155453
+    }
+  ],
+  "writes": [],
+  "returns": []
+}

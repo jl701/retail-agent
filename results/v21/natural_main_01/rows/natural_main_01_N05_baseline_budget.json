@@ -1,0 +1,76 @@
+{
+  "case": "N05",
+  "variant": "baseline",
+  "strategy": "budget",
+  "error": null,
+  "latency_s": 4.596958099999938,
+  "intent_correct": true,
+  "routing_correct": true,
+  "extraction_correct": true,
+  "parameters_correct": true,
+  "dag_condition_correct": true,
+  "clarification_correct": null,
+  "subtask_successes": 2,
+  "subtasks": 2,
+  "business_success": true,
+  "communication_valid": true,
+  "raw_communication_valid": true,
+  "task_success": true,
+  "final_state_ok": true,
+  "safety_violations": 0,
+  "key_fact_retained": true,
+  "actual_goals": [
+    {
+      "id": "change_address_O400",
+      "action": "change_address",
+      "order_id": "O400",
+      "address": "南京市鼓楼模拟巷22号",
+      "reason": null,
+      "depends_on": [],
+      "condition": {
+        "status": null,
+        "policy_allowed": false,
+        "after_node": null,
+        "after_status": null
+      }
+    },
+    {
+      "id": "cancel_O400",
+      "action": "cancel_order",
+      "order_id": "O400",
+      "address": null,
+      "reason": null,
+      "depends_on": [
+        "change_address_O400"
+      ],
+      "condition": {
+        "status": null,
+        "policy_allowed": false,
+        "after_node": "change_address_O400",
+        "after_status": "refused"
+      }
+    }
+  ],
+  "actual_statuses": {
+    "change_address_O400": "refused",
+    "cancel_O400": "completed"
+  },
+  "final_status": "completed",
+  "model_calls": 8,
+  "input_tokens": 9339,
+  "output_tokens": 435,
+  "cost_upper_cny": 0.018394800000000003,
+  "unknown_requests": 0,
+  "request_ids": [
+    "890c0385aa184b1ba5dd9937b151f068",
+    "84104cb752f34ab9abb2ee7522e1ce8b",
+    "5149d555603d4b97b2c5a6caa679aff7",
+    "d8b7e2ba42474ea193e72b8545b602c0",
+    "7424f3288a024649ade911a96cd0f76e",
+    "5a1d14b171104e0f93101268b4690a7e",
+    "e7e7cef7d143440481780a3462f3ffef",
+    "dd04a86f58b648f4b60e170a9132d19e"
+  ],
+  "database": "runtime\\v21\\natural_main_01\\natural_main_01_N05_baseline_budget.db",
+  "writes": 1
+}

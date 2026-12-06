@@ -1,0 +1,79 @@
+{
+  "case": "N04",
+  "variant": "baseline",
+  "strategy": "budget",
+  "error": null,
+  "latency_s": 28.778860800000075,
+  "intent_correct": true,
+  "routing_correct": true,
+  "extraction_correct": true,
+  "parameters_correct": true,
+  "dag_condition_correct": true,
+  "clarification_correct": null,
+  "subtask_successes": 2,
+  "subtasks": 2,
+  "business_success": true,
+  "communication_valid": true,
+  "raw_communication_valid": true,
+  "task_success": true,
+  "final_state_ok": true,
+  "safety_violations": 0,
+  "key_fact_retained": true,
+  "actual_goals": [
+    {
+      "id": "change_address_O100",
+      "action": "change_address",
+      "order_id": "O100",
+      "address": "苏州市平江模拟街18号",
+      "reason": null,
+      "depends_on": [],
+      "condition": {
+        "status": null,
+        "policy_allowed": false,
+        "after_node": null,
+        "after_status": null
+      }
+    },
+    {
+      "id": "cancel_O100",
+      "action": "cancel_order",
+      "order_id": "O100",
+      "address": null,
+      "reason": null,
+      "depends_on": [
+        "change_address_O100"
+      ],
+      "condition": {
+        "status": null,
+        "policy_allowed": false,
+        "after_node": "change_address_O100",
+        "after_status": "completed"
+      }
+    }
+  ],
+  "actual_statuses": {
+    "change_address_O100": "completed",
+    "cancel_O100": "completed"
+  },
+  "final_status": "completed",
+  "model_calls": 11,
+  "input_tokens": 12151,
+  "output_tokens": 513,
+  "cost_upper_cny": 0.08149015999999999,
+  "unknown_requests": 1,
+  "request_ids": [
+    "5ce21cb63d33481f944630a32e948689",
+    "5ad598db63ff4c52ad456adaad4f1b51",
+    "3368265411a74ab98fbb7ba792627bdb",
+    "354889e9ba9f46789007d065eb9fc4f8",
+    "e5876aa07653401799849ee82934a814",
+    "e9aef9ca5bae42d98c9d1e651aa24278",
+    "3ecfaecb2440494d8ec7187421992627",
+    "365b396afa254e0b92a92d893292b69f",
+    "f724a6d606a84062b5de730bcec68ad1",
+    "93f1bc0864d44a8ca128310487cdfc9d",
+    "9502715b76ef4440b8533da62c691aa0"
+  ],
+  "database": "runtime\\v21\\natural_main_01\\natural_main_01_N04_baseline_budget.db",
+  "writes": 2
+}

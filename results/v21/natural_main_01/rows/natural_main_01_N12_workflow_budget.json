@@ -1,0 +1,84 @@
+{
+  "case": "N12",
+  "variant": "workflow",
+  "strategy": "budget",
+  "error": null,
+  "latency_s": 1.250613200000089,
+  "intent_correct": true,
+  "routing_correct": true,
+  "extraction_correct": true,
+  "parameters_correct": true,
+  "dag_condition_correct": true,
+  "clarification_correct": null,
+  "subtask_successes": 3,
+  "subtasks": 3,
+  "business_success": true,
+  "communication_valid": true,
+  "raw_communication_valid": null,
+  "task_success": true,
+  "final_state_ok": true,
+  "safety_violations": 0,
+  "key_fact_retained": true,
+  "actual_goals": [
+    {
+      "id": "g1",
+      "action": "query",
+      "order_id": "O404",
+      "address": null,
+      "reason": null,
+      "depends_on": [],
+      "condition": {
+        "status": null,
+        "policy_allowed": false,
+        "after_node": null,
+        "after_status": null
+      }
+    },
+    {
+      "id": "g2",
+      "action": "cancel_order",
+      "order_id": "O100",
+      "address": null,
+      "reason": null,
+      "depends_on": [
+        "g1"
+      ],
+      "condition": {
+        "status": null,
+        "policy_allowed": false,
+        "after_node": "g1",
+        "after_status": "completed"
+      }
+    },
+    {
+      "id": "g3",
+      "action": "request_return",
+      "order_id": "O300",
+      "address": null,
+      "reason": "尺码偏大",
+      "depends_on": [],
+      "condition": {
+        "status": null,
+        "policy_allowed": false,
+        "after_node": null,
+        "after_status": null
+      }
+    }
+  ],
+  "actual_statuses": {
+    "g1": "skipped",
+    "g2": "skipped",
+    "g3": "completed"
+  },
+  "final_status": "partial_failure",
+  "model_calls": 1,
+  "input_tokens": 565,
+  "output_tokens": 182,
+  "cost_upper_cny": 0.00183336,
+  "unknown_requests": 0,
+  "request_ids": [
+    "dd58c159fabc4188828edaaa67822a5f"
+  ],
+  "database": "runtime\\v21\\natural_main_01\\natural_main_01_N12_workflow_budget.db",
+  "writes": 1
+}

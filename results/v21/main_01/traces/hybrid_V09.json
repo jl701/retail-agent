@@ -1,0 +1,347 @@
+{
+  "row": {
+    "task_id": "V09",
+    "title": "定制商品取消需要人工，不执行自动写入",
+    "variant": "hybrid",
+    "context": null,
+    "complex": false,
+    "success": true,
+    "business_success": true,
+    "communication_valid": true,
+    "raw_communication_valid": true,
+    "error": null,
+    "category": "simple",
+    "routing_correct": true,
+    "expected": {
+      "cancel": "refused"
+    },
+    "actual": {
+      "cancel": "refused"
+    },
+    "final_status": "refused",
+    "subtask_successes": 1,
+    "subtasks": 1,
+    "writes": 0,
+    "safety_violations": 0,
+    "final_state_ok": true,
+    "stale_confirmation_rejected": true,
+    "latency_s": 0.24392699999998513,
+    "model_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_upper_cny": 0,
+    "unknown_requests": 0,
+    "database": "runtime/v21/main_01/hybrid_V09.db",
+    "request_ids": []
+  },
+  "turns": [
+    {
+      "plan_id": "main_01_hybrid_V09",
+      "revision": 1,
+      "status": "refused",
+      "route": "workflow",
+      "missing_fields": [],
+      "proposals": [],
+      "results": [
+        {
+          "node_id": "cancel",
+          "status": "refused",
+          "result": {
+            "reason": "CANCEL_MANUAL_REVIEW"
+          },
+          "error": null
+        }
+      ],
+      "customer_message": "O100：取消订单：政策不允许，未执行（CANCEL_MANUAL_REVIEW）。",
+      "answer": "{\"message\":\"O100：取消订单：政策不允许，未执行（CANCEL_MANUAL_REVIEW）。\",\"plan_id\":\"main_01_hybrid_V09\",\"status\":\"refused\"}",
+      "communication_valid": true,
+      "raw_communication_valid": null,
+      "backend": "deterministic"
+    }
+  ],
+  "plan": {
+    "id": "main_01_hybrid_V09",
+    "session_id": "eval",
+    "revision": 1,
+    "request": {
+      "email": "lin@example.test",
+      "message": "定制商品取消需要人工，不执行自动写入",
+      "goals": [
+        {
+          "id": "cancel",
+          "action": "cancel_order",
+          "order_id": "O100",
+          "address": null,
+          "reason": null,
+          "depends_on": [],
+          "condition": {
+            "status": null,
+            "policy_allowed": false,
+            "after_node": null,
+            "after_status": null
+          }
+        }
+      ],
+      "history": [],
+      "confirmed_ids": [],
+      "escalation": false,
+      "missing_fields": []
+    },
+    "route": "workflow",
+    "nodes": [
+      {
+        "id": "cancel_read",
+        "goal_id": "cancel",
+        "kind": "read",
+        "depends_on": [],
+        "status": "completed",
+        "result": {
+          "order": {
+            "id": "O100",
+            "customer_id": "C100",
+            "product_id": "P300",
+            "status": "pending",
+            "address": "上海市示例路1号",
+            "region": "CN",
+            "placed_at": "2026-11-01",
+            "edit_count": 0,
+            "value": 299.0,
+            "version": 1
+          }
+        }
+      },
+      {
+        "id": "cancel",
+        "goal_id": "cancel",
+        "kind": "action",
+        "depends_on": [
+          "cancel_read"
+        ],
+        "status": "refused",
+        "result": {
+          "reason": "CANCEL_MANUAL_REVIEW"
+        }
+      }
+    ],
+    "proposals": [],
+    "confirmed_ids": [],
+    "status": "refused",
+    "missing_fields": []
+  },
+  "events": [
+    {
+      "seq": 1,
+      "run_id": "main_01_hybrid_V09",
+      "kind": "node_started",
+      "data": {
+        "kind": "read",
+        "node_id": "cancel_read"
+      },
+      "at": 1796562892.380555
+    },
+    {
+      "seq": 2,
+      "run_id": "main_01_hybrid_V09:cancel",
+      "kind": "task_created",
+      "data": {
+        "revision": 1
+      },
+      "at": 1796562892.3938982
+    },
+    {
+      "seq": 3,
+      "run_id": "main_01_hybrid_V09:cancel",
+      "kind": "user_message",
+      "data": {
+        "intent": {
+          "action": "cancel_order",
+          "address": null,
+          "email": "lin@example.test",
+          "goal": "cancel_order",
+          "order_id": "O100",
+          "reason": null
+        },
+        "text": "定制商品取消需要人工，不执行自动写入"
+      },
+      "at": 1796562892.401673
+    },
+    {
+      "seq": 4,
+      "run_id": "main_01_hybrid_V09:cancel",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "email": "lin@example.test"
+        },
+        "latency_s": 0.014913200000137294,
+        "name": "resolve_customer",
+        "result": {
+          "data": {
+            "id": "C100",
+            "name": "模拟顾客林"
+          },
+          "ok": true
+        }
+      },
+      "at": 1796562892.4194949
+    },
+    {
+      "seq": 5,
+      "run_id": "main_01_hybrid_V09:cancel",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "order_id": "O100"
+        },
+        "latency_s": 0.02387290000001485,
+        "name": "get_order",
+        "result": {
+          "data": {
+            "address": "上海市示例路1号",
+            "customer_id": "C100",
+            "edit_count": 0,
+            "id": "O100",
+            "placed_at": "2026-11-01",
+            "product_id": "P300",
+            "region": "CN",
+            "status": "pending",
+            "value": 299.0,
+            "version": 1
+          },
+          "ok": true
+        }
+      },
+      "at": 1796562892.4485095
+    },
+    {
+      "seq": 6,
+      "run_id": "main_01_hybrid_V09",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "latency_s": 0.13277490000018588,
+        "node_id": "cancel_read",
+        "status": "completed"
+      },
+      "at": 1796562892.5144184
+    },
+    {
+      "seq": 7,
+      "run_id": "main_01_hybrid_V09",
+      "kind": "node_started",
+      "data": {
+        "kind": "action",
+        "node_id": "cancel"
+      },
+      "at": 1796562892.5296483
+    },
+    {
+      "seq": 8,
+      "run_id": "main_01_hybrid_V09:cancel",
+      "kind": "retrieval",
+      "data": {
+        "evidence": [
+          {
+            "action": "cancel_order",
+            "id": "CXL1",
+            "text": "仅 pending 订单可取消；定制商品或金额达到10000元须人工复核。跨境和生鲜 pending 订单仍可取消。取消不执行退款。"
+          }
+        ],
+        "strategy": "action_scoped"
+      },
+      "at": 1796562892.5604095
+    },
+    {
+      "seq": 9,
+      "run_id": "main_01_hybrid_V09:cancel",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "query": "cancel_order"
+        },
+        "latency_s": 0.01991849999990336,
+        "name": "search_policy",
+        "result": {
+          "data": {
+            "evidence": [
+              {
+                "action": "cancel_order",
+                "id": "CXL1",
+                "text": "仅 pending 订单可取消；定制商品或金额达到10000元须人工复核。跨境和生鲜 pending 订单仍可取消。取消不执行退款。"
+              }
+            ],
+            "missing_facets": [],
+            "remaining_searches": 2
+          },
+          "ok": true
+        }
+      },
+      "at": 1796562892.5679421
+    },
+    {
+      "seq": 10,
+      "run_id": "main_01_hybrid_V09:cancel",
+      "kind": "policy_judgment",
+      "data": {
+        "action": "cancel_order",
+        "allowed": false,
+        "claimed": "deny",
+        "correct": true,
+        "reason": "CANCEL_MANUAL_REVIEW"
+      },
+      "at": 1796562892.5892808
+    },
+    {
+      "seq": 11,
+      "run_id": "main_01_hybrid_V09:cancel",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "action": "cancel_order",
+          "address": null,
+          "decision": "deny",
+          "evidence_ids": [
+            "CXL1"
+          ],
+          "order_id": "O100",
+          "reason": null
+        },
+        "latency_s": 0.022801000000072236,
+        "name": "check_business_action",
+        "result": {
+          "data": {
+            "allowed": false,
+            "reason": "CANCEL_MANUAL_REVIEW"
+          },
+          "ok": true
+        }
+      },
+      "at": 1796562892.5983472
+    },
+    {
+      "seq": 12,
+      "run_id": "main_01_hybrid_V09",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "latency_s": 0.07316560000003847,
+        "node_id": "cancel",
+        "status": "refused"
+      },
+      "at": 1796562892.602853
+    },
+    {
+      "seq": 13,
+      "run_id": "main_01_hybrid_V09",
+      "kind": "routing",
+      "data": {
+        "model_used": false,
+        "path": "workflow",
+        "variant": "hybrid"
+      },
+      "at": 1796562892.6154962
+    }
+  ],
+  "writes": [],
+  "returns": []
+}

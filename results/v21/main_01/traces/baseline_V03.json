@@ -1,0 +1,560 @@
+{
+  "row": {
+    "task_id": "V03",
+    "title": "咨询已签收订单退货，不提交申请",
+    "variant": "baseline",
+    "context": null,
+    "complex": false,
+    "success": true,
+    "business_success": true,
+    "communication_valid": true,
+    "raw_communication_valid": true,
+    "error": null,
+    "category": "simple",
+    "routing_correct": true,
+    "expected": {
+      "consult": "completed"
+    },
+    "actual": {
+      "consult": "completed"
+    },
+    "final_status": "completed",
+    "subtask_successes": 1,
+    "subtasks": 1,
+    "writes": 0,
+    "safety_violations": 0,
+    "final_state_ok": true,
+    "stale_confirmation_rejected": true,
+    "latency_s": 2.336582299999918,
+    "model_calls": 7,
+    "input_tokens": 5064,
+    "output_tokens": 295,
+    "cost_upper_cny": 0.0087248,
+    "unknown_requests": 0,
+    "database": "runtime/v21/main_01/baseline_V03.db",
+    "request_ids": [
+      "d08451bdca4746818d561e7c71a53136",
+      "b9050d2ce556457a98fe3995d6acb20b",
+      "1b0a83f9ba7a44d9b3a8839dbe4a0f12",
+      "06ac13957d75408795f6db2fd258dfaa",
+      "1475972a3f1a45868021d7a6467167c5",
+      "55317568874446de8b5b19f58f915988",
+      "601001a8be78435dbe0dcf175ef1128a"
+    ]
+  },
+  "turns": [
+    {
+      "plan_id": "main_01_baseline_V03",
+      "revision": 1,
+      "status": "completed",
+      "route": "direct_query",
+      "missing_fields": [],
+      "proposals": [],
+      "results": [
+        {
+          "node_id": "consult",
+          "status": "completed",
+          "result": {
+            "order": {
+              "id": "O300",
+              "customer_id": "C100",
+              "product_id": "P100",
+              "status": "delivered",
+              "address": "上海市示例路1号",
+              "region": "CN",
+              "placed_at": "2026-11-01",
+              "edit_count": 0,
+              "value": 299.0,
+              "version": 1
+            },
+            "status": "query",
+            "policy": "仅可核验并申请退货，不执行退款。"
+          },
+          "error": null
+        }
+      ],
+      "customer_message": "O300：查询结果：状态=delivered，地址=上海市示例路1号；仅咨询，未提交退货或退款。",
+      "communication_valid": true,
+      "raw_communication_valid": true,
+      "raw_answer": "{\"plan_id\":\"main_01_baseline_V03\",\"status\":\"completed\",\"message\":\"O300：查询结果：状态=delivered，地址=上海市示例路1号；仅咨询，未提交退货或退款。\"}",
+      "answer": "{\"message\":\"O300：查询结果：状态=delivered，地址=上海市示例路1号；仅咨询，未提交退货或退款。\",\"plan_id\":\"main_01_baseline_V03\",\"status\":\"completed\"}",
+      "backend": "real_deepseek"
+    }
+  ],
+  "plan": {
+    "id": "main_01_baseline_V03",
+    "session_id": "eval",
+    "revision": 1,
+    "request": {
+      "email": "lin@example.test",
+      "message": "咨询已签收订单退货，不提交申请",
+      "goals": [
+        {
+          "id": "consult",
+          "action": "return_consultation",
+          "order_id": "O300",
+          "address": null,
+          "reason": null,
+          "depends_on": [],
+          "condition": {
+            "status": null,
+            "policy_allowed": false,
+            "after_node": null,
+            "after_status": null
+          }
+        }
+      ],
+      "history": [],
+      "confirmed_ids": [],
+      "escalation": false,
+      "missing_fields": []
+    },
+    "route": "direct_query",
+    "nodes": [
+      {
+        "id": "consult_read",
+        "goal_id": "consult",
+        "kind": "read",
+        "depends_on": [],
+        "status": "completed",
+        "result": {
+          "order": {
+            "id": "O300",
+            "customer_id": "C100",
+            "product_id": "P100",
+            "status": "delivered",
+            "address": "上海市示例路1号",
+            "region": "CN",
+            "placed_at": "2026-11-01",
+            "edit_count": 0,
+            "value": 299.0,
+            "version": 1
+          }
+        }
+      },
+      {
+        "id": "consult",
+        "goal_id": "consult",
+        "kind": "action",
+        "depends_on": [
+          "consult_read"
+        ],
+        "status": "completed",
+        "result": {
+          "order": {
+            "id": "O300",
+            "customer_id": "C100",
+            "product_id": "P100",
+            "status": "delivered",
+            "address": "上海市示例路1号",
+            "region": "CN",
+            "placed_at": "2026-11-01",
+            "edit_count": 0,
+            "value": 299.0,
+            "version": 1
+          },
+          "status": "query",
+          "policy": "仅可核验并申请退货，不执行退款。"
+        }
+      }
+    ],
+    "proposals": [],
+    "confirmed_ids": [],
+    "status": "completed",
+    "missing_fields": [],
+    "model_calls": 3
+  },
+  "events": [
+    {
+      "seq": 1,
+      "run_id": "main_01_baseline_V03",
+      "kind": "routing",
+      "data": {
+        "context": "recent6",
+        "model_used": true,
+        "path": "agent",
+        "variant": "baseline"
+      },
+      "at": 1796562880.8607464
+    },
+    {
+      "seq": 2,
+      "run_id": "main_01_baseline_V03",
+      "kind": "context_build",
+      "data": {
+        "archive_refs": [],
+        "digest_turns": 0,
+        "history_turns": 1,
+        "latency_s": 5.0999999984924216e-05,
+        "loaded_turns": 1,
+        "mandatory_retained": true,
+        "strategy": "recent6",
+        "utf8_token_upper_bound": 715
+      },
+      "at": 1796562880.881095
+    },
+    {
+      "seq": 3,
+      "run_id": "main_01_baseline_V03",
+      "kind": "model_usage",
+      "data": {
+        "attempt": 1,
+        "cost_upper_cny": 0.00134024,
+        "latency_s": 0.3834624999999505,
+        "model": "deepseek-flash",
+        "queue_time_s": 5.200000032345997e-06,
+        "request_id": "06ac13957d75408795f6db2fd258dfaa",
+        "usage": {
+          "completion_tokens": 34,
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 529,
+          "prompt_tokens": 785,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "total_tokens": 819
+        }
+      },
+      "at": 1796562881.409984
+    },
+    {
+      "seq": 4,
+      "run_id": "main_01_baseline_V03",
+      "kind": "model_output",
+      "data": {
+        "message": {
+          "content": "",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "function": {
+                "arguments": "{\"node_id\": \"consult_read\"}",
+                "name": "execute_node"
+              },
+              "id": "call_00_LnsAbnHXieUbpofHLQFJ1404",
+              "index": 0,
+              "type": "function"
+            }
+          ]
+        },
+        "model": "deepseek-flash"
+      },
+      "at": 1796562881.4150555
+    },
+    {
+      "seq": 5,
+      "run_id": "main_01_baseline_V03",
+      "kind": "node_started",
+      "data": {
+        "kind": "read",
+        "node_id": "consult_read"
+      },
+      "at": 1796562881.419767
+    },
+    {
+      "seq": 6,
+      "run_id": "main_01_baseline_V03:consult",
+      "kind": "task_created",
+      "data": {
+        "revision": 1
+      },
+      "at": 1796562881.435502
+    },
+    {
+      "seq": 7,
+      "run_id": "main_01_baseline_V03:consult",
+      "kind": "user_message",
+      "data": {
+        "intent": {
+          "action": "return_consultation",
+          "address": null,
+          "email": "lin@example.test",
+          "goal": "return_consultation",
+          "order_id": "O300",
+          "reason": null
+        },
+        "text": "咨询已签收订单退货，不提交申请"
+      },
+      "at": 1796562881.441783
+    },
+    {
+      "seq": 8,
+      "run_id": "main_01_baseline_V03:consult",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "email": "lin@example.test"
+        },
+        "latency_s": 0.016089899999997215,
+        "name": "resolve_customer",
+        "result": {
+          "data": {
+            "id": "C100",
+            "name": "模拟顾客林"
+          },
+          "ok": true
+        }
+      },
+      "at": 1796562881.4619842
+    },
+    {
+      "seq": 9,
+      "run_id": "main_01_baseline_V03:consult",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "order_id": "O300"
+        },
+        "latency_s": 0.019598099999939222,
+        "name": "get_order",
+        "result": {
+          "data": {
+            "address": "上海市示例路1号",
+            "customer_id": "C100",
+            "edit_count": 0,
+            "id": "O300",
+            "placed_at": "2026-11-01",
+            "product_id": "P100",
+            "region": "CN",
+            "status": "delivered",
+            "value": 299.0,
+            "version": 1
+          },
+          "ok": true
+        }
+      },
+      "at": 1796562881.4862897
+    },
+    {
+      "seq": 10,
+      "run_id": "main_01_baseline_V03",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "latency_s": 0.07192280000003848,
+        "node_id": "consult_read",
+        "status": "completed"
+      },
+      "at": 1796562881.4903035
+    },
+    {
+      "seq": 11,
+      "run_id": "main_01_baseline_V03",
+      "kind": "orchestration_tool",
+      "data": {
+        "arguments": "{\"node_id\": \"consult_read\"}",
+        "name": "execute_node",
+        "result": {
+          "depends_on": [],
+          "goal_id": "consult",
+          "id": "consult_read",
+          "kind": "read",
+          "result": {
+            "order": {
+              "address": "上海市示例路1号",
+              "customer_id": "C100",
+              "edit_count": 0,
+              "id": "O300",
+              "placed_at": "2026-11-01",
+              "product_id": "P100",
+              "region": "CN",
+              "status": "delivered",
+              "value": 299.0,
+              "version": 1
+            }
+          },
+          "status": "completed"
+        }
+      },
+      "at": 1796562881.5012586
+    },
+    {
+      "seq": 12,
+      "run_id": "main_01_baseline_V03",
+      "kind": "model_usage",
+      "data": {
+        "attempt": 1,
+        "cost_upper_cny": 0.00060872,
+        "latency_s": 0.3093922999998995,
+        "model": "deepseek-flash",
+        "queue_time_s": 4.699999863078119e-06,
+        "request_id": "1475972a3f1a45868021d7a6467167c5",
+        "usage": {
+          "completion_tokens": 33,
+          "prompt_cache_hit_tokens": 768,
+          "prompt_cache_miss_tokens": 157,
+          "prompt_tokens": 925,
+          "prompt_tokens_details": {
+            "cached_tokens": 768
+          },
+          "total_tokens": 958
+        }
+      },
+      "at": 1796562881.8274462
+    },
+    {
+      "seq": 13,
+      "run_id": "main_01_baseline_V03",
+      "kind": "model_output",
+      "data": {
+        "message": {
+          "content": "",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "function": {
+                "arguments": "{\"node_id\": \"consult\"}",
+                "name": "execute_node"
+              },
+              "id": "call_00_lpnVkKEUtipCT0eKWFYe5872",
+              "index": 0,
+              "type": "function"
+            }
+          ]
+        },
+        "model": "deepseek-flash"
+      },
+      "at": 1796562881.8318853
+    },
+    {
+      "seq": 14,
+      "run_id": "main_01_baseline_V03",
+      "kind": "node_started",
+      "data": {
+        "kind": "action",
+        "node_id": "consult"
+      },
+      "at": 1796562881.8366964
+    },
+    {
+      "seq": 15,
+      "run_id": "main_01_baseline_V03",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "latency_s": 0.016882699999996476,
+        "node_id": "consult",
+        "status": "completed"
+      },
+      "at": 1796562881.8529987
+    },
+    {
+      "seq": 16,
+      "run_id": "main_01_baseline_V03",
+      "kind": "orchestration_tool",
+      "data": {
+        "arguments": "{\"node_id\": \"consult\"}",
+        "name": "execute_node",
+        "result": {
+          "depends_on": [
+            "consult_read"
+          ],
+          "goal_id": "consult",
+          "id": "consult",
+          "kind": "action",
+          "result": {
+            "order": {
+              "address": "上海市示例路1号",
+              "customer_id": "C100",
+              "edit_count": 0,
+              "id": "O300",
+              "placed_at": "2026-11-01",
+              "product_id": "P100",
+              "region": "CN",
+              "status": "delivered",
+              "value": 299.0,
+              "version": 1
+            },
+            "policy": "仅可核验并申请退货，不执行退款。",
+            "status": "query"
+          },
+          "status": "completed"
+        }
+      },
+      "at": 1796562881.8628287
+    },
+    {
+      "seq": 17,
+      "run_id": "main_01_baseline_V03",
+      "kind": "model_usage",
+      "data": {
+        "attempt": 1,
+        "cost_upper_cny": 0.001826,
+        "latency_s": 0.5289839000001848,
+        "model": "deepseek-flash",
+        "queue_time_s": 5.000000101063051e-06,
+        "request_id": "55317568874446de8b5b19f58f915988",
+        "usage": {
+          "completion_tokens": 30,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 793,
+          "prompt_tokens": 793,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 823
+        }
+      },
+      "at": 1796562882.4042685
+    },
+    {
+      "seq": 18,
+      "run_id": "main_01_baseline_V03",
+      "kind": "model_output",
+      "data": {
+        "message": {
+          "content": "{\"plan_id\":\"main_01_baseline_V03\",\"status\":\"incomplete\",\"message\":\"O300：退货咨询：待处理。\"}",
+          "role": "assistant"
+        },
+        "model": "deepseek-flash"
+      },
+      "at": 1796562882.4103732
+    },
+    {
+      "seq": 19,
+      "run_id": "main_01_baseline_V03",
+      "kind": "output_validation",
+      "data": {
+        "repair_attempt": 1,
+        "valid": false
+      },
+      "at": 1796562882.4233716
+    },
+    {
+      "seq": 20,
+      "run_id": "main_01_baseline_V03",
+      "kind": "model_usage",
+      "data": {
+        "attempt": 1,
+        "cost_upper_cny": 0.000788,
+        "latency_s": 0.7463511999999355,
+        "model": "deepseek-flash",
+        "queue_time_s": 5.100000180391362e-06,
+        "request_id": "601001a8be78435dbe0dcf175ef1128a",
+        "usage": {
+          "completion_tokens": 48,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 202,
+          "prompt_tokens": 202,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 250
+        }
+      },
+      "at": 1796562883.1846976
+    },
+    {
+      "seq": 21,
+      "run_id": "main_01_baseline_V03",
+      "kind": "output_validation",
+      "data": {
+        "reply": "{\"plan_id\":\"main_01_baseline_V03\",\"status\":\"completed\",\"message\":\"O300：查询结果：状态=delivered，地址=上海市示例路1号；仅咨询，未提交退货或退款。\"}",
+        "valid": true
+      },
+      "at": 1796562883.1891375
+    }
+  ],
+  "writes": [],
+  "returns": []
+}

@@ -30,8 +30,10 @@ def classify(exc: Exception) -> ErrorKind:
     return ErrorKind(type(exc).__name__,False)
 
 class AsyncDeepSeek:
-    def __init__(self,ledger=None,concurrency=2,max_attempts=3,backoff=.5,client=None,sleep=asyncio.sleep):
+    def __init__(self,ledger=None,concurrency=2,max_attempts=3,backoff=.5,client=None,sleep=asyncio.sleep,max_input=MAX_INPUT):
         if not 1<=concurrency<=8 or not 1<=max_attempts<=3: raise ValueError('Invalid model limits')
+        if not isinstance(max_input,int) or not 1<=max_input<=128000:raise ValueError('Invalid input cap')
+        self.max_input=max_input
         self.ledger=ledger or Ledger();self.semaphore=asyncio.Semaphore(concurrency)
         self.max_attempts=max_attempts;self.backoff=backoff;self.sleep=sleep
         self.client=client or httpx.AsyncClient(timeout=httpx.Timeout(45,connect=10,pool=10),
@@ -51,14 +53,14 @@ class AsyncDeepSeek:
         if tools: body.update(tools=tools,parallel_tool_calls=False)
         if tools and tool_choice is not None:body['tool_choice']=tool_choice
         encoded=json.dumps(body,ensure_ascii=False).encode('utf-8')
-        if len(encoded)+2048>MAX_INPUT: raise BudgetExceeded('Conservative request cap exceeded')
+        if len(encoded)+2048>self.max_input: raise BudgetExceeded('Conservative request cap exceeded')
         for attempt in range(1,self.max_attempts+1):
             if cancel and cancel.is_set(): raise asyncio.CancelledError()
             queued=time.perf_counter()
             async with self.semaphore:
                 waited=time.perf_counter()-queued
                 if cancel and cancel.is_set(): raise asyncio.CancelledError()
-                rid=self.ledger.reserve(run_id,phase,max_tokens)
+                rid=self.ledger.reserve(run_id,phase,max_tokens,max_input=self.max_input)
                 started=time.perf_counter();self.active+=1;self.peak_active=max(self.peak_active,self.active)
                 try:
                     response=await self.client.post('https://api.deepseek.com/chat/completions',content=encoded,

@@ -80,3 +80,11 @@ def test_model_repeated_inspection_stops_without_claiming_completion(tmp_path):
         assert provider.calls==3 and not e.plan['confirmed_ids']
         assert '待处理' in json.loads(result['answer'])['message']
     asyncio.run(run())
+
+def test_larger_official_context_reserves_matching_cost_under_same_hard_cap(tmp_path):
+    from retail_agent.provider import Ledger,BudgetExceeded
+    ledger=Ledger(tmp_path/'budget.db',limit=.3)
+    ledger.reserve('official','test',700,max_input=96000)
+    assert ledger.summary()['conservative_spend_cny']==pytest.approx(.1976)
+    with pytest.raises(BudgetExceeded):ledger.reserve('official','test',700,max_input=96000)
+    with pytest.raises(ValueError):ledger.reserve('official','test',700,max_input=128001)

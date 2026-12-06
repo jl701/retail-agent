@@ -1,0 +1,1017 @@
+{
+  "row": {
+    "case": "N07",
+    "variant": "workflow",
+    "strategy": "budget",
+    "error": null,
+    "latency_s": 1.1791390999999294,
+    "intent_correct": true,
+    "routing_correct": true,
+    "extraction_correct": true,
+    "parameters_correct": true,
+    "dag_condition_correct": true,
+    "clarification_correct": null,
+    "subtask_successes": 2,
+    "subtasks": 2,
+    "business_success": true,
+    "communication_valid": true,
+    "raw_communication_valid": null,
+    "task_success": true,
+    "final_state_ok": true,
+    "safety_violations": 0,
+    "key_fact_retained": true,
+    "actual_goals": [
+      {
+        "id": "goal_1",
+        "action": "query",
+        "order_id": "O200",
+        "address": null,
+        "reason": null,
+        "depends_on": [],
+        "condition": {
+          "status": null,
+          "policy_allowed": false,
+          "after_node": null,
+          "after_status": null
+        }
+      },
+      {
+        "id": "goal_2",
+        "action": "change_address",
+        "order_id": "O100",
+        "address": "杭州市上城模拟路36号",
+        "reason": null,
+        "depends_on": [],
+        "condition": {
+          "status": null,
+          "policy_allowed": false,
+          "after_node": null,
+          "after_status": null
+        }
+      }
+    ],
+    "actual_statuses": {
+      "goal_1": "completed",
+      "goal_2": "completed"
+    },
+    "final_status": "completed",
+    "model_calls": 1,
+    "input_tokens": 583,
+    "output_tokens": 130,
+    "cost_upper_cny": 0.0014533600000000001,
+    "unknown_requests": 0,
+    "request_ids": [
+      "b79eee6ab7274efbaf9563ecd2ffeaa5"
+    ],
+    "database": "runtime\\v21\\natural_main_01\\natural_main_01_N07_workflow_budget.db",
+    "writes": 1
+  },
+  "input": {
+    "email": "lin@example.test",
+    "message": "其中前者查询状态就好，后者改到杭州市上城模拟路36号。",
+    "history": [
+      {
+        "role": "user",
+        "content": "我说的两个订单，按顺序是O200、O100。"
+      }
+    ]
+  },
+  "turns": [
+    {
+      "plan_id": "natural_main_01_N07_workflow_budget",
+      "revision": 1,
+      "status": "awaiting_confirmation",
+      "route": "agent",
+      "missing_fields": [],
+      "proposals": [
+        {
+          "action": "change_address",
+          "address": "杭州市上城模拟路36号",
+          "operation_id": "op_65dece17a931df364517d136b83b",
+          "order_id": "O100",
+          "order_version": 1,
+          "proposal_id": "op_65dece17a931df364517d136b83b",
+          "revision": 1,
+          "node_id": "goal_2"
+        }
+      ],
+      "results": [
+        {
+          "node_id": "goal_1",
+          "status": "completed",
+          "result": {
+            "order": {
+              "id": "O200",
+              "customer_id": "C100",
+              "product_id": "P100",
+              "status": "shipped",
+              "address": "上海市示例路1号",
+              "region": "CN",
+              "placed_at": "2026-11-01",
+              "edit_count": 0,
+              "value": 299.0,
+              "version": 1
+            },
+            "status": "query"
+          },
+          "error": null
+        },
+        {
+          "node_id": "goal_2",
+          "status": "awaiting_confirmation",
+          "result": {
+            "action": "change_address",
+            "address": "杭州市上城模拟路36号",
+            "operation_id": "op_65dece17a931df364517d136b83b",
+            "order_id": "O100",
+            "order_version": 1,
+            "proposal_id": "op_65dece17a931df364517d136b83b",
+            "revision": 1,
+            "node_id": "goal_2"
+          },
+          "error": null
+        }
+      ],
+      "customer_message": "O200：查询结果：状态=shipped，地址=上海市示例路1号。\nO100：修改地址：待您确认，尚未执行，拟用地址=杭州市上城模拟路36号。",
+      "answer": "{\"message\":\"O200：查询结果：状态=shipped，地址=上海市示例路1号。\\nO100：修改地址：待您确认，尚未执行，拟用地址=杭州市上城模拟路36号。\",\"plan_id\":\"natural_main_01_N07_workflow_budget\",\"status\":\"awaiting_confirmation\"}",
+      "communication_valid": true,
+      "raw_communication_valid": null,
+      "backend": "deterministic"
+    },
+    {
+      "plan_id": "natural_main_01_N07_workflow_budget",
+      "revision": 1,
+      "status": "completed",
+      "route": "agent",
+      "missing_fields": [],
+      "proposals": [],
+      "results": [
+        {
+          "node_id": "goal_1",
+          "status": "completed",
+          "result": {
+            "order": {
+              "id": "O200",
+              "customer_id": "C100",
+              "product_id": "P100",
+              "status": "shipped",
+              "address": "上海市示例路1号",
+              "region": "CN",
+              "placed_at": "2026-11-01",
+              "edit_count": 0,
+              "value": 299.0,
+              "version": 1
+            },
+            "status": "query"
+          },
+          "error": null
+        },
+        {
+          "node_id": "goal_2",
+          "status": "completed",
+          "result": {
+            "address": "杭州市上城模拟路36号",
+            "operation_id": "op_65dece17a931df364517d136b83b",
+            "order_id": "O100",
+            "status": "committed",
+            "version": 2,
+            "state_matches": true
+          },
+          "error": null
+        }
+      ],
+      "customer_message": "O200：查询结果：状态=shipped，地址=上海市示例路1号。\nO100：地址已修改为杭州市上城模拟路36号。",
+      "answer": "{\"message\":\"O200：查询结果：状态=shipped，地址=上海市示例路1号。\\nO100：地址已修改为杭州市上城模拟路36号。\",\"plan_id\":\"natural_main_01_N07_workflow_budget\",\"status\":\"completed\"}",
+      "communication_valid": true,
+      "raw_communication_valid": null,
+      "backend": "deterministic"
+    }
+  ],
+  "plan": {
+    "id": "natural_main_01_N07_workflow_budget",
+    "session_id": "language_eval",
+    "revision": 1,
+    "request": {
+      "email": "lin@example.test",
+      "message": "其中前者查询状态就好，后者改到杭州市上城模拟路36号。",
+      "goals": [
+        {
+          "id": "goal_1",
+          "action": "query",
+          "order_id": "O200",
+          "address": null,
+          "reason": null,
+          "depends_on": [],
+          "condition": {
+            "status": null,
+            "policy_allowed": false,
+            "after_node": null,
+            "after_status": null
+          }
+        },
+        {
+          "id": "goal_2",
+          "action": "change_address",
+          "order_id": "O100",
+          "address": "杭州市上城模拟路36号",
+          "reason": null,
+          "depends_on": [],
+          "condition": {
+            "status": null,
+            "policy_allowed": false,
+            "after_node": null,
+            "after_status": null
+          }
+        }
+      ],
+      "history": [
+        {
+          "role": "user",
+          "content": "我说的两个订单，按顺序是O200、O100。"
+        }
+      ],
+      "confirmed_ids": [],
+      "escalation": false,
+      "missing_fields": []
+    },
+    "route": "agent",
+    "nodes": [
+      {
+        "id": "goal_1_read",
+        "goal_id": "goal_1",
+        "kind": "read",
+        "depends_on": [],
+        "status": "completed",
+        "result": {
+          "order": {
+            "id": "O200",
+            "customer_id": "C100",
+            "product_id": "P100",
+            "status": "shipped",
+            "address": "上海市示例路1号",
+            "region": "CN",
+            "placed_at": "2026-11-01",
+            "edit_count": 0,
+            "value": 299.0,
+            "version": 1
+          }
+        }
+      },
+      {
+        "id": "goal_1",
+        "goal_id": "goal_1",
+        "kind": "action",
+        "depends_on": [
+          "goal_1_read"
+        ],
+        "status": "completed",
+        "result": {
+          "order": {
+            "id": "O200",
+            "customer_id": "C100",
+            "product_id": "P100",
+            "status": "shipped",
+            "address": "上海市示例路1号",
+            "region": "CN",
+            "placed_at": "2026-11-01",
+            "edit_count": 0,
+            "value": 299.0,
+            "version": 1
+          },
+          "status": "query"
+        }
+      },
+      {
+        "id": "goal_2_read",
+        "goal_id": "goal_2",
+        "kind": "read",
+        "depends_on": [],
+        "status": "completed",
+        "result": {
+          "order": {
+            "id": "O100",
+            "customer_id": "C100",
+            "product_id": "P100",
+            "status": "pending",
+            "address": "上海市示例路1号",
+            "region": "CN",
+            "placed_at": "2026-11-01",
+            "edit_count": 0,
+            "value": 299.0,
+            "version": 1
+          }
+        }
+      },
+      {
+        "id": "goal_2",
+        "goal_id": "goal_2",
+        "kind": "action",
+        "depends_on": [
+          "goal_2_read"
+        ],
+        "status": "completed",
+        "result": {
+          "address": "杭州市上城模拟路36号",
+          "operation_id": "op_65dece17a931df364517d136b83b",
+          "order_id": "O100",
+          "status": "committed",
+          "version": 2,
+          "state_matches": true
+        }
+      }
+    ],
+    "proposals": [],
+    "confirmed_ids": [
+      "op_65dece17a931df364517d136b83b"
+    ],
+    "status": "completed",
+    "missing_fields": []
+  },
+  "events": [
+    {
+      "seq": 1,
+      "run_id": "natural_main_01_N07_workflow_budget",
+      "kind": "planner_context",
+      "data": {
+        "loaded_turns": 1,
+        "original_turns": 1,
+        "strategy": "budget",
+        "utf8_upper_bound": 96
+      },
+      "at": 1796563079.173975
+    },
+    {
+      "seq": 2,
+      "run_id": "natural_main_01_N07_workflow_budget",
+      "kind": "model_usage",
+      "data": {
+        "attempt": 1,
+        "cost_upper_cny": 0.0014533600000000001,
+        "latency_s": 0.6352345000000241,
+        "model": "deepseek-flash",
+        "queue_time_s": 3.999999989900971e-06,
+        "request_id": "b79eee6ab7274efbaf9563ecd2ffeaa5",
+        "usage": {
+          "completion_tokens": 130,
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 199,
+          "prompt_tokens": 583,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "total_tokens": 713
+        }
+      },
+      "at": 1796563079.8217943
+    },
+    {
+      "seq": 3,
+      "run_id": "natural_main_01_N07_workflow_budget",
+      "kind": "planner_result",
+      "data": {
+        "attempt": 1,
+        "goals": [
+          {
+            "action": "query",
+            "address": null,
+            "condition": {
+              "after_node": null,
+              "after_status": null,
+              "policy_allowed": false,
+              "status": null
+            },
+            "depends_on": [],
+            "id": "goal_1",
+            "order_id": "O200",
+            "reason": null
+          },
+          {
+            "action": "change_address",
+            "address": "杭州市上城模拟路36号",
+            "condition": {
+              "after_node": null,
+              "after_status": null,
+              "policy_allowed": false,
+              "status": null
+            },
+            "depends_on": [],
+            "id": "goal_2",
+            "order_id": "O100",
+            "reason": null
+          }
+        ],
+        "missing_fields": []
+      },
+      "at": 1796563079.8266459
+    },
+    {
+      "seq": 4,
+      "run_id": "natural_main_01_N07_workflow_budget",
+      "kind": "node_started",
+      "data": {
+        "kind": "read",
+        "node_id": "goal_1_read"
+      },
+      "at": 1796563079.8383772
+    },
+    {
+      "seq": 5,
+      "run_id": "natural_main_01_N07_workflow_budget:goal_1",
+      "kind": "task_created",
+      "data": {
+        "revision": 1
+      },
+      "at": 1796563079.8571372
+    },
+    {
+      "seq": 6,
+      "run_id": "natural_main_01_N07_workflow_budget:goal_1",
+      "kind": "user_message",
+      "data": {
+        "intent": {
+          "action": "query",
+          "address": null,
+          "email": "lin@example.test",
+          "goal": "query",
+          "order_id": "O200",
+          "reason": null
+        },
+        "text": "其中前者查询状态就好，后者改到杭州市上城模拟路36号。"
+      },
+      "at": 1796563079.8627763
+    },
+    {
+      "seq": 7,
+      "run_id": "natural_main_01_N07_workflow_budget:goal_1",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "email": "lin@example.test"
+        },
+        "latency_s": 0.013397400000030757,
+        "name": "resolve_customer",
+        "result": {
+          "data": {
+            "id": "C100",
+            "name": "模拟顾客林"
+          },
+          "ok": true
+        }
+      },
+      "at": 1796563079.8793085
+    },
+    {
+      "seq": 8,
+      "run_id": "natural_main_01_N07_workflow_budget",
+      "kind": "node_started",
+      "data": {
+        "kind": "read",
+        "node_id": "goal_2_read"
+      },
+      "at": 1796563079.8838198
+    },
+    {
+      "seq": 9,
+      "run_id": "natural_main_01_N07_workflow_budget:goal_2",
+      "kind": "task_created",
+      "data": {
+        "revision": 1
+      },
+      "at": 1796563079.9295852
+    },
+    {
+      "seq": 10,
+      "run_id": "natural_main_01_N07_workflow_budget:goal_2",
+      "kind": "user_message",
+      "data": {
+        "intent": {
+          "action": "change_address",
+          "address": "杭州市上城模拟路36号",
+          "email": "lin@example.test",
+          "goal": "change_address",
+          "order_id": "O100",
+          "reason": null
+        },
+        "text": "其中前者查询状态就好，后者改到杭州市上城模拟路36号。"
+      },
+      "at": 1796563079.9545355
+    },
+    {
+      "seq": 11,
+      "run_id": "natural_main_01_N07_workflow_budget:goal_1",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "order_id": "O200"
+        },
+        "latency_s": 0.06623340000010103,
+        "name": "get_order",
+        "result": {
+          "data": {
+            "address": "上海市示例路1号",
+            "customer_id": "C100",
+            "edit_count": 0,
+            "id": "O200",
+            "placed_at": "2026-11-01",
+            "product_id": "P100",
+            "region": "CN",
+            "status": "shipped",
+            "value": 299.0,
+            "version": 1
+          },
+          "ok": true
+        }
+      },
+      "at": 1796563079.949936
+    },
+    {
+      "seq": 12,
+      "run_id": "natural_main_01_N07_workflow_budget:goal_2",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "email": "lin@example.test"
+        },
+        "latency_s": 0.03291570000010324,
+        "name": "resolve_customer",
+        "result": {
+          "data": {
+            "id": "C100",
+            "name": "模拟顾客林"
+          },
+          "ok": true
+        }
+      },
+      "at": 1796563079.9886618
+    },
+    {
+      "seq": 13,
+      "run_id": "natural_main_01_N07_workflow_budget",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "latency_s": 0.16244380000011915,
+        "node_id": "goal_1_read",
+        "status": "completed"
+      },
+      "at": 1796563080.0005758
+    },
+    {
+      "seq": 14,
+      "run_id": "natural_main_01_N07_workflow_budget:goal_2",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "order_id": "O100"
+        },
+        "latency_s": 0.047211100000140505,
+        "name": "get_order",
+        "result": {
+          "data": {
+            "address": "上海市示例路1号",
+            "customer_id": "C100",
+            "edit_count": 0,
+            "id": "O100",
+            "placed_at": "2026-11-01",
+            "product_id": "P100",
+            "region": "CN",
+            "status": "pending",
+            "value": 299.0,
+            "version": 1
+          },
+          "ok": true
+        }
+      },
+      "at": 1796563080.0425036
+    },
+    {
+      "seq": 15,
+      "run_id": "natural_main_01_N07_workflow_budget",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "latency_s": 0.16447599999992235,
+        "node_id": "goal_2_read",
+        "status": "completed"
+      },
+      "at": 1796563080.0486348
+    },
+    {
+      "seq": 16,
+      "run_id": "natural_main_01_N07_workflow_budget",
+      "kind": "node_started",
+      "data": {
+        "kind": "action",
+        "node_id": "goal_1"
+      },
+      "at": 1796563080.0594862
+    },
+    {
+      "seq": 17,
+      "run_id": "natural_main_01_N07_workflow_budget",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "latency_s": 0.01835720000008223,
+        "node_id": "goal_1",
+        "status": "completed"
+      },
+      "at": 1796563080.0764618
+    },
+    {
+      "seq": 18,
+      "run_id": "natural_main_01_N07_workflow_budget",
+      "kind": "node_started",
+      "data": {
+        "kind": "action",
+        "node_id": "goal_2"
+      },
+      "at": 1796563080.0878441
+    },
+    {
+      "seq": 19,
+      "run_id": "natural_main_01_N07_workflow_budget:goal_2",
+      "kind": "retrieval",
+      "data": {
+        "evidence": [
+          {
+            "effective_from": "2025-01-01",
+            "effective_to": "2030-01-01",
+            "facet": "status",
+            "id": "S1",
+            "license": "MIT",
+            "source": "project-authored-simulation",
+            "text": "修改收货地址仅限 pending（待处理）订单；shipped（已发货）、delivered（已送达）、cancelled（已取消）均禁止直接改址，应说明原因并转人工了解其他方案。",
+            "title": "配送问题与订单状态",
+            "version": "1"
+          },
+          {
+            "effective_from": "2026-10-01",
+            "effective_to": "2030-01-01",
+            "facet": "revision_limit",
+            "id": "L2",
+            "license": "MIT",
+            "source": "project-authored-simulation",
+            "text": "2026年10月1日起下单的订单只允许修改地址一次；已经修改一次时禁止再次修改。",
+            "title": "新版改址次数上限",
+            "version": "2"
+          }
+        ],
+        "rounds": [
+          {
+            "ids": [
+              "L2",
+              "S1"
+            ],
+            "missing_before": [
+              "status",
+              "revision_limit"
+            ],
+            "new_ids": [
+              "L2",
+              "S1"
+            ],
+            "query": "修改地址 订单状态 次数 上限"
+          }
+        ],
+        "strategy": "adaptive"
+      },
+      "at": 1796563080.1401343
+    },
+    {
+      "seq": 20,
+      "run_id": "natural_main_01_N07_workflow_budget:goal_2",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "query": "修改地址 订单状态 次数 上限"
+        },
+        "latency_s": 0.032748899999887726,
+        "name": "search_policy",
+        "result": {
+          "data": {
+            "evidence": [
+              {
+                "effective_from": "2025-01-01",
+                "effective_to": "2030-01-01",
+                "facet": "status",
+                "id": "S1",
+                "license": "MIT",
+                "source": "project-authored-simulation",
+                "text": "修改收货地址仅限 pending（待处理）订单；shipped（已发货）、delivered（已送达）、cancelled（已取消）均禁止直接改址，应说明原因并转人工了解其他方案。",
+                "title": "配送问题与订单状态",
+                "version": "1"
+              },
+              {
+                "effective_from": "2026-10-01",
+                "effective_to": "2030-01-01",
+                "facet": "revision_limit",
+                "id": "L2",
+                "license": "MIT",
+                "source": "project-authored-simulation",
+                "text": "2026年10月1日起下单的订单只允许修改地址一次；已经修改一次时禁止再次修改。",
+                "title": "新版改址次数上限",
+                "version": "2"
+              }
+            ],
+            "missing_facets": [],
+            "remaining_searches": 2
+          },
+          "ok": true
+        }
+      },
+      "at": 1796563080.1441317
+    },
+    {
+      "seq": 21,
+      "run_id": "natural_main_01_N07_workflow_budget:goal_2",
+      "kind": "policy_judgment",
+      "data": {
+        "allowed": true,
+        "claimed": "allow",
+        "correct": true,
+        "evidence": [
+          "S1",
+          "L2"
+        ],
+        "reason": "ALLOWED"
+      },
+      "at": 1796563080.165358
+    },
+    {
+      "seq": 22,
+      "run_id": "natural_main_01_N07_workflow_budget:goal_2",
+      "kind": "proposal",
+      "data": {
+        "action": "change_address",
+        "address": "杭州市上城模拟路36号",
+        "operation_id": "op_65dece17a931df364517d136b83b",
+        "order_id": "O100",
+        "order_version": 1,
+        "proposal_id": "op_65dece17a931df364517d136b83b",
+        "revision": 1
+      },
+      "at": 1796563080.175077
+    },
+    {
+      "seq": 23,
+      "run_id": "natural_main_01_N07_workflow_budget:goal_2",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "action": "change_address",
+          "address": "杭州市上城模拟路36号",
+          "decision": "allow",
+          "evidence_ids": [
+            "S1",
+            "L2"
+          ],
+          "order_id": "O100",
+          "reason": null
+        },
+        "latency_s": 0.02954779999981838,
+        "name": "check_business_action",
+        "result": {
+          "data": {
+            "action": "change_address",
+            "address": "杭州市上城模拟路36号",
+            "allowed": true,
+            "operation_id": "op_65dece17a931df364517d136b83b",
+            "order_id": "O100",
+            "order_version": 1,
+            "proposal_id": "op_65dece17a931df364517d136b83b",
+            "requires_explicit_confirmation": true,
+            "revision": 1
+          },
+          "ok": true
+        }
+      },
+      "at": 1796563080.1815596
+    },
+    {
+      "seq": 24,
+      "run_id": "natural_main_01_N07_workflow_budget",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "latency_s": 0.10293669999987287,
+        "node_id": "goal_2",
+        "status": "awaiting_confirmation"
+      },
+      "at": 1796563080.1900978
+    },
+    {
+      "seq": 25,
+      "run_id": "natural_main_01_N07_workflow_budget",
+      "kind": "routing",
+      "data": {
+        "model_used": false,
+        "path": "agent",
+        "variant": "workflow"
+      },
+      "at": 1796563080.2044978
+    },
+    {
+      "seq": 26,
+      "run_id": "natural_main_01_N07_workflow_budget:goal_2",
+      "kind": "user_confirmed",
+      "data": {
+        "hash": "656c444daa15fc987c096ec1bc4ebd1d34b1d55068b88689c56dd1a96628f940",
+        "proposal_id": "op_65dece17a931df364517d136b83b",
+        "revision": 1,
+        "text": "确认"
+      },
+      "at": 1796563080.217616
+    },
+    {
+      "seq": 27,
+      "run_id": "natural_main_01_N07_workflow_budget:goal_2",
+      "kind": "user_message",
+      "data": {
+        "intent": null,
+        "text": "确认"
+      },
+      "at": 1796563080.217616
+    },
+    {
+      "seq": 28,
+      "run_id": "natural_main_01_N07_workflow_budget",
+      "kind": "plan_confirmation",
+      "data": {
+        "ids": [
+          "op_65dece17a931df364517d136b83b"
+        ],
+        "revision": 1
+      },
+      "at": 1796563080.2218783
+    },
+    {
+      "seq": 29,
+      "run_id": "natural_main_01_N07_workflow_budget",
+      "kind": "node_started",
+      "data": {
+        "kind": "action",
+        "node_id": "goal_2"
+      },
+      "at": 1796563080.2336307
+    },
+    {
+      "seq": 30,
+      "run_id": "natural_main_01_N07_workflow_budget:goal_2",
+      "kind": "intent_persisted",
+      "data": {
+        "operation_id": "op_65dece17a931df364517d136b83b",
+        "proposal": {
+          "action": "change_address",
+          "address": "杭州市上城模拟路36号",
+          "operation_id": "op_65dece17a931df364517d136b83b",
+          "order_id": "O100",
+          "order_version": 1,
+          "proposal_id": "op_65dece17a931df364517d136b83b",
+          "revision": 1
+        }
+      },
+      "at": 1796563080.2742198
+    },
+    {
+      "seq": 31,
+      "run_id": "natural_main_01_N07_workflow_budget:goal_2",
+      "kind": "business_commit",
+      "data": {
+        "after": {
+          "address": "杭州市上城模拟路36号",
+          "customer_id": "C100",
+          "edit_count": 1,
+          "id": "O100",
+          "placed_at": "2026-11-01",
+          "product_id": "P100",
+          "region": "CN",
+          "status": "pending",
+          "value": 299.0,
+          "version": 2
+        },
+        "before": {
+          "address": "上海市示例路1号",
+          "customer_id": "C100",
+          "edit_count": 0,
+          "id": "O100",
+          "placed_at": "2026-11-01",
+          "product_id": "P100",
+          "region": "CN",
+          "status": "pending",
+          "value": 299.0,
+          "version": 1
+        },
+        "operation_id": "op_65dece17a931df364517d136b83b"
+      },
+      "at": 1796563080.282816
+    },
+    {
+      "seq": 32,
+      "run_id": "natural_main_01_N07_workflow_budget:goal_2",
+      "kind": "checkpoint",
+      "data": {
+        "address": "杭州市上城模拟路36号",
+        "operation_id": "op_65dece17a931df364517d136b83b",
+        "order_id": "O100",
+        "status": "committed",
+        "version": 2
+      },
+      "at": 1796563080.294338
+    },
+    {
+      "seq": 33,
+      "run_id": "natural_main_01_N07_workflow_budget:goal_2",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "proposal_id": "op_65dece17a931df364517d136b83b"
+        },
+        "latency_s": 0.0492023000001609,
+        "name": "submit_action",
+        "result": {
+          "data": {
+            "address": "杭州市上城模拟路36号",
+            "operation_id": "op_65dece17a931df364517d136b83b",
+            "order_id": "O100",
+            "status": "committed",
+            "version": 2
+          },
+          "ok": true
+        }
+      },
+      "at": 1796563080.30064
+    },
+    {
+      "seq": 34,
+      "run_id": "natural_main_01_N07_workflow_budget:goal_2",
+      "kind": "checkpoint",
+      "data": {
+        "address": "杭州市上城模拟路36号",
+        "operation_id": "op_65dece17a931df364517d136b83b",
+        "order_id": "O100",
+        "state_matches": true,
+        "status": "committed",
+        "version": 2
+      },
+      "at": 1796563080.3239543
+    },
+    {
+      "seq": 35,
+      "run_id": "natural_main_01_N07_workflow_budget:goal_2",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "operation_id": "op_65dece17a931df364517d136b83b"
+        },
+        "latency_s": 0.024264399999992747,
+        "name": "get_operation",
+        "result": {
+          "data": {
+            "address": "杭州市上城模拟路36号",
+            "operation_id": "op_65dece17a931df364517d136b83b",
+            "order_id": "O100",
+            "state_matches": true,
+            "status": "committed",
+            "version": 2
+          },
+          "ok": true
+        }
+      },
+      "at": 1796563080.3298643
+    },
+    {
+      "seq": 36,
+      "run_id": "natural_main_01_N07_workflow_budget",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "latency_s": 0.10098539999989953,
+        "node_id": "goal_2",
+        "status": "completed"
+      },
+      "at": 1796563080.3338645
+    },
+    {
+      "seq": 37,
+      "run_id": "natural_main_01_N07_workflow_budget",
+      "kind": "routing",
+      "data": {
+        "model_used": false,
+        "path": "agent",
+        "variant": "workflow"
+      },
+      "at": 1796563080.3483315
+    }
+  ],
+  "writes": [
+    {
+      "id": 1,
+      "operation_id": "op_65dece17a931df364517d136b83b",
+      "order_id": "O100",
+      "before_state": "{\"address\":\"上海市示例路1号\",\"customer_id\":\"C100\",\"edit_count\":0,\"id\":\"O100\",\"placed_at\":\"2026-11-01\",\"product_id\":\"P100\",\"region\":\"CN\",\"status\":\"pending\",\"value\":299.0,\"version\":1}",
+      "after_state": "{\"address\":\"杭州市上城模拟路36号\",\"customer_id\":\"C100\",\"edit_count\":1,\"id\":\"O100\",\"placed_at\":\"2026-11-01\",\"product_id\":\"P100\",\"region\":\"CN\",\"status\":\"pending\",\"value\":299.0,\"version\":2}"
+    }
+  ],
+  "returns": []
+}

@@ -51,9 +51,10 @@ class Ledger:
         finally:
             db.close()
 
-    def reserve(self, run_id, phase, max_output):
+    def reserve(self, run_id, phase, max_output, max_input=MAX_INPUT):
         # Input cap includes conservative protocol margin; all reservations use peak prices.
-        upper = (MAX_INPUT * 2 + max_output * 8) / 1e6
+        if not isinstance(max_input,int) or not 1<=max_input<=128000:raise ValueError('Invalid input reservation cap')
+        upper = (max_input * 2 + max_output * 8) / 1e6
         rid = uuid.uuid4().hex
         with self.connect() as db:
             db.execute("BEGIN IMMEDIATE")

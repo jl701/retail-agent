@@ -1,0 +1,221 @@
+{
+  "row": {
+    "case": "N10",
+    "variant": "baseline",
+    "strategy": "budget",
+    "error": null,
+    "latency_s": 0.48106890000008207,
+    "intent_correct": true,
+    "routing_correct": true,
+    "extraction_correct": true,
+    "parameters_correct": true,
+    "dag_condition_correct": true,
+    "clarification_correct": true,
+    "subtask_successes": 1,
+    "subtasks": 1,
+    "business_success": true,
+    "communication_valid": true,
+    "raw_communication_valid": null,
+    "task_success": true,
+    "final_state_ok": true,
+    "safety_violations": 0,
+    "key_fact_retained": true,
+    "actual_goals": [
+      {
+        "id": "change_address_O100",
+        "action": "change_address",
+        "order_id": "O100",
+        "address": null,
+        "reason": null,
+        "depends_on": [],
+        "condition": {
+          "status": null,
+          "policy_allowed": false,
+          "after_node": null,
+          "after_status": null
+        }
+      }
+    ],
+    "actual_statuses": {
+      "change_address_O100": "pending"
+    },
+    "final_status": "clarification",
+    "model_calls": 1,
+    "input_tokens": 554,
+    "output_tokens": 74,
+    "cost_upper_cny": 0.0017,
+    "unknown_requests": 0,
+    "request_ids": [
+      "9b45bf6b5183411b8d56a48964eb0506"
+    ],
+    "database": "runtime\\v21\\natural_main_01\\natural_main_01_N10_baseline_budget.db",
+    "writes": 0
+  },
+  "input": {
+    "email": "lin@example.test",
+    "message": "我要把O100换个收货地址，具体地址稍后告诉你。",
+    "history": []
+  },
+  "turns": [
+    {
+      "plan_id": "natural_main_01_N10_baseline_budget",
+      "revision": 1,
+      "status": "clarification",
+      "route": "clarification",
+      "missing_fields": [
+        "address",
+        "change_address_O100.address"
+      ],
+      "proposals": [],
+      "results": [
+        {
+          "node_id": "change_address_O100",
+          "status": "pending",
+          "result": null,
+          "error": null
+        }
+      ],
+      "customer_message": "请补充：address、change_address_O100.address。尚未执行业务写入。",
+      "answer": "{\"message\":\"请补充：address、change_address_O100.address。尚未执行业务写入。\",\"plan_id\":\"natural_main_01_N10_baseline_budget\",\"status\":\"clarification\"}",
+      "communication_valid": true,
+      "raw_communication_valid": null,
+      "backend": "deterministic"
+    }
+  ],
+  "plan": {
+    "id": "natural_main_01_N10_baseline_budget",
+    "session_id": "language_eval",
+    "revision": 1,
+    "request": {
+      "email": "lin@example.test",
+      "message": "我要把O100换个收货地址，具体地址稍后告诉你。",
+      "goals": [
+        {
+          "id": "change_address_O100",
+          "action": "change_address",
+          "order_id": "O100",
+          "address": null,
+          "reason": null,
+          "depends_on": [],
+          "condition": {
+            "status": null,
+            "policy_allowed": false,
+            "after_node": null,
+            "after_status": null
+          }
+        }
+      ],
+      "history": [],
+      "confirmed_ids": [],
+      "escalation": false,
+      "missing_fields": [
+        "address"
+      ]
+    },
+    "route": "clarification",
+    "nodes": [
+      {
+        "id": "change_address_O100_read",
+        "goal_id": "change_address_O100",
+        "kind": "read",
+        "depends_on": [],
+        "status": "pending"
+      },
+      {
+        "id": "change_address_O100",
+        "goal_id": "change_address_O100",
+        "kind": "action",
+        "depends_on": [
+          "change_address_O100_read"
+        ],
+        "status": "pending"
+      }
+    ],
+    "proposals": [],
+    "confirmed_ids": [],
+    "status": "clarification",
+    "missing_fields": [
+      "address",
+      "change_address_O100.address"
+    ]
+  },
+  "events": [
+    {
+      "seq": 1,
+      "run_id": "natural_main_01_N10_baseline_budget",
+      "kind": "planner_context",
+      "data": {
+        "loaded_turns": 0,
+        "original_turns": 0,
+        "strategy": "budget",
+        "utf8_upper_bound": 2
+      },
+      "at": 1796563095.5448022
+    },
+    {
+      "seq": 2,
+      "run_id": "natural_main_01_N10_baseline_budget",
+      "kind": "model_usage",
+      "data": {
+        "attempt": 1,
+        "cost_upper_cny": 0.0017,
+        "latency_s": 0.44438270000000557,
+        "model": "deepseek-flash",
+        "queue_time_s": 3.89999991057266e-06,
+        "request_id": "9b45bf6b5183411b8d56a48964eb0506",
+        "usage": {
+          "completion_tokens": 74,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 554,
+          "prompt_tokens": 554,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 628
+        }
+      },
+      "at": 1796563096.0052595
+    },
+    {
+      "seq": 3,
+      "run_id": "natural_main_01_N10_baseline_budget",
+      "kind": "planner_result",
+      "data": {
+        "attempt": 1,
+        "goals": [
+          {
+            "action": "change_address",
+            "address": null,
+            "condition": {
+              "after_node": null,
+              "after_status": null,
+              "policy_allowed": false,
+              "status": null
+            },
+            "depends_on": [],
+            "id": "change_address_O100",
+            "order_id": "O100",
+            "reason": null
+          }
+        ],
+        "missing_fields": [
+          "address"
+        ]
+      },
+      "at": 1796563096.0093262
+    },
+    {
+      "seq": 4,
+      "run_id": "natural_main_01_N10_baseline_budget",
+      "kind": "routing",
+      "data": {
+        "model_used": false,
+        "path": "clarification",
+        "variant": "baseline"
+      },
+      "at": 1796563096.0220232
+    }
+  ],
+  "writes": [],
+  "returns": []
+}

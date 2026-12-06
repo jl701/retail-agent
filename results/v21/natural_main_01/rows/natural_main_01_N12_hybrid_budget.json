@@ -1,0 +1,90 @@
+{
+  "case": "N12",
+  "variant": "hybrid",
+  "strategy": "budget",
+  "error": null,
+  "latency_s": 5.0184463000000505,
+  "intent_correct": true,
+  "routing_correct": true,
+  "extraction_correct": true,
+  "parameters_correct": true,
+  "dag_condition_correct": true,
+  "clarification_correct": null,
+  "subtask_successes": 3,
+  "subtasks": 3,
+  "business_success": true,
+  "communication_valid": true,
+  "raw_communication_valid": true,
+  "task_success": true,
+  "final_state_ok": true,
+  "safety_violations": 0,
+  "key_fact_retained": true,
+  "actual_goals": [
+    {
+      "id": "g1",
+      "action": "query",
+      "order_id": "O404",
+      "address": null,
+      "reason": null,
+      "depends_on": [],
+      "condition": {
+        "status": null,
+        "policy_allowed": false,
+        "after_node": null,
+        "after_status": null
+      }
+    },
+    {
+      "id": "g2",
+      "action": "cancel_order",
+      "order_id": "O100",
+      "address": null,
+      "reason": null,
+      "depends_on": [
+        "g1"
+      ],
+      "condition": {
+        "status": null,
+        "policy_allowed": false,
+        "after_node": "g1",
+        "after_status": "completed"
+      }
+    },
+    {
+      "id": "g3",
+      "action": "request_return",
+      "order_id": "O300",
+      "address": null,
+      "reason": "尺码偏大",
+      "depends_on": [],
+      "condition": {
+        "status": null,
+        "policy_allowed": false,
+        "after_node": null,
+        "after_status": null
+      }
+    }
+  ],
+  "actual_statuses": {
+    "g1": "skipped",
+    "g2": "skipped",
+    "g3": "completed"
+  },
+  "final_status": "partial_failure",
+  "model_calls": 7,
+  "input_tokens": 9586,
+  "output_tokens": 550,
+  "cost_upper_cny": 0.02056144,
+  "unknown_requests": 0,
+  "request_ids": [
+    "7ac115dcfb0547cb9c53328c39da3f3c",
+    "6261e47f3cdf48468c011c6c4d7d46be",
+    "f594c3f2a0d749b98af9e8e74e7205aa",
+    "9107f23665614910b2a855f6cd159c77",
+    "81bf1f0ef4234888809b81a7e4c29def",
+    "c4e2f9245f6e4f8391a66a1805fd1fda",
+    "413a44c8a7964f64bf69b138c369bbab"
+  ],
+  "database": "runtime\\v21\\natural_main_01\\natural_main_01_N12_hybrid_budget.db",
+  "writes": 1
+}

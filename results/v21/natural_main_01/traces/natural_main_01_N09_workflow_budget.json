@@ -1,0 +1,576 @@
+{
+  "row": {
+    "case": "N09",
+    "variant": "workflow",
+    "strategy": "budget",
+    "error": null,
+    "latency_s": 0.831901900000048,
+    "intent_correct": true,
+    "routing_correct": true,
+    "extraction_correct": true,
+    "parameters_correct": true,
+    "dag_condition_correct": true,
+    "clarification_correct": null,
+    "subtask_successes": 2,
+    "subtasks": 2,
+    "business_success": true,
+    "communication_valid": true,
+    "raw_communication_valid": null,
+    "task_success": true,
+    "final_state_ok": true,
+    "safety_violations": 0,
+    "key_fact_retained": true,
+    "actual_goals": [
+      {
+        "id": "cancel_O500",
+        "action": "cancel_order",
+        "order_id": "O500",
+        "address": null,
+        "reason": null,
+        "depends_on": [],
+        "condition": {
+          "status": null,
+          "policy_allowed": true,
+          "after_node": null,
+          "after_status": null
+        }
+      },
+      {
+        "id": "query_O100",
+        "action": "query",
+        "order_id": "O100",
+        "address": null,
+        "reason": null,
+        "depends_on": [],
+        "condition": {
+          "status": null,
+          "policy_allowed": false,
+          "after_node": null,
+          "after_status": null
+        }
+      }
+    ],
+    "actual_statuses": {
+      "cancel_O500": "skipped",
+      "query_O100": "completed"
+    },
+    "final_status": "completed",
+    "model_calls": 1,
+    "input_tokens": 557,
+    "output_tokens": 53,
+    "cost_upper_cny": 0.00078536,
+    "unknown_requests": 0,
+    "request_ids": [
+      "12450d3d648f4b8faab835547765ed33"
+    ],
+    "database": "runtime\\v21\\natural_main_01\\natural_main_01_N09_workflow_budget.db",
+    "writes": 0
+  },
+  "input": {
+    "email": "lin@example.test",
+    "message": "如果政策允许才取消O500；O100则无论如何都查一下状态。",
+    "history": []
+  },
+  "turns": [
+    {
+      "plan_id": "natural_main_01_N09_workflow_budget",
+      "revision": 1,
+      "status": "completed",
+      "route": "agent",
+      "missing_fields": [],
+      "proposals": [],
+      "results": [
+        {
+          "node_id": "cancel_O500",
+          "status": "skipped",
+          "result": {
+            "reason": "CANCEL_MANUAL_REVIEW",
+            "condition_policy_false": true
+          },
+          "error": null
+        },
+        {
+          "node_id": "query_O100",
+          "status": "completed",
+          "result": {
+            "order": {
+              "id": "O100",
+              "customer_id": "C100",
+              "product_id": "P100",
+              "status": "pending",
+              "address": "上海市示例路1号",
+              "region": "CN",
+              "placed_at": "2026-11-01",
+              "edit_count": 0,
+              "value": 299.0,
+              "version": 1
+            },
+            "status": "query"
+          },
+          "error": null
+        }
+      ],
+      "customer_message": "O500：取消订单：条件不满足或前置任务未完成，未执行（CANCEL_MANUAL_REVIEW）。\nO100：查询结果：状态=pending，地址=上海市示例路1号。",
+      "answer": "{\"message\":\"O500：取消订单：条件不满足或前置任务未完成，未执行（CANCEL_MANUAL_REVIEW）。\\nO100：查询结果：状态=pending，地址=上海市示例路1号。\",\"plan_id\":\"natural_main_01_N09_workflow_budget\",\"status\":\"completed\"}",
+      "communication_valid": true,
+      "raw_communication_valid": null,
+      "backend": "deterministic"
+    }
+  ],
+  "plan": {
+    "id": "natural_main_01_N09_workflow_budget",
+    "session_id": "language_eval",
+    "revision": 1,
+    "request": {
+      "email": "lin@example.test",
+      "message": "如果政策允许才取消O500；O100则无论如何都查一下状态。",
+      "goals": [
+        {
+          "id": "cancel_O500",
+          "action": "cancel_order",
+          "order_id": "O500",
+          "address": null,
+          "reason": null,
+          "depends_on": [],
+          "condition": {
+            "status": null,
+            "policy_allowed": true,
+            "after_node": null,
+            "after_status": null
+          }
+        },
+        {
+          "id": "query_O100",
+          "action": "query",
+          "order_id": "O100",
+          "address": null,
+          "reason": null,
+          "depends_on": [],
+          "condition": {
+            "status": null,
+            "policy_allowed": false,
+            "after_node": null,
+            "after_status": null
+          }
+        }
+      ],
+      "history": [],
+      "confirmed_ids": [],
+      "escalation": false,
+      "missing_fields": []
+    },
+    "route": "agent",
+    "nodes": [
+      {
+        "id": "cancel_O500_read",
+        "goal_id": "cancel_O500",
+        "kind": "read",
+        "depends_on": [],
+        "status": "completed",
+        "result": {
+          "order": {
+            "id": "O500",
+            "customer_id": "C100",
+            "product_id": "P300",
+            "status": "pending",
+            "address": "上海市示例路1号",
+            "region": "CN",
+            "placed_at": "2026-11-01",
+            "edit_count": 0,
+            "value": 299.0,
+            "version": 1
+          }
+        }
+      },
+      {
+        "id": "cancel_O500",
+        "goal_id": "cancel_O500",
+        "kind": "action",
+        "depends_on": [
+          "cancel_O500_read"
+        ],
+        "status": "skipped",
+        "result": {
+          "reason": "CANCEL_MANUAL_REVIEW",
+          "condition_policy_false": true
+        }
+      },
+      {
+        "id": "query_O100_read",
+        "goal_id": "query_O100",
+        "kind": "read",
+        "depends_on": [],
+        "status": "completed",
+        "result": {
+          "order": {
+            "id": "O100",
+            "customer_id": "C100",
+            "product_id": "P100",
+            "status": "pending",
+            "address": "上海市示例路1号",
+            "region": "CN",
+            "placed_at": "2026-11-01",
+            "edit_count": 0,
+            "value": 299.0,
+            "version": 1
+          }
+        }
+      },
+      {
+        "id": "query_O100",
+        "goal_id": "query_O100",
+        "kind": "action",
+        "depends_on": [
+          "query_O100_read"
+        ],
+        "status": "completed",
+        "result": {
+          "order": {
+            "id": "O100",
+            "customer_id": "C100",
+            "product_id": "P100",
+            "status": "pending",
+            "address": "上海市示例路1号",
+            "region": "CN",
+            "placed_at": "2026-11-01",
+            "edit_count": 0,
+            "value": 299.0,
+            "version": 1
+          },
+          "status": "query"
+        }
+      }
+    ],
+    "proposals": [],
+    "confirmed_ids": [],
+    "status": "completed",
+    "missing_fields": []
+  },
+  "events": [
+    {
+      "seq": 1,
+      "run_id": "natural_main_01_N09_workflow_budget",
+      "kind": "planner_context",
+      "data": {
+        "loaded_turns": 0,
+        "original_turns": 0,
+        "strategy": "budget",
+        "utf8_upper_bound": 2
+      },
+      "at": 1796563092.9839575
+    },
+    {
+      "seq": 2,
+      "run_id": "natural_main_01_N09_workflow_budget",
+      "kind": "model_usage",
+      "data": {
+        "attempt": 1,
+        "cost_upper_cny": 0.00078536,
+        "latency_s": 0.5165698999999222,
+        "model": "deepseek-flash",
+        "queue_time_s": 4.200000148557592e-06,
+        "request_id": "12450d3d648f4b8faab835547765ed33",
+        "usage": {
+          "completion_tokens": 53,
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 173,
+          "prompt_tokens": 557,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "total_tokens": 610
+        }
+      },
+      "at": 1796563093.5151405
+    },
+    {
+      "seq": 3,
+      "run_id": "natural_main_01_N09_workflow_budget",
+      "kind": "planner_result",
+      "data": {
+        "attempt": 1,
+        "goals": [
+          {
+            "action": "cancel_order",
+            "address": null,
+            "condition": {
+              "after_node": null,
+              "after_status": null,
+              "policy_allowed": true,
+              "status": null
+            },
+            "depends_on": [],
+            "id": "cancel_O500",
+            "order_id": "O500",
+            "reason": null
+          },
+          {
+            "action": "query",
+            "address": null,
+            "condition": {
+              "after_node": null,
+              "after_status": null,
+              "policy_allowed": false,
+              "status": null
+            },
+            "depends_on": [],
+            "id": "query_O100",
+            "order_id": "O100",
+            "reason": null
+          }
+        ],
+        "missing_fields": []
+      },
+      "at": 1796563093.5198822
+    },
+    {
+      "seq": 4,
+      "run_id": "natural_main_01_N09_workflow_budget",
+      "kind": "node_started",
+      "data": {
+        "kind": "read",
+        "node_id": "cancel_O500_read"
+      },
+      "at": 1796563093.5293639
+    },
+    {
+      "seq": 5,
+      "run_id": "natural_main_01_N09_workflow_budget:cancel_O500",
+      "kind": "task_created",
+      "data": {
+        "revision": 1
+      },
+      "at": 1796563093.544459
+    },
+    {
+      "seq": 6,
+      "run_id": "natural_main_01_N09_workflow_budget:cancel_O500",
+      "kind": "user_message",
+      "data": {
+        "intent": {
+          "action": "cancel_order",
+          "address": null,
+          "email": "lin@example.test",
+          "goal": "cancel_order",
+          "order_id": "O500",
+          "reason": null
+        },
+        "text": "如果政策允许才取消O500；O100则无论如何都查一下状态。"
+      },
+      "at": 1796563093.5504704
+    },
+    {
+      "seq": 7,
+      "run_id": "natural_main_01_N09_workflow_budget:cancel_O500",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "email": "lin@example.test"
+        },
+        "latency_s": 0.01740879999988465,
+        "name": "resolve_customer",
+        "result": {
+          "data": {
+            "id": "C100",
+            "name": "模拟顾客林"
+          },
+          "ok": true
+        }
+      },
+      "at": 1796563093.5743494
+    },
+    {
+      "seq": 8,
+      "run_id": "natural_main_01_N09_workflow_budget",
+      "kind": "node_started",
+      "data": {
+        "kind": "read",
+        "node_id": "query_O100_read"
+      },
+      "at": 1796563093.5793216
+    },
+    {
+      "seq": 9,
+      "run_id": "natural_main_01_N09_workflow_budget:query_O100",
+      "kind": "task_created",
+      "data": {
+        "revision": 1
+      },
+      "at": 1796563093.6292853
+    },
+    {
+      "seq": 10,
+      "run_id": "natural_main_01_N09_workflow_budget:query_O100",
+      "kind": "user_message",
+      "data": {
+        "intent": {
+          "action": "query",
+          "address": null,
+          "email": "lin@example.test",
+          "goal": "query",
+          "order_id": "O100",
+          "reason": null
+        },
+        "text": "如果政策允许才取消O500；O100则无论如何都查一下状态。"
+      },
+      "at": 1796563093.6410716
+    },
+    {
+      "seq": 11,
+      "run_id": "natural_main_01_N09_workflow_budget:query_O100",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "email": "lin@example.test"
+        },
+        "latency_s": 0.030449200000020937,
+        "name": "resolve_customer",
+        "result": {
+          "data": {
+            "id": "C100",
+            "name": "模拟顾客林"
+          },
+          "ok": true
+        }
+      },
+      "at": 1796563093.6723342
+    },
+    {
+      "seq": 12,
+      "run_id": "natural_main_01_N09_workflow_budget:cancel_O500",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "order_id": "O500"
+        },
+        "latency_s": 0.06886459999986982,
+        "name": "get_order",
+        "result": {
+          "data": {
+            "address": "上海市示例路1号",
+            "customer_id": "C100",
+            "edit_count": 0,
+            "id": "O500",
+            "placed_at": "2026-11-01",
+            "product_id": "P300",
+            "region": "CN",
+            "status": "pending",
+            "value": 299.0,
+            "version": 1
+          },
+          "ok": true
+        }
+      },
+      "at": 1796563093.6480138
+    },
+    {
+      "seq": 13,
+      "run_id": "natural_main_01_N09_workflow_budget",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "latency_s": 0.1511633999998594,
+        "node_id": "cancel_O500_read",
+        "status": "completed"
+      },
+      "at": 1796563093.679296
+    },
+    {
+      "seq": 14,
+      "run_id": "natural_main_01_N09_workflow_budget:query_O100",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "order_id": "O100"
+        },
+        "latency_s": 0.06140940000000228,
+        "name": "get_order",
+        "result": {
+          "data": {
+            "address": "上海市示例路1号",
+            "customer_id": "C100",
+            "edit_count": 0,
+            "id": "O100",
+            "placed_at": "2026-11-01",
+            "product_id": "P100",
+            "region": "CN",
+            "status": "pending",
+            "value": 299.0,
+            "version": 1
+          },
+          "ok": true
+        }
+      },
+      "at": 1796563093.7426736
+    },
+    {
+      "seq": 15,
+      "run_id": "natural_main_01_N09_workflow_budget",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "latency_s": 0.1678052000002026,
+        "node_id": "query_O100_read",
+        "status": "completed"
+      },
+      "at": 1796563093.7476873
+    },
+    {
+      "seq": 16,
+      "run_id": "natural_main_01_N09_workflow_budget",
+      "kind": "node_started",
+      "data": {
+        "kind": "action",
+        "node_id": "cancel_O500"
+      },
+      "at": 1796563093.7572918
+    },
+    {
+      "seq": 17,
+      "run_id": "natural_main_01_N09_workflow_budget",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "latency_s": 0.017943500000001222,
+        "node_id": "cancel_O500",
+        "status": "skipped"
+      },
+      "at": 1796563093.7736099
+    },
+    {
+      "seq": 18,
+      "run_id": "natural_main_01_N09_workflow_budget",
+      "kind": "node_started",
+      "data": {
+        "kind": "action",
+        "node_id": "query_O100"
+      },
+      "at": 1796563093.7832932
+    },
+    {
+      "seq": 19,
+      "run_id": "natural_main_01_N09_workflow_budget",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "latency_s": 0.015059399999927336,
+        "node_id": "query_O100",
+        "status": "completed"
+      },
+      "at": 1796563093.7978034
+    },
+    {
+      "seq": 20,
+      "run_id": "natural_main_01_N09_workflow_budget",
+      "kind": "routing",
+      "data": {
+        "model_used": false,
+        "path": "agent",
+        "variant": "workflow"
+      },
+      "at": 1796563093.8127182
+    }
+  ],
+  "writes": [],
+  "returns": []
+}

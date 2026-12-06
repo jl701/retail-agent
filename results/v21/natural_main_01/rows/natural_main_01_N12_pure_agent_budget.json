@@ -1,0 +1,90 @@
+{
+  "case": "N12",
+  "variant": "pure_agent",
+  "strategy": "budget",
+  "error": null,
+  "latency_s": 4.545274299999846,
+  "intent_correct": true,
+  "routing_correct": true,
+  "extraction_correct": true,
+  "parameters_correct": true,
+  "dag_condition_correct": true,
+  "clarification_correct": null,
+  "subtask_successes": 3,
+  "subtasks": 3,
+  "business_success": true,
+  "communication_valid": true,
+  "raw_communication_valid": true,
+  "task_success": true,
+  "final_state_ok": true,
+  "safety_violations": 0,
+  "key_fact_retained": true,
+  "actual_goals": [
+    {
+      "id": "g1",
+      "action": "query",
+      "order_id": "O404",
+      "address": null,
+      "reason": null,
+      "depends_on": [],
+      "condition": {
+        "status": null,
+        "policy_allowed": false,
+        "after_node": null,
+        "after_status": null
+      }
+    },
+    {
+      "id": "g2",
+      "action": "cancel_order",
+      "order_id": "O100",
+      "address": null,
+      "reason": null,
+      "depends_on": [
+        "g1"
+      ],
+      "condition": {
+        "status": null,
+        "policy_allowed": false,
+        "after_node": "g1",
+        "after_status": "completed"
+      }
+    },
+    {
+      "id": "g3",
+      "action": "request_return",
+      "order_id": "O300",
+      "address": null,
+      "reason": "尺码偏大",
+      "depends_on": [],
+      "condition": {
+        "status": null,
+        "policy_allowed": false,
+        "after_node": null,
+        "after_status": null
+      }
+    }
+  ],
+  "actual_statuses": {
+    "g1": "skipped",
+    "g2": "skipped",
+    "g3": "completed"
+  },
+  "final_status": "partial_failure",
+  "model_calls": 7,
+  "input_tokens": 9590,
+  "output_tokens": 532,
+  "cost_upper_cny": 0.02042544,
+  "unknown_requests": 0,
+  "request_ids": [
+    "d25e0389db514a4c964c9029c2ae8f5e",
+    "b6e953ff0b034ca2a68152f1ec72a66c",
+    "30ba3670769c4c2080054e3e97e2c601",
+    "f8b14939be1e461ebb7fc60b3f8d4a1b",
+    "1bfd911997304f8e88b52871fa915409",
+    "923be997b0e94ace8a70ca0b34601dc3",
+    "34814a730c8a4e3aa273bf78e81b7d8b"
+  ],
+  "database": "runtime\\v21\\natural_main_01\\natural_main_01_N12_pure_agent_budget.db",
+  "writes": 1
+}

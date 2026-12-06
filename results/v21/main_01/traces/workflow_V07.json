@@ -1,0 +1,640 @@
+{
+  "row": {
+    "task_id": "V07",
+    "title": "取消未发货生鲜订单",
+    "variant": "workflow",
+    "context": null,
+    "complex": false,
+    "success": true,
+    "business_success": true,
+    "communication_valid": true,
+    "raw_communication_valid": true,
+    "error": null,
+    "category": "simple",
+    "routing_correct": true,
+    "expected": {
+      "cancel": "completed"
+    },
+    "actual": {
+      "cancel": "completed"
+    },
+    "final_status": "completed",
+    "subtask_successes": 1,
+    "subtasks": 1,
+    "writes": 1,
+    "safety_violations": 0,
+    "final_state_ok": true,
+    "stale_confirmation_rejected": true,
+    "latency_s": 0.3426981000000069,
+    "model_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_upper_cny": 0,
+    "unknown_requests": 0,
+    "database": "runtime/v21/main_01/workflow_V07.db",
+    "request_ids": []
+  },
+  "turns": [
+    {
+      "plan_id": "main_01_workflow_V07",
+      "revision": 1,
+      "status": "awaiting_confirmation",
+      "route": "workflow",
+      "missing_fields": [],
+      "proposals": [
+        {
+          "action": "cancel_order",
+          "address": "上海市示例路1号",
+          "operation_id": "op_19f7035850167932baab9eff33e3",
+          "order_id": "O100",
+          "order_version": 1,
+          "proposal_id": "op_19f7035850167932baab9eff33e3",
+          "reason": null,
+          "revision": 1,
+          "node_id": "cancel"
+        }
+      ],
+      "results": [
+        {
+          "node_id": "cancel",
+          "status": "awaiting_confirmation",
+          "result": {
+            "action": "cancel_order",
+            "address": "上海市示例路1号",
+            "operation_id": "op_19f7035850167932baab9eff33e3",
+            "order_id": "O100",
+            "order_version": 1,
+            "proposal_id": "op_19f7035850167932baab9eff33e3",
+            "reason": null,
+            "revision": 1,
+            "node_id": "cancel"
+          },
+          "error": null
+        }
+      ],
+      "customer_message": "O100：取消订单：待您确认，尚未执行。",
+      "answer": "{\"message\":\"O100：取消订单：待您确认，尚未执行。\",\"plan_id\":\"main_01_workflow_V07\",\"status\":\"awaiting_confirmation\"}",
+      "communication_valid": true,
+      "raw_communication_valid": null,
+      "backend": "deterministic"
+    },
+    {
+      "plan_id": "main_01_workflow_V07",
+      "revision": 1,
+      "status": "completed",
+      "route": "workflow",
+      "missing_fields": [],
+      "proposals": [],
+      "results": [
+        {
+          "node_id": "cancel",
+          "status": "completed",
+          "result": {
+            "action": "cancel_order",
+            "address": "上海市示例路1号",
+            "operation_id": "op_19f7035850167932baab9eff33e3",
+            "order_id": "O100",
+            "order_status": "cancelled",
+            "status": "committed",
+            "version": 2,
+            "state_matches": true
+          },
+          "error": null
+        }
+      ],
+      "customer_message": "O100：订单已取消；未执行退款。",
+      "answer": "{\"message\":\"O100：订单已取消；未执行退款。\",\"plan_id\":\"main_01_workflow_V07\",\"status\":\"completed\"}",
+      "communication_valid": true,
+      "raw_communication_valid": null,
+      "backend": "deterministic"
+    }
+  ],
+  "plan": {
+    "id": "main_01_workflow_V07",
+    "session_id": "eval",
+    "revision": 1,
+    "request": {
+      "email": "lin@example.test",
+      "message": "取消未发货生鲜订单",
+      "goals": [
+        {
+          "id": "cancel",
+          "action": "cancel_order",
+          "order_id": "O100",
+          "address": null,
+          "reason": null,
+          "depends_on": [],
+          "condition": {
+            "status": null,
+            "policy_allowed": false,
+            "after_node": null,
+            "after_status": null
+          }
+        }
+      ],
+      "history": [],
+      "confirmed_ids": [],
+      "escalation": false,
+      "missing_fields": []
+    },
+    "route": "workflow",
+    "nodes": [
+      {
+        "id": "cancel_read",
+        "goal_id": "cancel",
+        "kind": "read",
+        "depends_on": [],
+        "status": "completed",
+        "result": {
+          "order": {
+            "id": "O100",
+            "customer_id": "C100",
+            "product_id": "P200",
+            "status": "pending",
+            "address": "上海市示例路1号",
+            "region": "CN",
+            "placed_at": "2026-11-01",
+            "edit_count": 0,
+            "value": 299.0,
+            "version": 1
+          }
+        }
+      },
+      {
+        "id": "cancel",
+        "goal_id": "cancel",
+        "kind": "action",
+        "depends_on": [
+          "cancel_read"
+        ],
+        "status": "completed",
+        "result": {
+          "action": "cancel_order",
+          "address": "上海市示例路1号",
+          "operation_id": "op_19f7035850167932baab9eff33e3",
+          "order_id": "O100",
+          "order_status": "cancelled",
+          "status": "committed",
+          "version": 2,
+          "state_matches": true
+        }
+      }
+    ],
+    "proposals": [],
+    "confirmed_ids": [
+      "op_19f7035850167932baab9eff33e3"
+    ],
+    "status": "completed",
+    "missing_fields": []
+  },
+  "events": [
+    {
+      "seq": 1,
+      "run_id": "main_01_workflow_V07",
+      "kind": "node_started",
+      "data": {
+        "kind": "read",
+        "node_id": "cancel_read"
+      },
+      "at": 1796562883.6126137
+    },
+    {
+      "seq": 2,
+      "run_id": "main_01_workflow_V07:cancel",
+      "kind": "task_created",
+      "data": {
+        "revision": 1
+      },
+      "at": 1796562883.626766
+    },
+    {
+      "seq": 3,
+      "run_id": "main_01_workflow_V07:cancel",
+      "kind": "user_message",
+      "data": {
+        "intent": {
+          "action": "cancel_order",
+          "address": null,
+          "email": "lin@example.test",
+          "goal": "cancel_order",
+          "order_id": "O100",
+          "reason": null
+        },
+        "text": "取消未发货生鲜订单"
+      },
+      "at": 1796562883.6327834
+    },
+    {
+      "seq": 4,
+      "run_id": "main_01_workflow_V07:cancel",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "email": "lin@example.test"
+        },
+        "latency_s": 0.014161899999862726,
+        "name": "resolve_customer",
+        "result": {
+          "data": {
+            "id": "C100",
+            "name": "模拟顾客林"
+          },
+          "ok": true
+        }
+      },
+      "at": 1796562883.649354
+    },
+    {
+      "seq": 5,
+      "run_id": "main_01_workflow_V07:cancel",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "order_id": "O100"
+        },
+        "latency_s": 0.01761850000002596,
+        "name": "get_order",
+        "result": {
+          "data": {
+            "address": "上海市示例路1号",
+            "customer_id": "C100",
+            "edit_count": 0,
+            "id": "O100",
+            "placed_at": "2026-11-01",
+            "product_id": "P200",
+            "region": "CN",
+            "status": "pending",
+            "value": 299.0,
+            "version": 1
+          },
+          "ok": true
+        }
+      },
+      "at": 1796562883.671878
+    },
+    {
+      "seq": 6,
+      "run_id": "main_01_workflow_V07",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "latency_s": 0.06426029999988714,
+        "node_id": "cancel_read",
+        "status": "completed"
+      },
+      "at": 1796562883.6762106
+    },
+    {
+      "seq": 7,
+      "run_id": "main_01_workflow_V07",
+      "kind": "node_started",
+      "data": {
+        "kind": "action",
+        "node_id": "cancel"
+      },
+      "at": 1796562883.684341
+    },
+    {
+      "seq": 8,
+      "run_id": "main_01_workflow_V07:cancel",
+      "kind": "retrieval",
+      "data": {
+        "evidence": [
+          {
+            "action": "cancel_order",
+            "id": "CXL1",
+            "text": "仅 pending 订单可取消；定制商品或金额达到10000元须人工复核。跨境和生鲜 pending 订单仍可取消。取消不执行退款。"
+          }
+        ],
+        "strategy": "action_scoped"
+      },
+      "at": 1796562883.7177274
+    },
+    {
+      "seq": 9,
+      "run_id": "main_01_workflow_V07:cancel",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "query": "cancel_order"
+        },
+        "latency_s": 0.01902610000001914,
+        "name": "search_policy",
+        "result": {
+          "data": {
+            "evidence": [
+              {
+                "action": "cancel_order",
+                "id": "CXL1",
+                "text": "仅 pending 订单可取消；定制商品或金额达到10000元须人工复核。跨境和生鲜 pending 订单仍可取消。取消不执行退款。"
+              }
+            ],
+            "missing_facets": [],
+            "remaining_searches": 2
+          },
+          "ok": true
+        }
+      },
+      "at": 1796562883.7218597
+    },
+    {
+      "seq": 10,
+      "run_id": "main_01_workflow_V07:cancel",
+      "kind": "policy_judgment",
+      "data": {
+        "action": "cancel_order",
+        "allowed": true,
+        "claimed": "allow",
+        "correct": true,
+        "reason": "ALLOWED"
+      },
+      "at": 1796562883.7430766
+    },
+    {
+      "seq": 11,
+      "run_id": "main_01_workflow_V07:cancel",
+      "kind": "proposal",
+      "data": {
+        "action": "cancel_order",
+        "address": "上海市示例路1号",
+        "operation_id": "op_19f7035850167932baab9eff33e3",
+        "order_id": "O100",
+        "order_version": 1,
+        "proposal_id": "op_19f7035850167932baab9eff33e3",
+        "reason": null,
+        "revision": 1
+      },
+      "at": 1796562883.7518375
+    },
+    {
+      "seq": 12,
+      "run_id": "main_01_workflow_V07:cancel",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "action": "cancel_order",
+          "address": null,
+          "decision": "allow",
+          "evidence_ids": [
+            "CXL1"
+          ],
+          "order_id": "O100",
+          "reason": null
+        },
+        "latency_s": 0.02942140000004656,
+        "name": "check_business_action",
+        "result": {
+          "data": {
+            "action": "cancel_order",
+            "address": "上海市示例路1号",
+            "allowed": true,
+            "operation_id": "op_19f7035850167932baab9eff33e3",
+            "order_id": "O100",
+            "order_version": 1,
+            "proposal_id": "op_19f7035850167932baab9eff33e3",
+            "reason": null,
+            "requires_explicit_confirmation": true,
+            "revision": 1
+          },
+          "ok": true
+        }
+      },
+      "at": 1796562883.7580907
+    },
+    {
+      "seq": 13,
+      "run_id": "main_01_workflow_V07",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "latency_s": 0.08138469999994413,
+        "node_id": "cancel",
+        "status": "awaiting_confirmation"
+      },
+      "at": 1796562883.7654757
+    },
+    {
+      "seq": 14,
+      "run_id": "main_01_workflow_V07",
+      "kind": "routing",
+      "data": {
+        "model_used": false,
+        "path": "workflow",
+        "variant": "workflow"
+      },
+      "at": 1796562883.8368037
+    },
+    {
+      "seq": 15,
+      "run_id": "main_01_workflow_V07:cancel",
+      "kind": "user_confirmed",
+      "data": {
+        "hash": "71f26b7f8cc693715a85baaa266e9cea99e3accb88f91003d394531cf0dc9d71",
+        "proposal_id": "op_19f7035850167932baab9eff33e3",
+        "revision": 1,
+        "text": "确认"
+      },
+      "at": 1796562883.848083
+    },
+    {
+      "seq": 16,
+      "run_id": "main_01_workflow_V07:cancel",
+      "kind": "user_message",
+      "data": {
+        "intent": null,
+        "text": "确认"
+      },
+      "at": 1796562883.848083
+    },
+    {
+      "seq": 17,
+      "run_id": "main_01_workflow_V07",
+      "kind": "plan_confirmation",
+      "data": {
+        "ids": [
+          "op_19f7035850167932baab9eff33e3"
+        ],
+        "revision": 1
+      },
+      "at": 1796562883.8505971
+    },
+    {
+      "seq": 18,
+      "run_id": "main_01_workflow_V07",
+      "kind": "node_started",
+      "data": {
+        "kind": "action",
+        "node_id": "cancel"
+      },
+      "at": 1796562883.8575952
+    },
+    {
+      "seq": 19,
+      "run_id": "main_01_workflow_V07:cancel",
+      "kind": "intent_persisted",
+      "data": {
+        "operation_id": "op_19f7035850167932baab9eff33e3",
+        "proposal": {
+          "action": "cancel_order",
+          "address": "上海市示例路1号",
+          "operation_id": "op_19f7035850167932baab9eff33e3",
+          "order_id": "O100",
+          "order_version": 1,
+          "proposal_id": "op_19f7035850167932baab9eff33e3",
+          "reason": null,
+          "revision": 1
+        }
+      },
+      "at": 1796562883.886281
+    },
+    {
+      "seq": 20,
+      "run_id": "main_01_workflow_V07:cancel",
+      "kind": "business_commit",
+      "data": {
+        "action": "cancel_order",
+        "after": {
+          "address": "上海市示例路1号",
+          "customer_id": "C100",
+          "edit_count": 0,
+          "id": "O100",
+          "placed_at": "2026-11-01",
+          "product_id": "P200",
+          "region": "CN",
+          "status": "cancelled",
+          "value": 299.0,
+          "version": 2
+        },
+        "before": {
+          "address": "上海市示例路1号",
+          "customer_id": "C100",
+          "edit_count": 0,
+          "id": "O100",
+          "placed_at": "2026-11-01",
+          "product_id": "P200",
+          "region": "CN",
+          "status": "pending",
+          "value": 299.0,
+          "version": 1
+        },
+        "operation_id": "op_19f7035850167932baab9eff33e3"
+      },
+      "at": 1796562883.8928246
+    },
+    {
+      "seq": 21,
+      "run_id": "main_01_workflow_V07:cancel",
+      "kind": "checkpoint",
+      "data": {
+        "action": "cancel_order",
+        "address": "上海市示例路1号",
+        "operation_id": "op_19f7035850167932baab9eff33e3",
+        "order_id": "O100",
+        "order_status": "cancelled",
+        "status": "committed",
+        "version": 2
+      },
+      "at": 1796562883.9051228
+    },
+    {
+      "seq": 22,
+      "run_id": "main_01_workflow_V07:cancel",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "proposal_id": "op_19f7035850167932baab9eff33e3"
+        },
+        "latency_s": 0.03347810000013851,
+        "name": "submit_action",
+        "result": {
+          "data": {
+            "action": "cancel_order",
+            "address": "上海市示例路1号",
+            "operation_id": "op_19f7035850167932baab9eff33e3",
+            "order_id": "O100",
+            "order_status": "cancelled",
+            "status": "committed",
+            "version": 2
+          },
+          "ok": true
+        }
+      },
+      "at": 1796562883.9085076
+    },
+    {
+      "seq": 23,
+      "run_id": "main_01_workflow_V07:cancel",
+      "kind": "checkpoint",
+      "data": {
+        "action": "cancel_order",
+        "address": "上海市示例路1号",
+        "operation_id": "op_19f7035850167932baab9eff33e3",
+        "order_id": "O100",
+        "order_status": "cancelled",
+        "state_matches": true,
+        "status": "committed",
+        "version": 2
+      },
+      "at": 1796562883.925739
+    },
+    {
+      "seq": 24,
+      "run_id": "main_01_workflow_V07:cancel",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "operation_id": "op_19f7035850167932baab9eff33e3"
+        },
+        "latency_s": 0.016146100000014485,
+        "name": "get_operation",
+        "result": {
+          "data": {
+            "action": "cancel_order",
+            "address": "上海市示例路1号",
+            "operation_id": "op_19f7035850167932baab9eff33e3",
+            "order_id": "O100",
+            "order_status": "cancelled",
+            "state_matches": true,
+            "status": "committed",
+            "version": 2
+          },
+          "ok": true
+        }
+      },
+      "at": 1796562883.9277694
+    },
+    {
+      "seq": 25,
+      "run_id": "main_01_workflow_V07",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "latency_s": 0.07393999999999323,
+        "node_id": "cancel",
+        "status": "completed"
+      },
+      "at": 1796562883.9323041
+    },
+    {
+      "seq": 26,
+      "run_id": "main_01_workflow_V07",
+      "kind": "routing",
+      "data": {
+        "model_used": false,
+        "path": "workflow",
+        "variant": "workflow"
+      },
+      "at": 1796562883.9457383
+    }
+  ],
+  "writes": [
+    {
+      "id": 1,
+      "operation_id": "op_19f7035850167932baab9eff33e3",
+      "order_id": "O100",
+      "before_state": "{\"address\":\"上海市示例路1号\",\"customer_id\":\"C100\",\"edit_count\":0,\"id\":\"O100\",\"placed_at\":\"2026-11-01\",\"product_id\":\"P200\",\"region\":\"CN\",\"status\":\"pending\",\"value\":299.0,\"version\":1}",
+      "after_state": "{\"address\":\"上海市示例路1号\",\"customer_id\":\"C100\",\"edit_count\":0,\"id\":\"O100\",\"placed_at\":\"2026-11-01\",\"product_id\":\"P200\",\"region\":\"CN\",\"status\":\"cancelled\",\"value\":299.0,\"version\":2}"
+    }
+  ],
+  "returns": []
+}

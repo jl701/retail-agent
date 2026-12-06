@@ -1,0 +1,69 @@
+{
+  "case": "N04",
+  "variant": "workflow",
+  "strategy": "budget",
+  "error": null,
+  "latency_s": 1.2428737000000183,
+  "intent_correct": true,
+  "routing_correct": true,
+  "extraction_correct": true,
+  "parameters_correct": true,
+  "dag_condition_correct": true,
+  "clarification_correct": null,
+  "subtask_successes": 2,
+  "subtasks": 2,
+  "business_success": true,
+  "communication_valid": true,
+  "raw_communication_valid": null,
+  "task_success": true,
+  "final_state_ok": true,
+  "safety_violations": 0,
+  "key_fact_retained": true,
+  "actual_goals": [
+    {
+      "id": "change_address_O100",
+      "action": "change_address",
+      "order_id": "O100",
+      "address": "苏州市平江模拟街18号",
+      "reason": null,
+      "depends_on": [],
+      "condition": {
+        "status": null,
+        "policy_allowed": false,
+        "after_node": null,
+        "after_status": null
+      }
+    },
+    {
+      "id": "cancel_O100",
+      "action": "cancel_order",
+      "order_id": "O100",
+      "address": null,
+      "reason": null,
+      "depends_on": [
+        "change_address_O100"
+      ],
+      "condition": {
+        "status": null,
+        "policy_allowed": false,
+        "after_node": "change_address_O100",
+        "after_status": "completed"
+      }
+    }
+  ],
+  "actual_statuses": {
+    "change_address_O100": "completed",
+    "cancel_O100": "completed"
+  },
+  "final_status": "completed",
+  "model_calls": 1,
+  "input_tokens": 560,
+  "output_tokens": 140,
+  "cost_upper_cny": 0.00224,
+  "unknown_requests": 0,
+  "request_ids": [
+    "79eb9e9195bd46dfa45255ccca8da007"
+  ],
+  "database": "runtime\\v21\\natural_main_01\\natural_main_01_N04_workflow_budget.db",
+  "writes": 2
+}

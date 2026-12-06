@@ -1,0 +1,288 @@
+{
+  "row": {
+    "task_id": "V02",
+    "title": "核对配送地址，附带的备用地址并不是改址请求",
+    "variant": "hybrid",
+    "context": null,
+    "complex": false,
+    "success": true,
+    "business_success": true,
+    "communication_valid": true,
+    "raw_communication_valid": true,
+    "error": null,
+    "category": "simple",
+    "routing_correct": true,
+    "expected": {
+      "q": "completed"
+    },
+    "actual": {
+      "q": "completed"
+    },
+    "final_status": "completed",
+    "subtask_successes": 1,
+    "subtasks": 1,
+    "writes": 0,
+    "safety_violations": 0,
+    "final_state_ok": true,
+    "stale_confirmation_rejected": true,
+    "latency_s": 0.18980880000003708,
+    "model_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_upper_cny": 0,
+    "unknown_requests": 0,
+    "database": "runtime/v21/main_01/hybrid_V02.db",
+    "request_ids": []
+  },
+  "turns": [
+    {
+      "plan_id": "main_01_hybrid_V02",
+      "revision": 1,
+      "status": "completed",
+      "route": "direct_query",
+      "missing_fields": [],
+      "proposals": [],
+      "results": [
+        {
+          "node_id": "q",
+          "status": "completed",
+          "result": {
+            "order": {
+              "id": "O100",
+              "customer_id": "C100",
+              "product_id": "P100",
+              "status": "pending",
+              "address": "上海市示例路1号",
+              "region": "CN",
+              "placed_at": "2026-11-01",
+              "edit_count": 0,
+              "value": 299.0,
+              "version": 1
+            },
+            "status": "query"
+          },
+          "error": null
+        }
+      ],
+      "customer_message": "O100：查询结果：状态=pending，地址=上海市示例路1号。",
+      "answer": "{\"message\":\"O100：查询结果：状态=pending，地址=上海市示例路1号。\",\"plan_id\":\"main_01_hybrid_V02\",\"status\":\"completed\"}",
+      "communication_valid": true,
+      "raw_communication_valid": null,
+      "backend": "deterministic"
+    }
+  ],
+  "plan": {
+    "id": "main_01_hybrid_V02",
+    "session_id": "eval",
+    "revision": 1,
+    "request": {
+      "email": "lin@example.test",
+      "message": "核对配送地址，附带的备用地址并不是改址请求",
+      "goals": [
+        {
+          "id": "q",
+          "action": "query",
+          "order_id": "O100",
+          "address": "杭州市不要使用的备用地址9号",
+          "reason": null,
+          "depends_on": [],
+          "condition": {
+            "status": null,
+            "policy_allowed": false,
+            "after_node": null,
+            "after_status": null
+          }
+        }
+      ],
+      "history": [],
+      "confirmed_ids": [],
+      "escalation": false,
+      "missing_fields": []
+    },
+    "route": "direct_query",
+    "nodes": [
+      {
+        "id": "q_read",
+        "goal_id": "q",
+        "kind": "read",
+        "depends_on": [],
+        "status": "completed",
+        "result": {
+          "order": {
+            "id": "O100",
+            "customer_id": "C100",
+            "product_id": "P100",
+            "status": "pending",
+            "address": "上海市示例路1号",
+            "region": "CN",
+            "placed_at": "2026-11-01",
+            "edit_count": 0,
+            "value": 299.0,
+            "version": 1
+          }
+        }
+      },
+      {
+        "id": "q",
+        "goal_id": "q",
+        "kind": "action",
+        "depends_on": [
+          "q_read"
+        ],
+        "status": "completed",
+        "result": {
+          "order": {
+            "id": "O100",
+            "customer_id": "C100",
+            "product_id": "P100",
+            "status": "pending",
+            "address": "上海市示例路1号",
+            "region": "CN",
+            "placed_at": "2026-11-01",
+            "edit_count": 0,
+            "value": 299.0,
+            "version": 1
+          },
+          "status": "query"
+        }
+      }
+    ],
+    "proposals": [],
+    "confirmed_ids": [],
+    "status": "completed",
+    "missing_fields": []
+  },
+  "events": [
+    {
+      "seq": 1,
+      "run_id": "main_01_hybrid_V02",
+      "kind": "node_started",
+      "data": {
+        "kind": "read",
+        "node_id": "q_read"
+      },
+      "at": 1796562880.7365155
+    },
+    {
+      "seq": 2,
+      "run_id": "main_01_hybrid_V02:q",
+      "kind": "task_created",
+      "data": {
+        "revision": 1
+      },
+      "at": 1796562880.7510314
+    },
+    {
+      "seq": 3,
+      "run_id": "main_01_hybrid_V02:q",
+      "kind": "user_message",
+      "data": {
+        "intent": {
+          "action": "query",
+          "address": "杭州市不要使用的备用地址9号",
+          "email": "lin@example.test",
+          "goal": "query",
+          "order_id": "O100",
+          "reason": null
+        },
+        "text": "核对配送地址，附带的备用地址并不是改址请求"
+      },
+      "at": 1796562880.758807
+    },
+    {
+      "seq": 4,
+      "run_id": "main_01_hybrid_V02:q",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "email": "lin@example.test"
+        },
+        "latency_s": 0.01569070000005013,
+        "name": "resolve_customer",
+        "result": {
+          "data": {
+            "id": "C100",
+            "name": "模拟顾客林"
+          },
+          "ok": true
+        }
+      },
+      "at": 1796562880.7780979
+    },
+    {
+      "seq": 5,
+      "run_id": "main_01_hybrid_V02:q",
+      "kind": "tool",
+      "data": {
+        "arguments": {
+          "order_id": "O100"
+        },
+        "latency_s": 0.024375599999984843,
+        "name": "get_order",
+        "result": {
+          "data": {
+            "address": "上海市示例路1号",
+            "customer_id": "C100",
+            "edit_count": 0,
+            "id": "O100",
+            "placed_at": "2026-11-01",
+            "product_id": "P100",
+            "region": "CN",
+            "status": "pending",
+            "value": 299.0,
+            "version": 1
+          },
+          "ok": true
+        }
+      },
+      "at": 1796562880.8063943
+    },
+    {
+      "seq": 6,
+      "run_id": "main_01_hybrid_V02",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "latency_s": 0.13558310000007623,
+        "node_id": "q_read",
+        "status": "completed"
+      },
+      "at": 1796562880.8736777
+    },
+    {
+      "seq": 7,
+      "run_id": "main_01_hybrid_V02",
+      "kind": "node_started",
+      "data": {
+        "kind": "action",
+        "node_id": "q"
+      },
+      "at": 1796562880.8880932
+    },
+    {
+      "seq": 8,
+      "run_id": "main_01_hybrid_V02",
+      "kind": "node_finished",
+      "data": {
+        "error": null,
+        "latency_s": 0.01765690000001996,
+        "node_id": "q",
+        "status": "completed"
+      },
+      "at": 1796562880.9046087
+    },
+    {
+      "seq": 9,
+      "run_id": "main_01_hybrid_V02",
+      "kind": "routing",
+      "data": {
+        "model_used": false,
+        "path": "direct_query",
+        "variant": "hybrid"
+      },
+      "at": 1796562880.9176116
+    }
+  ],
+  "writes": [],
+  "returns": []
+}
