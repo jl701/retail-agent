@@ -1,0 +1,34 @@
+{
+  "training_only_checks": [
+    {
+      "groups": 16,
+      "rollouts": 64,
+      "zero_variance_groups": 15,
+      "mean_reward": 0.50078125,
+      "temperature": 0.8,
+      "elapsed_s": 115.43624750000163,
+      "data_sha256": "61c0e8221bafcd9d2c04d3212b35a019689422ff658af23ecdd1f20c5a8664b4",
+      "optimizer_updates": 0,
+      "label": "Sampling diagnostic only; no GRPO parameter update or checkpoint selection on final tests."
+    },
+    {
+      "groups": 16,
+      "rollouts": 64,
+      "zero_variance_groups": 14,
+      "mean_reward": 0.53828125,
+      "temperature": 1.0,
+      "elapsed_s": 122.57337959999859,
+      "data_sha256": "61c0e8221bafcd9d2c04d3212b35a019689422ff658af23ecdd1f20c5a8664b4",
+      "optimizer_updates": 0,
+      "label": "Sampling diagnostic only; no GRPO parameter update or checkpoint selection on final tests."
+    }
+  ],
+  "selected_temperature": 1.0,
+  "reason": "One bounded sampling-temperature check when most groups had zero variance; no test feedback and no unbounded increase in training steps.",
+  "continued_sft_control": {
+    "learning_rate": 5e-05,
+    "maximum_epochs": 50,
+    "time_match": "GRPO training wall seconds, stop at next optimizer boundary",
+    "same_extra_prompts": true
+  }
+}
