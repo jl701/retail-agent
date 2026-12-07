@@ -1,0 +1,14 @@
+{
+  "issue": "Windows PowerShell 5.1 stopped on native gh stderr for an expected missing repository (HTTP 404).",
+  "fix": "Capture native stdout, stderr and exit status separately. Only HTTP 404 enables resource creation; authentication, transport and server failures still stop publication.",
+  "checks": [
+    {"powershell": "5.1.26100.9818", "assertions": 14, "result": "passed"},
+    {"powershell": "7.6.9", "assertions": 14, "result": "passed"}
+  ],
+  "method": "Read-only native Git commands exercise zero/nonzero exit status, stderr capture, spaces, quotes, Unicode and trailing backslashes. Synthetic gh response objects exercise 404/401/403/500/transport classification and successful JSON with stderr progress.",
+  "scope": "Offline publication-helper regression checks; not an end-to-end GitHub upload and not part of the model or business test count.",
+  "initial_fixture_limit": "A temporary child PowerShell script was rejected by signature policy in the managed environment. No policy was changed; the final tests use installed Git read-only commands and response objects.",
+  "network_calls": 0,
+  "gpu_tasks": 0,
+  "reproduce": "powershell.exe -NoProfile -NonInteractive -File scripts/test_github_native.ps1"
+}

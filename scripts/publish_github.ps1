@@ -8,19 +8,32 @@ $taskRepository = 'jl701/retail-agent'
 $taskRemote = 'https://github.com/jl701/retail-agent.git'
 $taskTag = 'retailagent-rl-v1'
 $taskDelivery = Join-Path $taskRoot 'runtime\rl\delivery\20261207_032511'
+. (Join-Path $PSScriptRoot 'github_native.ps1')
 
 function Invoke-Gh {
-    & gh @args
-    if ($LASTEXITCODE -ne 0) { throw 'GitHub CLI operation failed; no force push or credential export was attempted.' }
+    Get-PublicationOutput (Invoke-PublicationNative -Command gh -Arguments $args)
 }
 function Invoke-Git {
-    & git @args
-    if ($LASTEXITCODE -ne 0) { throw 'Git operation failed; existing remote history was not overwritten.' }
+    Get-PublicationOutput (Invoke-PublicationNative -Command git -Arguments $args)
 }
 function Invoke-AuthenticatedGit {
     # Per-command helper; does not replace the user's global credential settings.
-    & git -c credential.helper= -c 'credential.helper=!gh auth git-credential' @args
-    if ($LASTEXITCODE -ne 0) { throw 'Authenticated Git operation failed.' }
+    $taskGitArgs = @('-c', 'credential.helper=', '-c', 'credential.helper=!gh auth git-credential') + $args
+    Get-PublicationOutput (Invoke-PublicationNative -Command git -Arguments $taskGitArgs)
+}
+function Get-GitHubResource {
+    param([string]$Endpoint)
+    $taskResponse = Invoke-PublicationNative -Command gh -Arguments @('api', $Endpoint)
+    if (Test-GitHubNotFound $taskResponse) { return $null }
+    Get-PublicationOutput $taskResponse
+}
+function Connect-GitHubInteractive {
+    # Only the official login flow inherits the terminal for browser/device prompts.
+    # These local preferences affect stderr handling, not security or execution policy.
+    $ErrorActionPreference = 'Continue'
+    $PSNativeCommandUseErrorActionPreference = $false
+    & gh auth login --hostname github.com --git-protocol https --web
+    if ($LASTEXITCODE -ne 0) { throw 'GitHub login failed. Publication has stopped.' }
 }
 
 $taskChanges = Invoke-Git status --porcelain
@@ -38,16 +51,17 @@ if (-not $SkipModelAssets) {
     }
 }
 
-& gh auth status --hostname github.com 2>$null | Out-Null
-if ($LASTEXITCODE -ne 0) {
+$taskAuth = Invoke-PublicationNative -Command gh -Arguments @('auth', 'status', '--hostname', 'github.com')
+if ($taskAuth.ExitCode -ne 0) {
     Write-Host 'GitHub login is required. Complete the official browser authorization when prompted.'
-    Invoke-Gh auth login --hostname github.com --git-protocol https --web
+    Connect-GitHubInteractive
 }
 $taskLogin = Invoke-Gh api user --jq .login
 if ($taskLogin.Trim() -ne 'jl701') { throw "Expected GitHub account jl701, found $taskLogin. No repository was created." }
 
-$taskRepoJson = & gh api "repos/$taskRepository" 2>$null
-if ($LASTEXITCODE -ne 0) {
+$taskRepoJson = Get-GitHubResource "repos/$taskRepository"
+if ($null -eq $taskRepoJson) {
+    Write-Host "Creating the public repository $taskRepository..."
     Invoke-Gh repo create $taskRepository --public --description 'Reliable retail agent with DAG execution, verifiable SFT/GRPO planner training, and reproducible evaluation.'
     $taskRepoJson = Invoke-Gh api "repos/$taskRepository"
 }
@@ -58,16 +72,18 @@ if ($taskRemoteHead) {
     $taskRemoteSha = ($taskRemoteHead -split '\s+')[0]
     Invoke-Git merge-base --is-ancestor $taskRemoteSha main
 }
-$taskOrigin = & git remote get-url origin 2>$null
-if ($LASTEXITCODE -eq 0) {
+$taskRemotes = @(Invoke-Git remote)
+if ('origin' -in ($taskRemotes -split '\r?\n')) {
+    $taskOrigin = Invoke-Git remote get-url origin
     if ($taskOrigin.Trim() -ne $taskRemote) { throw 'An unrelated origin already exists; it was not replaced.' }
 } else { Invoke-Git remote add origin $taskRemote }
 
+Write-Host 'Uploading source and the five preserved branches...'
 Invoke-AuthenticatedGit push --atomic --set-upstream origin main codex/retail-agent codex/retail-agent-v2 codex/retail-agent-v2-eval codex/retail-agent-rl
 Invoke-Gh api --method PATCH "repos/$taskRepository" -f default_branch=main --silent
 if (-not $SkipModelAssets) {
-    $taskRelease = & gh api "repos/$taskRepository/releases/tags/$taskTag" 2>$null
-    if ($LASTEXITCODE -ne 0) {
+    $taskRelease = Get-GitHubResource "repos/$taskRepository/releases/tags/$taskTag"
+    if ($null -eq $taskRelease) {
         Invoke-Gh release create $taskTag --repo $taskRepository --target main --title 'RetailAgent V2.1 and Planner SFT + GRPO' --notes-file (Join-Path $taskRoot 'docs\GITHUB_RELEASE_NOTES.md')
         $taskRelease = Invoke-Gh api "repos/$taskRepository/releases/tags/$taskTag"
     }
@@ -75,9 +91,10 @@ if (-not $SkipModelAssets) {
     $taskAssetNames = @($taskManifest.archives | ForEach-Object { [IO.Path]::GetFileName($_.file) }) + @('RELEASE_MANIFEST.json','ARCHIVE_VALIDATION.json')
     foreach ($taskAssetName in $taskAssetNames) {
         if ($taskAssetName -notin $taskExisting) {
+            Write-Host "Uploading release asset: $taskAssetName"
             Invoke-Gh release upload $taskTag (Join-Path $taskDelivery $taskAssetName) --repo $taskRepository
         }
     }
 }
 Write-Host "Published: https://github.com/$taskRepository"
-Write-Host "Model assets: https://github.com/$taskRepository/releases/tag/$taskTag"
+if (-not $SkipModelAssets) { Write-Host "Model assets: https://github.com/$taskRepository/releases/tag/$taskTag" }
